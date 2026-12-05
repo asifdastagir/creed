@@ -1,0 +1,277 @@
+{{ 'creed-bundles.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'creed-bundles.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign bundle_collection = collection
+  if bundle_collection == blank
+    assign bundle_collection = product.collections | where: 'template_suffix', 'bundles' | first
+  endif
+  if bundle_collection == blank and collections['bundles'].handle != blank
+    assign bundle_collection = collections['bundles']
+  endif
+
+  assign size_guide = product.metafields.custom.size_guide.value
+  assign size_guide_url = blank
+  if size_guide != blank
+    if size_guide.url != blank
+      assign size_guide_url = size_guide.url
+    else
+      assign size_guide_url = size_guide | file_url
+    endif
+  elsif product.metafields.custom.size_guide != blank
+    assign size_guide_url = product.metafields.custom.size_guide | file_url
+  endif
+  if size_guide_url == blank and section.settings.size_guide_url != blank
+    assign size_guide_url = section.settings.size_guide_url
+  endif
+
+  assign piece_count = product.options.size
+  if product.has_only_default_variant
+    assign piece_count = 1
+  endif
+
+  assign each_price = 0
+  if piece_count > 1 and current.compare_at_price > current.price
+    assign each_price = current.compare_at_price | divided_by: piece_count
+  endif
+
+  assign pending_label = section.settings.pending_label
+  assign use_piece_sizes = false
+  if product.has_only_default_variant or product.options.size < 2
+    assign use_piece_sizes = true
+  endif
+
+  assign size_source = product.options_with_values | where: 'name', 'Size' | first
+  if size_source == blank
+    assign size_source = product.options_with_values.first
+  endif
+
+  assign product_images = product.media | where: 'media_type', 'image'
+-%}
+
+<section
+  class="cb cb-product"
+  data-creed-bundle
+  data-bundle-mode="{% if use_piece_sizes %}pieces{% else %}variants{% endif %}"
+  data-label-pending="{{ pending_label | escape }}"
+  data-label-add="{{ section.settings.add_label | escape }}"
+  data-label-soldout="Sold out"
+>
+  <nav class="cb-crumbs" aria-label="Breadcrumb">
+    {%- if bundle_collection != blank and bundle_collection.handle != blank -%}
+      <a href="{{ bundle_collection.url }}">{{ bundle_collection.title | escape }}</a>
+      <span aria-hidden="true">/</span>
+    {%- endif -%}
+    <span class="cb-crumbs__current">{{ product.title | escape }}</span>
+  </nav>
+
+  <div class="cb-product__layout">
+    {%- liquid
+      assign demo_photos = false
+      if product.title contains 'Aeroweave' or product.title contains 'Nocturn'
+        assign demo_photos = true
+      endif
+    -%}
+    <div class="cb-product__media{% if demo_photos and product.title contains 'Aeroweave' %} is-pair{% elsif product_images.size == 2 %} is-pair{% endif %}">
+      {%- if demo_photos and product.title contains 'Nocturn' -%}
+        <img src="{{ 'creed-bundle-nocturn-duo.jpg' | asset_url }}" alt="Nocturn Tank Duo" width="1720" height="1100">
+      {%- elsif demo_photos -%}
+        <img src="{{ 'creed-bundle-aeroweave-black.jpg' | asset_url }}" alt="Black Aeroweave Baselayer" width="1220" height="1630">
+        <img src="{{ 'creed-bundle-aeroweave-white.jpg' | asset_url }}" alt="White Aeroweave Baselayer" width="1220" height="1630">
+      {%- elsif product_images.size > 0 -%}
+        {%- for media in product_images -%}
+          {%- assign image_alt = media.alt | default: product.title -%}
+          {{ media | image_url: width: 1600 | image_tag: alt: image_alt, loading: 'lazy', widths: '500, 800, 1200, 1600' }}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    <div class="cb-product__info">
+      <p class="cb-kicker">{{ section.settings.kicker | escape }}</p>
+      <h1 class="cb-title">{{ product.title | escape }}</h1>
+
+      <div class="cb-price-row">
+        <span class="cb-now" data-bundle-price>{{ current.price | money_without_trailing_zeros }}</span>
+        <s class="cb-was" data-bundle-compare {% if current.compare_at_price <= current.price %}hidden{% endif %}>
+          {%- if current.compare_at_price > current.price -%}
+            {{ current.compare_at_price | money_without_trailing_zeros }}
+          {%- endif -%}
+        </s>
+        <span class="cb-save" data-bundle-save {% if current.compare_at_price <= current.price %}hidden{% endif %}>
+          {%- if current.compare_at_price > current.price -%}
+            Save {{ current.compare_at_price | minus: current.price | money_without_trailing_zeros }}
+          {%- endif -%}
+        </span>
+      </div>
+
+      {%- if product.description != blank -%}
+        <div class="cb-copy">{{ product.description }}</div>
+      {%- endif -%}
+
+      <form class="cb-options" method="post" action="{{ routes.cart_add_url }}" data-bundle-form>
+        <input type="hidden" name="form_type" value="product">
+        <input type="hidden" name="utf8" value="✓">
+        <input type="hidden" name="quantity" value="1">
+        <input
+          type="hidden"
+          name="id"
+          value="{% if product.has_only_default_variant %}{{ current.id }}{% endif %}"
+          data-bundle-id
+        >
+
+        {%- if use_piece_sizes -%}
+          {%- assign piece_names = 'Black|White' | split: '|' -%}
+          {%- for piece in piece_names -%}
+            <fieldset class="cb-option" data-bundle-option data-bundle-piece>
+              <legend class="cb-option__name">{{ piece | escape }} size</legend>
+              <p class="cb-option__hint">Select size</p>
+              <input type="hidden" name="properties[{{ piece | escape }} size]" value="" data-piece-input>
+              <div class="cb-option__values">
+                {%- if size_source != blank and size_source.values.size > 0 -%}
+                  {%- for value in size_source.values -%}
+                    {%- assign value_label = value.name | default: value -%}
+                    <button type="button" class="cb-size" data-value="{{ value_label | escape }}" aria-pressed="false">
+                      {{ value_label | escape }}
+                    </button>
+                  {%- endfor -%}
+                {%- else -%}
+                  {%- assign fallback_sizes = 'M/L|L/XL' | split: '|' -%}
+                  {%- for value_label in fallback_sizes -%}
+                    <button type="button" class="cb-size" data-value="{{ value_label | escape }}" aria-pressed="false">
+                      {{ value_label | escape }}
+                    </button>
+                  {%- endfor -%}
+                {%- endif -%}
+              </div>
+            </fieldset>
+          {%- endfor -%}
+        {%- else -%}
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              <fieldset class="cb-option" data-bundle-option>
+                <legend class="cb-option__name">{{ option.name | escape }}</legend>
+                <p class="cb-option__hint">Select size</p>
+                <div class="cb-option__values">
+                  {%- for value in option.values -%}
+                    {%- assign value_label = value.name | default: value -%}
+                    <button
+                      type="button"
+                      class="cb-size"
+                      data-value="{{ value_label | escape }}"
+                      aria-pressed="false"
+                    >
+                      {{ value_label | escape }}
+                    </button>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+          {%- endunless -%}
+        {%- endif -%}
+
+        {%- if size_guide_url != blank -%}
+          <a class="cb-guide" href="{{ size_guide_url }}" target="_blank" rel="noopener">Size guide</a>
+        {%- endif -%}
+
+        <button
+          class="cb-submit"
+          type="submit"
+          data-bundle-submit
+          disabled
+        >
+          {{ pending_label | escape }}
+        </button>
+      </form>
+
+      {%- if use_piece_sizes -%}
+        <p class="cb-meta">Includes 1 x Black, 1 x White</p>
+        <p class="cb-meta" data-bundle-summary hidden></p>
+      {%- elsif product.options.size > 1 and product.has_only_default_variant == false -%}
+        <p class="cb-meta">
+          Includes
+          {%- for option in product.options -%}
+            {%- assign piece_name = option | replace: ' size', '' | replace: ' Size', '' | replace: ' SIZE', '' -%}
+            {{ ' ' }}1 x {{ piece_name | escape }}{%- unless forloop.last %},{%- endunless -%}
+          {%- endfor -%}
+        </p>
+      {%- endif -%}
+
+      {%- if each_price > 0 -%}
+        <p class="cb-meta">Bought separately {{ each_price | money_without_trailing_zeros }} each</p>
+      {%- endif -%}
+
+      {%- if section.settings.discount_note != blank -%}
+        <p class="cb-note">{{ section.settings.discount_note | escape }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <script type="application/json" data-bundle-variants>
+    [
+      {%- for variant in product.variants -%}
+        {%- liquid
+          assign variant_save = 0
+          if variant.compare_at_price > variant.price
+            assign variant_save = variant.compare_at_price | minus: variant.price
+          endif
+        -%}
+        {
+          "id": {{ variant.id | json }},
+          "available": {{ variant.available | json }},
+          "options": {{ variant.options | json }},
+          "price_label": {{ variant.price | money_without_trailing_zeros | json }},
+          "compare_label": {% if variant_save > 0 %}{{ variant.compare_at_price | money_without_trailing_zeros | json }}{% else %}null{% endif %},
+          "save_label": {% if variant_save > 0 %}{{ variant_save | money_without_trailing_zeros | prepend: 'Save ' | json }}{% else %}null{% endif %}
+        }{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ]
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Creed bundle product",
+  "tag": "section",
+  "class": "creed-bundle-product",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Label",
+      "default": "Bundle"
+    },
+    {
+      "type": "text",
+      "id": "pending_label",
+      "label": "Button label before sizes are chosen",
+      "default": "Select both sizes"
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Add to cart label",
+      "default": "Add to cart"
+    },
+    {
+      "type": "url",
+      "id": "size_guide_url",
+      "label": "Size guide link"
+    },
+    {
+      "type": "textarea",
+      "id": "discount_note",
+      "label": "Discount code note",
+      "info": "Leave blank until you confirm whether discount codes apply to bundles. Nothing is shown when this is empty."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Creed bundle product"
+    }
+  ]
+}
+{% endschema %}

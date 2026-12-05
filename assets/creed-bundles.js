@@ -1,0 +1,156 @@
+(function () {
+  function boot() {
+    document.querySelectorAll("[data-creed-bundle]").forEach(initBundle);
+  }
+
+  function initBundle(root) {
+    var dataNode = root.querySelector("[data-bundle-variants]");
+    var form = root.querySelector("[data-bundle-form]");
+    if (!dataNode || !form) return;
+
+    var variants;
+    try {
+      variants = JSON.parse(dataNode.textContent);
+    } catch (error) {
+      return;
+    }
+
+    var idInput = form.querySelector("[data-bundle-id]");
+    var submit = form.querySelector("[data-bundle-submit]");
+    var priceNode = root.querySelector("[data-bundle-price]");
+    var compareNode = root.querySelector("[data-bundle-compare]");
+    var saveNode = root.querySelector("[data-bundle-save]");
+    var pendingLabel = root.getAttribute("data-label-pending") || "Select both sizes";
+    var addLabel = root.getAttribute("data-label-add") || "Add to cart";
+    var soldLabel = root.getAttribute("data-label-soldout") || "Sold out";
+
+    function selectedValues() {
+      return Array.prototype.map.call(
+        root.querySelectorAll("[data-bundle-option]"),
+        function (group) {
+          var pressed = group.querySelector('[aria-pressed="true"]');
+          return pressed ? pressed.getAttribute("data-value") : null;
+        }
+      );
+    }
+
+    function paint(variant, complete) {
+      if (!complete) {
+        idInput.value = "";
+        submit.disabled = true;
+        submit.textContent = pendingLabel;
+        return;
+      }
+
+      if (!variant || !variant.available) {
+        idInput.value = "";
+        submit.disabled = true;
+        submit.textContent = soldLabel;
+        return;
+      }
+
+      idInput.value = String(variant.id);
+      submit.disabled = false;
+      submit.textContent = addLabel;
+
+      if (priceNode) priceNode.textContent = variant.price_label;
+      if (compareNode) {
+        compareNode.hidden = !variant.compare_label;
+        if (variant.compare_label) compareNode.textContent = variant.compare_label;
+      }
+      if (saveNode) {
+        saveNode.hidden = !variant.save_label;
+        if (variant.save_label) saveNode.textContent = variant.save_label;
+      }
+    }
+
+    function updatePieces() {
+      var groups = root.querySelectorAll("[data-bundle-piece]");
+      var complete = groups.length > 0;
+      var summary = [];
+
+      Array.prototype.forEach.call(groups, function (group) {
+        var pressed = group.querySelector('[aria-pressed="true"]');
+        var input = group.querySelector("[data-piece-input]");
+        var pieceName = (group.querySelector(".cb-option__name") || {}).textContent || "";
+        if (!pressed) {
+          complete = false;
+          if (input) input.value = "";
+          return;
+        }
+        if (input) input.value = pressed.getAttribute("data-value");
+        summary.push(pieceName.trim() + " " + pressed.getAttribute("data-value"));
+      });
+
+      var summaryNode = root.querySelector("[data-bundle-summary]");
+      if (!complete) {
+        idInput.value = "";
+        submit.disabled = true;
+        submit.textContent = pendingLabel;
+        if (summaryNode) summaryNode.hidden = true;
+        return;
+      }
+
+      var variant = variants.find(function (item) { return item.available; }) || variants[0];
+      idInput.value = variant ? String(variant.id) : "";
+      submit.disabled = !idInput.value;
+      submit.textContent = addLabel;
+      if (summaryNode) {
+        summaryNode.hidden = false;
+        summaryNode.textContent = summary.join(" + ");
+      }
+    }
+
+    function update() {
+      if (root.getAttribute("data-bundle-mode") === "pieces") {
+        updatePieces();
+        return;
+      }
+
+      var values = selectedValues();
+      var complete = values.length > 0 && values.every(Boolean);
+      var match = null;
+
+      if (complete) {
+        match = variants.find(function (variant) {
+          return variant.options.every(function (option, index) {
+            return option === values[index];
+          });
+        });
+      }
+
+      paint(match, complete);
+    }
+
+    root.addEventListener("click", function (event) {
+      var button = event.target.closest(".cb-size");
+      if (!button || !root.contains(button)) return;
+      var group = button.closest("[data-bundle-option]");
+      if (!group) return;
+
+      Array.prototype.forEach.call(group.querySelectorAll(".cb-size"), function (size) {
+        var selected = size === button;
+        size.setAttribute("aria-pressed", selected ? "true" : "false");
+      });
+
+      update();
+    });
+
+    form.addEventListener("submit", function (event) {
+      if (!idInput.value) event.preventDefault();
+    });
+
+    if (root.getAttribute("data-bundle-mode") !== "pieces" && root.querySelectorAll("[data-bundle-option]").length === 0) {
+      var only = variants[0];
+      paint(only, true);
+    } else {
+      update();
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();

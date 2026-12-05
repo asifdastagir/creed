@@ -1,0 +1,24 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "creed_bundle": {
+      "type": "creed-bundle-product",
+      "settings": {
+        "kicker": "Bundle",
+        "pending_label": "Select both sizes",
+        "add_label": "Add to cart"
+      }
+    }
+  },
+  "order": [
+    "creed_bundle"
+  ]
+}

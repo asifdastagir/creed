@@ -1,0 +1,189 @@
+{{ 'creed-bundles.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign product_label = 'products'
+  if collection.products_count == 1
+    assign product_label = 'product'
+  endif
+-%}
+
+<section class="cb cb-collection">
+  <nav class="cb-crumbs" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a>
+    <span aria-hidden="true">/</span>
+    <span class="cb-crumbs__current">{% if section.settings.show_pdf_demo %}Bundles{% else %}{{ collection.title | escape }}{% endif %}</span>
+  </nav>
+
+  <header class="cb-intro">
+    <h1 class="cb-title">{% if section.settings.show_pdf_demo %}Bundles{% else %}{{ collection.title | escape }}{% endif %}</h1>
+    {%- if section.settings.show_pdf_demo and section.settings.lead != blank -%}
+      <p class="cb-lead">{{ section.settings.lead | escape }}</p>
+    {%- elsif section.settings.use_collection_description and collection.description != blank -%}
+      <div class="cb-lead">{{ collection.description }}</div>
+    {%- elsif section.settings.lead != blank -%}
+      <p class="cb-lead">{{ section.settings.lead | escape }}</p>
+    {%- endif -%}
+    <p class="cb-count">{% if section.settings.show_pdf_demo %}2 products{% else %}{{ collection.products_count }} {{ product_label }}{% endif %}</p>
+  </header>
+
+  {%- if section.settings.show_pdf_demo -%}
+    {%- liquid
+      assign aero_url = '/products/aeroweave™-baselayer-black?view=bundle'
+      assign tank_url = '/products/nocturn-tank-top-black?view=bundle'
+      for demo_product in collection.products
+        if demo_product.title contains 'Aeroweave'
+          assign aero_url = demo_product.url | append: '?view=bundle'
+        endif
+        if demo_product.title contains 'Nocturn Tank'
+          assign tank_url = demo_product.url | append: '?view=bundle'
+        endif
+      endfor
+    -%}
+    <ul class="cb-grid">
+      <li class="cb-card">
+        <a class="cb-card__link" href="{{ aero_url }}">
+          <div class="cb-card__media">
+            <span class="cb-save">Save $43</span>
+            <img src="{{ 'creed-bundle-aeroweave-duo.jpg' | asset_url }}" alt="Aeroweave Duo, black and white baselayer" width="1600" height="1020">
+          </div>
+          <h2 class="cb-card__title">Aeroweave™ Duo</h2>
+          <p class="cb-card__subtitle">Black + White Baselayer</p>
+          <p class="cb-card__prices">
+            <span class="cb-now">$115</span>
+            <s class="cb-was">$158</s>
+          </p>
+        </a>
+      </li>
+      <li class="cb-card">
+        <a class="cb-card__link" href="{{ tank_url }}">
+          <div class="cb-card__media">
+            <span class="cb-save">Save $20</span>
+            <img src="{{ 'creed-bundle-nocturn-duo.jpg' | asset_url }}" alt="Nocturn Tank Duo, black and white tank" width="1720" height="1100">
+          </div>
+          <h2 class="cb-card__title">Nocturn Tank Duo</h2>
+          <p class="cb-card__subtitle">Black + White Tank</p>
+          <p class="cb-card__prices">
+            <span class="cb-now">$90</span>
+            <s class="cb-was">$110</s>
+          </p>
+        </a>
+      </li>
+    </ul>
+  {%- else -%}
+  {%- paginate collection.products by section.settings.products_per_page -%}
+    {%- if collection.products_count == 0 -%}
+      <p class="cb-empty">No bundle products in this collection yet.</p>
+    {%- else -%}
+      <ul class="cb-grid">
+        {%- for product in collection.products -%}
+          {%- liquid
+            assign card_variant = product.selected_or_first_available_variant
+            assign card_save = 0
+            if card_variant.compare_at_price > card_variant.price
+              assign card_save = card_variant.compare_at_price | minus: card_variant.price
+            endif
+
+            assign card_subtitle = product.metafields.custom.bundle_subtitle.value | default: product.metafields.custom.bundle_subtitle
+            if card_subtitle == blank
+              assign card_subtitle = product.type
+            endif
+
+            assign card_images = product.media | where: 'media_type', 'image'
+            if product.url contains '?'
+              assign card_url = product.url | append: '&view=bundle'
+            else
+              assign card_url = product.url | append: '?view=bundle'
+            endif
+          -%}
+          <li class="cb-card">
+            <a class="cb-card__link" href="{{ card_url }}">
+              <div class="cb-card__media{% if card_images.size > 1 %} is-pair{% endif %}">
+                {%- if card_save > 0 -%}
+                  <span class="cb-save">Save {{ card_save | money_without_trailing_zeros }}</span>
+                {%- endif -%}
+                {%- if card_images.size > 1 -%}
+                  {%- for media in card_images limit: 2 -%}
+                    {%- assign image_alt = media.alt | default: product.title -%}
+                    {{ media | image_url: width: 1200 | image_tag: alt: image_alt, loading: 'lazy', widths: '400, 600, 900, 1200' }}
+                  {%- endfor -%}
+                {%- elsif product.featured_media -%}
+                  {%- assign image_alt = product.featured_media.alt | default: product.title -%}
+                  {{ product.featured_media | image_url: width: 1400 | image_tag: alt: image_alt, loading: 'lazy', widths: '400, 700, 1000, 1400' }}
+                {%- endif -%}
+              </div>
+              <h2 class="cb-card__title">{{ product.title | escape }}</h2>
+              {%- if card_subtitle != blank -%}
+                <p class="cb-card__subtitle">{{ card_subtitle | escape }}</p>
+              {%- endif -%}
+              <p class="cb-card__prices">
+                <span class="cb-now">{{ card_variant.price | money_without_trailing_zeros }}</span>
+                {%- if card_save > 0 -%}
+                  <s class="cb-was">{{ card_variant.compare_at_price | money_without_trailing_zeros }}</s>
+                {%- endif -%}
+              </p>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if paginate.pages > 1 -%}
+      <nav class="cb-pages" aria-label="Pagination">
+        {%- if paginate.previous -%}
+          <a href="{{ paginate.previous.url }}">Previous</a>
+        {%- endif -%}
+        <span>{{ paginate.current_page }} / {{ paginate.pages }}</span>
+        {%- if paginate.next -%}
+          <a href="{{ paginate.next.url }}">Next</a>
+        {%- endif -%}
+      </nav>
+    {%- endif -%}
+  {%- endpaginate -%}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Creed bundles collection",
+  "tag": "section",
+  "class": "creed-bundles-collection",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "lead",
+      "label": "Lead",
+      "default": "Pair the pieces you train in most, and save."
+    },
+    {
+      "type": "checkbox",
+      "id": "use_collection_description",
+      "label": "Use the collection description when it is set",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pdf_demo",
+      "label": "Show the client demo from the mockup",
+      "info": "Uses the product photos taken from the Bundles mockup. Turn this off when the real bundle products are ready.",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 2,
+      "max": 24,
+      "step": 2,
+      "default": 12
+    }
+  ],
+  "presets": [
+    {
+      "name": "Creed bundles collection"
+    }
+  ]
+}
+{% endschema %}
