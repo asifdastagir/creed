@@ -28,16 +28,8 @@
 
   {%- if section.settings.show_pdf_demo -%}
     {%- liquid
-      assign aero_url = '/products/aeroweave™-baselayer-black?view=bundle'
-      assign tank_url = '/products/nocturn-tank-top-black?view=bundle'
-      for demo_product in collection.products
-        if demo_product.title contains 'Aeroweave'
-          assign aero_url = demo_product.url | append: '?view=bundle'
-        endif
-        if demo_product.title contains 'Nocturn Tank'
-          assign tank_url = demo_product.url | append: '?view=bundle'
-        endif
-      endfor
+      assign aero_url = '/products/aeroweave™-duo'
+      assign tank_url = '/products/nocturn-tank-duo'
     -%}
     <ul class="cb-grid">
       <li class="cb-card">
