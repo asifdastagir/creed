@@ -44,6 +44,46 @@
     endif
   endif
 
+  assign source_product = blank
+  if product.title contains 'Nocturn'
+    assign source_product = all_products['nocturn-tank-top-black']
+  elsif product.title contains 'Aeroweave'
+    assign source_product = all_products['aeroweave™-baselayer-black']
+  endif
+  if source_product == blank or source_product.id == blank
+    assign source_product = product
+  endif
+
+  assign source_description = source_product.description
+  assign source_description = source_description | replace: '<strong>Description</strong><br>', '' | replace: '<strong>Description</strong>', ''
+  assign listing_description = source_description
+  assign listing_fit = blank
+
+  if source_description contains 'Fit Guide'
+    assign listing_description = source_description | split: 'Fit Guide' | first | split: '<p><strong>' | first
+    assign fit_rest = source_description | split: 'Fit Guide' | last
+    if fit_rest contains 'Worn By'
+      assign fit_rest = fit_rest | split: 'Worn By' | first | split: '<p><strong>' | first
+    endif
+    assign listing_fit = '<p><strong>Fit Guide</strong></p>' | append: fit_rest
+  else
+    assign description_parts = source_description | split: '</p>'
+    assign listing_description = description_parts | first | append: '</p>'
+    if description_parts.size > 1
+      assign fit_candidate = description_parts[1]
+      if fit_candidate contains 'silhouette' or fit_candidate contains 'oversized' or fit_candidate contains 'Fit'
+        assign listing_fit = fit_candidate | append: '</p>'
+      endif
+    endif
+  endif
+
+  assign bundle_intro = product.description | split: '</p>' | first
+  if bundle_intro contains 'Key feature' or bundle_intro contains 'Fit Guide'
+    assign bundle_intro = blank
+  elsif bundle_intro != blank
+    assign bundle_intro = bundle_intro | append: '</p>'
+  endif
+
   assign piece_count = product.options.size
   if product.has_only_default_variant
     assign piece_count = 1
@@ -120,10 +160,6 @@
           {%- endif -%}
         </span>
       </div>
-
-      {%- if product.description != blank -%}
-        <div class="cb-copy">{{ product.description }}</div>
-      {%- endif -%}
 
       <form class="cb-options" method="post" action="{{ routes.cart_add_url }}" data-bundle-form>
         <input type="hidden" name="form_type" value="product">
@@ -220,6 +256,58 @@
       {%- if section.settings.discount_note != blank -%}
         <p class="cb-note">{{ section.settings.discount_note | escape }}</p>
       {%- endif -%}
+
+      <div class="cb-details">
+        {%- if bundle_intro != blank or listing_description != blank -%}
+          <div class="block-accordion">
+            <div class="tab-accordion-item">
+              <input type="checkbox" name="tab-accordion" id="cb-description-{{ section.id }}" checked>
+              <label for="cb-description-{{ section.id }}">Description<span class="toggle-arrow"></span></label>
+              <div class="tab-accordion-item-content js-set-height">
+                <div class="tab-accordion-item-content-inside">
+                  <div class="rte">
+                    {{ bundle_intro }}
+                    {{ listing_description }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if source_product.metafields.custom.key_features != blank -%}
+          <div class="block-accordion">
+            <div class="tab-accordion-item">
+              <input type="checkbox" name="tab-accordion" id="cb-features-{{ section.id }}" checked>
+              <label for="cb-features-{{ section.id }}">Key Features<span class="toggle-arrow"></span></label>
+              <div class="tab-accordion-item-content js-set-height">
+                <div class="tab-accordion-item-content-inside">
+                  <div class="rte">
+                    {{ source_product.metafields.custom.key_features | metafield_tag }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if listing_fit != blank or source_product.metafields.custom.sized.value != blank -%}
+          <div class="block-accordion">
+            <div class="tab-accordion-item">
+              <input type="checkbox" name="tab-accordion" id="cb-fit-{{ section.id }}" checked>
+              <label for="cb-fit-{{ section.id }}">Fit<span class="toggle-arrow"></span></label>
+              <div class="tab-accordion-item-content js-set-height">
+                <div class="tab-accordion-item-content-inside">
+                  <div class="rte">
+                    {% render 'product-sized', product: source_product %}
+                    {{ listing_fit }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
     </div>
   </div>
 
