@@ -63,9 +63,16 @@
     assign listing_description = source_description | split: 'Fit Guide' | first | split: '<p><strong>' | first | replace: '<strong></strong>', ''
     assign fit_rest = source_description | split: 'Fit Guide' | last
     if fit_rest contains 'Worn By'
-      assign fit_rest = fit_rest | split: 'Worn By' | first | split: '<p><strong>' | first
+      assign fit_rest = fit_rest | split: 'Worn By' | first
     endif
-    assign listing_fit = '<p><strong>Fit Guide</strong></p>' | append: fit_rest | replace: '<p></p>', '' | replace: '&nbsp;', '' | replace: '<strong></strong>', ''
+    assign listing_fit = '<p><strong>Fit Guide</strong></p>'
+    assign fit_paragraphs = fit_rest | split: '<p>'
+    for paragraph in fit_paragraphs
+      assign paragraph_text = paragraph | strip_html | strip
+      if paragraph_text != blank
+        assign listing_fit = listing_fit | append: '<p>' | append: paragraph
+      endif
+    endfor
   else
     assign description_parts = source_description | split: '</p>'
     assign listing_description = description_parts | first | append: '</p>'
