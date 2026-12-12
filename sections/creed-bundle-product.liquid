@@ -146,6 +146,7 @@
     <div class="cb-product__info">
       <p class="cb-kicker">{{ section.settings.kicker | escape }}</p>
       <h1 class="cb-title">{{ product.title | escape }}</h1>
+      {% render 'product-sized', product: source_product %}
 
       <div class="cb-price-row">
         <span class="cb-now" data-bundle-price>{{ current.price | money_without_trailing_zeros }}</span>
@@ -262,7 +263,7 @@
           <div class="block-accordion">
             <div class="tab-accordion-item">
               <input type="checkbox" name="tab-accordion" id="cb-description-{{ section.id }}" checked>
-              <label for="cb-description-{{ section.id }}">Description<span class="toggle-arrow"></span></label>
+              <label for="cb-description-{{ section.id }}" class="text-uppercase">Description<span class="toggle-arrow"></span></label>
               <div class="tab-accordion-item-content js-set-height">
                 <div class="tab-accordion-item-content-inside">
                   <div class="rte">
@@ -279,7 +280,7 @@
           <div class="block-accordion">
             <div class="tab-accordion-item">
               <input type="checkbox" name="tab-accordion" id="cb-features-{{ section.id }}" checked>
-              <label for="cb-features-{{ section.id }}">Key Features<span class="toggle-arrow"></span></label>
+              <label for="cb-features-{{ section.id }}" class="text-uppercase">Key Features<span class="toggle-arrow"></span></label>
               <div class="tab-accordion-item-content js-set-height">
                 <div class="tab-accordion-item-content-inside">
                   <div class="rte">
@@ -295,7 +296,7 @@
           <div class="block-accordion">
             <div class="tab-accordion-item">
               <input type="checkbox" name="tab-accordion" id="cb-fit-{{ section.id }}" checked>
-              <label for="cb-fit-{{ section.id }}">Fit<span class="toggle-arrow"></span></label>
+              <label for="cb-fit-{{ section.id }}" class="text-uppercase">Fit<span class="toggle-arrow"></span></label>
               <div class="tab-accordion-item-content js-set-height">
                 <div class="tab-accordion-item-content-inside">
                   <div class="rte">

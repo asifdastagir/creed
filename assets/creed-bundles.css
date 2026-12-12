@@ -370,6 +370,23 @@
   margin: 10px 0 0;
 }
 
+.cb-details {
+  margin-top: 28px;
+}
+
+.cb-details .rte ul {
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.cb-details .product-sized-metafield {
+  margin-bottom: 12px;
+}
+
+.cb-product__info > .product-sized-metafield {
+  margin-top: 12px;
+}
+
 @media (max-width: 900px) {
   .cb {
     padding: 20px 16px 72px;
