@@ -60,12 +60,12 @@
   assign listing_fit = blank
 
   if source_description contains 'Fit Guide'
-    assign listing_description = source_description | split: 'Fit Guide' | first | split: '<p><strong>' | first
+    assign listing_description = source_description | split: 'Fit Guide' | first | split: '<p><strong>' | first | replace: '<strong></strong>', ''
     assign fit_rest = source_description | split: 'Fit Guide' | last
     if fit_rest contains 'Worn By'
       assign fit_rest = fit_rest | split: 'Worn By' | first | split: '<p><strong>' | first
     endif
-    assign listing_fit = '<p><strong>Fit Guide</strong></p>' | append: fit_rest
+    assign listing_fit = '<p><strong>Fit Guide</strong></p>' | append: fit_rest | replace: '<p></p>', '' | replace: '&nbsp;', '' | replace: '<strong></strong>', ''
   else
     assign description_parts = source_description | split: '</p>'
     assign listing_description = description_parts | first | append: '</p>'
