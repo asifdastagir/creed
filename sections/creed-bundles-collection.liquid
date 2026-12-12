@@ -28,38 +28,72 @@
 
   {%- if section.settings.show_pdf_demo -%}
     {%- liquid
-      assign aero_url = '/products/aeroweave™-duo'
-      assign tank_url = '/products/nocturn-tank-duo'
+      assign aero_product = all_products['aeroweave™-duo']
+      assign tank_product = all_products['nocturn-tank-duo']
     -%}
     <ul class="cb-grid">
-      <li class="cb-card">
-        <a class="cb-card__link" href="{{ aero_url }}">
-          <div class="cb-card__media">
-            <span class="cb-save">Save $43</span>
-            <img src="{{ 'creed-bundle-aeroweave-duo.jpg' | asset_url }}" alt="Aeroweave Duo, black and white baselayer" width="1600" height="1020">
-          </div>
-          <h2 class="cb-card__title">Aeroweave™ Duo</h2>
-          <p class="cb-card__subtitle">Black + White Baselayer</p>
-          <p class="cb-card__prices">
-            <span class="cb-now">$115</span>
-            <s class="cb-was">$158</s>
-          </p>
-        </a>
-      </li>
-      <li class="cb-card">
-        <a class="cb-card__link" href="{{ tank_url }}">
-          <div class="cb-card__media">
-            <span class="cb-save">Save $20</span>
-            <img src="{{ 'creed-bundle-nocturn-duo.jpg' | asset_url }}" alt="Nocturn Tank Duo, black and white tank" width="1720" height="1100">
-          </div>
-          <h2 class="cb-card__title">Nocturn Tank Duo</h2>
-          <p class="cb-card__subtitle">Black + White Tank</p>
-          <p class="cb-card__prices">
-            <span class="cb-now">$90</span>
-            <s class="cb-was">$110</s>
-          </p>
-        </a>
-      </li>
+      {%- assign demo_handles = 'aeroweave™-duo|nocturn-tank-duo' | split: '|' -%}
+      {%- for demo_handle in demo_handles -%}
+        {%- liquid
+          if demo_handle == 'aeroweave™-duo'
+            assign card_product = aero_product
+            assign fallback_image = 'creed-bundle-aeroweave-duo.jpg'
+            assign fallback_title = 'Aeroweave™ Duo'
+            assign fallback_subtitle = 'Black + White Baselayer'
+            assign fallback_url = '/products/aeroweave™-duo'
+          else
+            assign card_product = tank_product
+            assign fallback_image = 'creed-bundle-nocturn-duo.jpg'
+            assign fallback_title = 'Nocturn Tank Duo'
+            assign fallback_subtitle = 'Black + White Tank'
+            assign fallback_url = '/products/nocturn-tank-duo'
+          endif
+
+          assign card_variant = card_product.selected_or_first_available_variant
+          assign card_save = 0
+          if card_variant.compare_at_price > card_variant.price
+            assign card_save = card_variant.compare_at_price | minus: card_variant.price
+          endif
+          assign card_subtitle = card_product.type | default: fallback_subtitle
+          assign card_image = card_product.featured_media
+          if card_image == blank
+            assign card_image = card_product.featured_image
+          endif
+        -%}
+        <li class="cb-card">
+          <a class="cb-card__link" href="{% if card_product != blank %}{{ card_product.url }}{% else %}{{ fallback_url }}{% endif %}">
+            <div class="cb-card__media">
+              {%- if card_save > 0 -%}
+                <span class="cb-save">Save {{ card_save | money_without_trailing_zeros }}</span>
+              {%- endif -%}
+              {%- if card_image != blank -%}
+                {%- assign image_alt = card_image.alt | default: card_product.title -%}
+                {{ card_image | image_url: width: 1400 | image_tag: alt: image_alt, loading: 'lazy', widths: '400, 700, 1000, 1400' }}
+              {%- else -%}
+                <img src="{{ fallback_image | asset_url }}" alt="{{ fallback_title | escape }}" width="1600" height="1020">
+              {%- endif -%}
+            </div>
+            <h2 class="cb-card__title">{% if card_product != blank %}{{ card_product.title | escape }}{% else %}{{ fallback_title | escape }}{% endif %}</h2>
+            {%- if card_subtitle != blank -%}
+              <p class="cb-card__subtitle">{{ card_subtitle | escape }}</p>
+            {%- endif -%}
+            <p class="cb-card__prices">
+              {%- if card_product != blank -%}
+                <span class="cb-now">{{ card_variant.price | money_without_trailing_zeros }}</span>
+                {%- if card_save > 0 -%}
+                  <s class="cb-was">{{ card_variant.compare_at_price | money_without_trailing_zeros }}</s>
+                {%- endif -%}
+              {%- elsif demo_handle == 'aeroweave™-duo' -%}
+                <span class="cb-now">$115</span>
+                <s class="cb-was">$158</s>
+              {%- else -%}
+                <span class="cb-now">$90</span>
+                <s class="cb-was">$110</s>
+              {%- endif -%}
+            </p>
+          </a>
+        </li>
+      {%- endfor -%}
     </ul>
   {%- else -%}
   {%- paginate collection.products by section.settings.products_per_page -%}

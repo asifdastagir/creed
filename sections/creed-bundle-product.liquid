@@ -25,6 +25,24 @@
   if size_guide_url == blank and section.settings.size_guide_url != blank
     assign size_guide_url = section.settings.size_guide_url
   endif
+  if size_guide_url == blank
+    assign guide_product = blank
+    if product.title contains 'Nocturn'
+      assign guide_product = all_products['nocturn-tank-top-white']
+    elsif product.title contains 'Aeroweave'
+      assign guide_product = all_products['aeroweave™-baselayer-black']
+    endif
+    if guide_product != blank
+      assign guide_file = guide_product.metafields.custom.size_guide.value
+      if guide_file != blank
+        if guide_file.url != blank
+          assign size_guide_url = guide_file.url
+        else
+          assign size_guide_url = guide_file | file_url
+        endif
+      endif
+    endif
+  endif
 
   assign piece_count = product.options.size
   if product.has_only_default_variant
@@ -67,23 +85,21 @@
   </nav>
 
   <div class="cb-product__layout">
-    {%- liquid
-      assign demo_photos = false
-      if product.title contains 'Aeroweave' or product.title contains 'Nocturn'
-        assign demo_photos = true
-      endif
-    -%}
-    <div class="cb-product__media{% if demo_photos and product.title contains 'Aeroweave' %} is-pair{% elsif product_images.size == 2 %} is-pair{% endif %}">
-      {%- if demo_photos and product.title contains 'Nocturn' -%}
-        <img src="{{ 'creed-bundle-nocturn-duo.jpg' | asset_url }}" alt="Nocturn Tank Duo" width="1720" height="1100">
-      {%- elsif demo_photos -%}
-        <img src="{{ 'creed-bundle-aeroweave-black.jpg' | asset_url }}" alt="Black Aeroweave Baselayer" width="1220" height="1630">
-        <img src="{{ 'creed-bundle-aeroweave-white.jpg' | asset_url }}" alt="White Aeroweave Baselayer" width="1220" height="1630">
-      {%- elsif product_images.size > 0 -%}
+    <div class="cb-product__media">
+      {%- if product_images.size > 0 -%}
         {%- for media in product_images -%}
           {%- assign image_alt = media.alt | default: product.title -%}
-          {{ media | image_url: width: 1600 | image_tag: alt: image_alt, loading: 'lazy', widths: '500, 800, 1200, 1600' }}
+          {%- if forloop.first -%}
+            {{ media | image_url: width: 1600 | image_tag: alt: image_alt, loading: 'eager', widths: '500, 800, 1200, 1600' }}
+          {%- else -%}
+            {{ media | image_url: width: 1600 | image_tag: alt: image_alt, loading: 'lazy', widths: '500, 800, 1200, 1600' }}
+          {%- endif -%}
         {%- endfor -%}
+      {%- elsif product.title contains 'Nocturn' -%}
+        <img src="{{ 'creed-bundle-nocturn-duo.jpg' | asset_url }}" alt="{{ product.title | escape }}" width="1720" height="1100">
+      {%- elsif product.title contains 'Aeroweave' -%}
+        <img src="{{ 'creed-bundle-aeroweave-black.jpg' | asset_url }}" alt="Black Aeroweave Baselayer" width="1220" height="1630">
+        <img src="{{ 'creed-bundle-aeroweave-white.jpg' | asset_url }}" alt="White Aeroweave Baselayer" width="1220" height="1630">
       {%- endif -%}
     </div>
 
