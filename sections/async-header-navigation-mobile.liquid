@@ -112,6 +112,9 @@
                   {%- endif -%}
                 </li>
               {%- endfor -%}
+              {%- if shop.customer_accounts_enabled -%}
+                <li class="creed-menu-account"><a href="{{ routes.account_url }}">{{ 'customer.account.title' | t }}</a></li>
+              {%- endif -%}
             </ul>
           </div>
         </slide-menu>
