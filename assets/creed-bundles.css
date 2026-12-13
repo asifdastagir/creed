@@ -485,3 +485,11 @@
   .cb-gallery__thumbs { padding: 0 16px; }
   .cb-gallery__thumb { flex-basis: 60px; }
 }
+
+/* Keep the button readable before sizes are chosen */
+.cb-submit:disabled {
+  background: #fff;
+  border-color: #111;
+  color: #111;
+  opacity: 1;
+}
