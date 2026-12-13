@@ -499,3 +499,21 @@
 .cb-dynamic.is-disabled { opacity: 0.4; pointer-events: none; }
 .cb-dynamic .shopify-payment-button__button { min-height: 52px; border-radius: 0; }
 .cb-dynamic .shopify-payment-button__more-options { font-size: 12px; margin-top: 8px; }
+
+/* Bundles collection: raised frame around each bundle image, matching the product cards */
+.cb-card__media {
+  border: 1px solid #ececec;
+  padding: 14px;
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.08), 0 12px 28px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+@media (hover: hover) {
+  .cb-card__link:hover .cb-card__media {
+    transform: translateY(-3px);
+    box-shadow: 0 0 14px rgba(0, 0, 0, 0.1), 0 18px 36px rgba(0, 0, 0, 0.12);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cb-card__media { transition: none; }
+  .cb-card__link:hover .cb-card__media { transform: none; }
+}
