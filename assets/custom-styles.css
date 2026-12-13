@@ -5453,3 +5453,5 @@ html {
     border: solid 1px rgb(216, 216, 216) !important;
     box-sizing: border-box;
 }
+/* Product page sections: open sections size to their real content, no empty gaps */
+.block-accordion div > input:checked ~ .tab-accordion-item-content { height: auto !important; }
