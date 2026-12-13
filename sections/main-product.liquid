@@ -839,15 +839,23 @@
               (function () {
                 if (window.__creedFitLink) return;
                 window.__creedFitLink = true;
-                document.addEventListener('click', function (e) {
+                function openFit(e) {
                   var btn = e.target.closest && e.target.closest('[data-creed-fit-open]');
                   if (!btn) return;
+                  e.preventDefault();
                   var box = document.querySelector('[data-creed-fit]');
                   if (!box) return;
                   var input = box.querySelector('input[type="checkbox"]');
-                  if (input && !input.checked) input.click();
-                  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                });
+                  if (input && !input.checked) {
+                    input.checked = true;
+                    input.dispatchEvent(new Event('change', { bubbles: true }));
+                  }
+                  var content = box.querySelector('.tab-accordion-item-content');
+                  if (content) content.style.height = 'auto';
+                  var top = box.getBoundingClientRect().top + window.pageYOffset - 90;
+                  window.scrollTo({ top: top, behavior: 'smooth' });
+                }
+                document.addEventListener('click', openFit, true);
               })();
             </script>
           {%- when 'creed_bundle_upsell' -%}
