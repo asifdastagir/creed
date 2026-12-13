@@ -153,6 +153,19 @@
       <h3 class="prd-name"><a href="{{ product_url_collection }}" class="" data-url>{{ product.title | escape | truncate: settings.product_card_title_truncate, '..' }}</a></h3>
       {%- render 'price', product: product, use_variant: true, render: true, product_card_style_1: true, product_form_id: product_form_id, product_card: true -%}
     </div>
+    {%- if request.page_type == 'collection' -%}
+      <div class="prd-2up">
+        {%- assign prd_2up_count = product.metafields.reviews.rating_count.value | default: 0 -%}
+        <div class="prd-2up__rating">
+          {%- if prd_2up_count > 0 -%}
+            <span aria-hidden="true">&#9733;</span> {{ product.metafields.reviews.rating.value.rating | round: 1 }} <span class="prd-2up__count">({{ prd_2up_count }})</span>
+          {%- endif -%}
+        </div>
+        <a class="prd-2up__btn" href="{{ product_url_collection }}" aria-label="View {{ product.title | escape }}">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </a>
+      </div>
+    {%- endif -%}
     
      <p class="prd-des mb-1 line-clamp-3">
       {{ product.description | strip_html | truncate: 100 }}
