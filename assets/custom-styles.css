@@ -5489,3 +5489,6 @@ button-animated, button-animated * { animation: none !important; }
 .sticky-add-to-cart-action button[name="add"][disabled] { background: #e9e9e9 !important; border-color: #e9e9e9 !important; color: #888 !important; }
 .cb-submit { border-radius: 999px !important; }
 .cb-dynamic .shopify-payment-button__button { border-radius: 999px !important; overflow: hidden; }
+
+/* Homepage Shop Nocturn row sits closer to the hero on mobile */
+@media (max-width: 1023px) { section.product-carousel.py-6 { padding-top: 42px !important; } }

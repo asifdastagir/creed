@@ -104,7 +104,7 @@
   assign hc_desc_font = section.settings.description_font
 -%}
 <style>
-  #heroCarousel-{{ section.id }}.hero-carousel--short { height: 73vh; height: 73svh; min-height: 470px; }
+  #heroCarousel-{{ section.id }}.hero-carousel--short { height: calc(73vh + 18px); height: calc(73svh + 18px); min-height: 488px; }
   @media (min-width: 1024px) { #heroCarousel-{{ section.id }}.hero-carousel--short { height: 100vh; min-height: 0; max-height: none; } }
   {{ hc_heading_font | font_face: font_display: 'swap' }}
   {{ hc_desc_font | font_face: font_display: 'swap' }}
