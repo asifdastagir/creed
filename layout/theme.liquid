@@ -60,6 +60,8 @@ endif
 
     {{ content_for_layout }}
 
+    {% comment %} Floating Shop Men + cart buttons removed (duplicated the header) {% endcomment %}
+    {% comment %}
     <div
       class="sticky left-0 w-viewport z-40 bottom-0 pointer-events-none h-0 overflow-visible  items-end justify-end px-gutter hidden lg:flex">
       <div class="w-full flex items-end justify-end gap-2.25 overflow-visible h-max -sm:grid -sm:grid-cols-2">
@@ -80,6 +82,7 @@ endif
 
       </div>
     </div>
+    {% endcomment %}
   </main>
 
   {% section 'footer' %}
