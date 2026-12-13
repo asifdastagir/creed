@@ -5,7 +5,9 @@
 
   function initBundle(root) {
     var dataNode = root.querySelector("[data-bundle-variants]");
-    var form = root.querySelector("[data-bundle-form]");
+    var form = root.querySelector("[data-bundle-form]") || root.querySelector("form.cb-options");
+    var dynamicBox = root.querySelector("[data-cb-dynamic]");
+    function showDynamic(on) { if (!dynamicBox) return; dynamicBox.classList.toggle("is-disabled", !on); dynamicBox.setAttribute("aria-disabled", on ? "false" : "true"); }
     if (!dataNode || !form) return;
 
     var variants;
@@ -39,6 +41,7 @@
         idInput.value = "";
         submit.disabled = true;
         submit.textContent = pendingLabel;
+        showDynamic(false);
         return;
       }
 
@@ -46,12 +49,14 @@
         idInput.value = "";
         submit.disabled = true;
         submit.textContent = soldLabel;
+        showDynamic(false);
         return;
       }
 
       idInput.value = String(variant.id);
       submit.disabled = false;
       submit.textContent = addLabel;
+      showDynamic(true);
 
       if (priceNode) priceNode.textContent = variant.price_label;
       if (compareNode) {
@@ -87,6 +92,7 @@
         idInput.value = "";
         submit.disabled = true;
         submit.textContent = pendingLabel;
+        showDynamic(false);
         if (summaryNode) summaryNode.hidden = true;
         return;
       }
@@ -95,6 +101,7 @@
       idInput.value = variant ? String(variant.id) : "";
       submit.disabled = !idInput.value;
       submit.textContent = addLabel;
+      showDynamic(true);
       if (summaryNode) {
         summaryNode.hidden = false;
         summaryNode.textContent = summary.join(" + ");

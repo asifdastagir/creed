@@ -192,9 +192,7 @@
         </span>
       </div>
 
-      <form class="cb-options" method="post" action="{{ routes.cart_add_url }}" data-bundle-form>
-        <input type="hidden" name="form_type" value="product">
-        <input type="hidden" name="utf8" value="✓">
+      {%- form 'product', product, class: 'cb-options' -%}
         <input type="hidden" name="quantity" value="1">
         <input
           type="hidden"
@@ -265,7 +263,10 @@
         >
           {{ pending_label | escape }}
         </button>
-      </form>
+        <div class="cb-dynamic is-disabled" data-cb-dynamic aria-disabled="true">
+          {{ form | payment_button }}
+        </div>
+      {%- endform -%}
 
       {%- if use_piece_sizes -%}
         <p class="cb-meta">Includes 1 x Black, 1 x White</p>

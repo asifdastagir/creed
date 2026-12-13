@@ -493,3 +493,9 @@
   color: #111;
   opacity: 1;
 }
+
+/* Shop Pay / express checkout under add to cart */
+.cb-dynamic { margin-top: 10px; }
+.cb-dynamic.is-disabled { opacity: 0.4; pointer-events: none; }
+.cb-dynamic .shopify-payment-button__button { min-height: 52px; border-radius: 0; }
+.cb-dynamic .shopify-payment-button__more-options { font-size: 12px; margin-top: 8px; }
