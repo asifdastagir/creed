@@ -106,7 +106,7 @@
           "settings": {
             "spacing_blocks": 30,
             "use_global_blocks_desktop_space": true,
-            "opened": true,
+            "opened": false,
             "heading": "Model Details"
           }
         },
@@ -115,7 +115,7 @@
           "settings": {
             "spacing_blocks": 30,
             "use_global_blocks_desktop_space": true,
-            "opened": true,
+            "opened": false,
             "heading": "Designed For",
             "content": "<p>{{ product.metafields.custom.design_for_product | metafield_tag }}</p>",
             "page": ""
@@ -126,7 +126,7 @@
           "settings": {
             "spacing_blocks": 30,
             "use_global_blocks_desktop_space": true,
-            "opened": true,
+            "opened": false,
             "heading": "Material Tech ",
             "content": "{{ product.metafields.custom.material_tech | metafield_tag }}",
             "page": ""
@@ -137,7 +137,7 @@
           "settings": {
             "spacing_blocks": 30,
             "use_global_blocks_desktop_space": true,
-            "opened": true,
+            "opened": false,
             "heading": "Key Features",
             "content": "{{ product.metafields.custom.key_features | metafield_tag }}",
             "page": ""
