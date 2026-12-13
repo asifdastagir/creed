@@ -5518,8 +5518,8 @@ button-animated, button-animated * { animation: none !important; }
 }
 
 /* Fit type as grey subtext right under the product name */
-.prd-block-name[data-creed-fit]::after {
-  content: attr(data-creed-fit);
+.prd-block-name[data-fit-label]::after {
+  content: attr(data-fit-label);
   display: block;
   margin-top: 4px;
   font-family: var(--body-font-family, inherit);
@@ -5530,8 +5530,8 @@ button-animated, button-animated * { animation: none !important; }
   text-transform: uppercase;
   color: #6f6f6f;
 }
-.prd-block-name[data-creed-fit] { line-height: 1.15 !important; }
-.prd-block-name[data-creed-fit]::after { margin-top: 3px; line-height: 1.2; }
+.prd-block-name[data-fit-label] { line-height: 1.15 !important; }
+.prd-block-name[data-fit-label]::after { margin-top: 3px; line-height: 1.2; }
 
 /* Shop grid: name and price get their own strip below the photo, never touching it */
 @media (min-width: 768px) {

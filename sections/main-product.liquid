@@ -384,7 +384,7 @@
                 endif
               endfor
             -%}
-            <h1 class="prd-block-name  mt-product-global" {% if creed_fit_label != blank %}data-creed-fit="{{ creed_fit_label | escape }}"{% endif %} {% render 'product-block-style', block: block %} {{ block.shopify_attributes }}>
+            <h1 class="prd-block-name  mt-product-global" {% if creed_fit_label != blank %}data-fit-label="{{ creed_fit_label | escape }}"{% endif %} {% render 'product-block-style', block: block %} {{ block.shopify_attributes }}>
               {{ product.title | escape }}
             </h1>
           {%- when 'meta_extended' -%}
