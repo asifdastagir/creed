@@ -81,7 +81,11 @@
         "collection": "new-collection",
         "limit": 12,
         "margin_top": 0,
-        "margin_bottom": 40
+        "margin_bottom": 0,
+        "link_1_label": "Shop all",
+        "link_1_url": "shopify://collections/all",
+        "link_2_label": "Shop bundles",
+        "link_2_url": "shopify://collections/bundles"
       }
     },
     "index_product_carousel_Mnqkxp": {

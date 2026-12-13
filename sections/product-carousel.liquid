@@ -11,28 +11,27 @@
 
 <section
   id="productCarousel-{{ section.id }}"
-  class="product-carousel component bg-white py-10 lg:py-16"
+  class="product-carousel component bg-white py-6 lg:py-8"
   style="margin-top: {{ section.settings.margin_top }}px; margin-bottom: {{ section.settings.margin_bottom }}px;"
 >
   <div class="container">
-    <div class="product-carousel__header text-center mb-8 lg:mb-12">
-      {% if section.settings.eyebrow != blank %}
-        <p class="product-carousel__eyebrow tracking-[0.15em] uppercase text-[11px] lg:text-[12px] text-[#9A9A9A] mb-2">
-          {{ section.settings.eyebrow }}
-        </p>
-      {% endif %}
-
-      {% if section.settings.heading != blank %}
-        <h2 class="product-carousel__heading uppercase tracking-[0.04em] text-[28px] lg:text-[42px] font-semibold text-black leading-none mb-3">
-          {{ section.settings.heading }}
-        </h2>
-      {% endif %}
-
-      {% if section.settings.swipe_label != blank %}
-        <p class="product-carousel__swipe tracking-[0.18em] uppercase text-[11px] lg:text-[12px] text-[#9A9A9A]">
-          {{ section.settings.swipe_label }}
-        </p>
-      {% endif %}
+    <div class="product-carousel__header pc-head">
+      <div class="pc-head__text">
+        {% if section.settings.eyebrow != blank %}
+          <p class="pc-head__eyebrow">{{ section.settings.eyebrow }}</p>
+        {% endif %}
+        {% if section.settings.heading != blank %}
+          <h2 class="pc-head__title">{{ section.settings.heading }}</h2>
+        {% endif %}
+      </div>
+      <div class="pc-head__links">
+        {% if section.settings.link_1_label != blank and section.settings.link_1_url != blank %}
+          <a class="pc-head__link" href="{{ section.settings.link_1_url }}">{{ section.settings.link_1_label }}</a>
+        {% endif %}
+        {% if section.settings.link_2_label != blank and section.settings.link_2_url != blank %}
+          <a class="pc-head__link" href="{{ section.settings.link_2_url }}">{{ section.settings.link_2_label }}</a>
+        {% endif %}
+      </div>
     </div>
 
     <div class="product-carousel__slider">
@@ -61,7 +60,7 @@
                         data-product-url="{{ product.url }}"
                       {% endif %}
                     >
-                      <div class="product-carousel__media relative overflow-hidden bg-[#FFFFFF] aspect-[3/4] mb-3 lg:mb-4 border border-black">
+                      <div class="product-carousel__media relative overflow-hidden bg-[#FFFFFF] aspect-[3/4] mb-2 border border-black">
                         {% if default_image != blank %}
                           <img
                             src="{{ default_image | image_url: width: 800 }}"
@@ -84,16 +83,16 @@
                         {%- endif -%}
 
                         {% if category_label != blank %}
-                          <p class="product-carousel__category tracking-[0.14em] uppercase text-[10px] lg:text-[11px] text-[#9A9A9A] mb-1">
+                          <p class="product-carousel__category tracking-[0.14em] uppercase text-[9px] lg:text-[10px] text-[#9A9A9A] mb-1">
                             {{ category_label }}
                           </p>
                         {% endif %}
 
-                        <h3 class="product-carousel__title text-[15px] lg:text-[16px] text-black leading-snug mb-1" data-product-title>
+                        <h3 class="product-carousel__title text-[12px] lg:text-[13px] text-black leading-snug mb-0.5" data-product-title>
                           {{ product.title | escape }}
                         </h3>
 
-                        <p class="product-carousel__price text-[14px] lg:text-[15px] text-[#8A8A8A] mb-2" data-product-price>
+                        <p class="product-carousel__price text-[12px] lg:text-[13px] text-[#8A8A8A] mb-1" data-product-price>
                           {{ default_variant.price | money }}
                           {% if default_variant.compare_at_price > default_variant.price %}
                             <span class="line-through ml-1 opacity-70">{{ default_variant.compare_at_price | money }}</span>
@@ -147,8 +146,8 @@
 
         <script type="application/json">
           {
-            "slidesPerView": 1.2,
-            "spaceBetween": 12,
+            "slidesPerView": 2.5,
+            "spaceBetween": 8,
             "watchOverflow": true,
             "grabCursor": true,
             "preventClicks": false,
@@ -157,16 +156,16 @@
             "noSwipingClass": "swiper-no-swiping",
             "breakpoints": {
               "768": {
-                "slidesPerView": 3,
-                "spaceBetween": 16
+                "slidesPerView": 4.2,
+                "spaceBetween": 12
               },
               "1024": {
-                "slidesPerView": 4,
-                "spaceBetween": 18
+                "slidesPerView": 5.2,
+                "spaceBetween": 12
               },
               "1280": {
-                "slidesPerView": 5.3,
-                "spaceBetween": 20
+                "slidesPerView": 6.3,
+                "spaceBetween": 14
               }
             }
           }
@@ -177,6 +176,16 @@
 </section>
 
 <style>
+  .pc-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .pc-head__eyebrow { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #9a9a9a; margin: 0 0 4px; }
+  .pc-head__title { font-size: 18px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1; margin: 0; color: #111; }
+  .pc-head__links { display: flex; gap: 14px; flex-shrink: 0; }
+  .pc-head__link { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #111; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  @media (min-width: 1024px) {
+    .pc-head { margin-bottom: 18px; }
+    .pc-head__title { font-size: 22px; }
+    .pc-head__link { font-size: 12px; }
+  }
   #productCarousel-{{ section.id }} .product-carousel-swiper {
     overflow: hidden;
   }
@@ -384,6 +393,28 @@
       "id": "swipe_label",
       "label": "Swipe label",
       "default": "SWIPE TO BROWSE →"
+    },
+    {
+      "type": "text",
+      "id": "link_1_label",
+      "label": "Header link 1 label",
+      "default": "Shop all"
+    },
+    {
+      "type": "url",
+      "id": "link_1_url",
+      "label": "Header link 1"
+    },
+    {
+      "type": "text",
+      "id": "link_2_label",
+      "label": "Header link 2 label",
+      "default": "Shop bundles"
+    },
+    {
+      "type": "url",
+      "id": "link_2_url",
+      "label": "Header link 2"
     },
     {
       "type": "header",
