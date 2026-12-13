@@ -58,7 +58,8 @@
         "heading_alignment": "center",
         "heading": "Recently Viewed Products",
         "subtitle": ""
-      }
+      },
+      "disabled": true
     },
     "complete_look": {
       "type": "creed-complete-look",
