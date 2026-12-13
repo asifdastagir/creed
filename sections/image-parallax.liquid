@@ -4,7 +4,8 @@
 
 <section 
   id="textAndParallaxComponent-{{ section.id }}"
-  class="textAndParallaxComponent bg-yellow component relative px-gutter min-h-screen flex flex-col bg-white-true text-black mt-[{{ section.settings.margin_top }}px] mb-[{{ section.settings.margin_bottom }}px]"
+  style="background-color: {{ section.settings.background_color | default: '#EDEEF0' }};"
+  class="textAndParallaxComponent component relative px-gutter min-h-screen flex flex-col bg-white-true text-black mt-[{{ section.settings.margin_top }}px] mb-[{{ section.settings.margin_bottom }}px]"
   data-parallax-container
 >
   <div class="relative z-10 grid-layout py-6 lg:py-8 gap-y-6 mb-10">
@@ -66,6 +67,12 @@
   "tag": "section",
   "class": "text-parallax",
   "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#EDEEF0"
+    },
     {
       "type": "text",
       "id": "subtitle",
