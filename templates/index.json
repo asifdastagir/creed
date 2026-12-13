@@ -44,13 +44,15 @@
         "heading_line_1": "WINTER 26'",
         "heading_line_2": "NOCTURN VOL.1",
         "volume_label": "",
-        "description": "ᴘᴇʀꜰᴏʀᴍᴀɴᴄᴇ ꜱᴘᴏʀᴛꜱᴡᴇᴀʀ ꜰᴏʀ ᴛʜᴇ ꜰᴀɪᴛʜꜰᴜʟ",
+        "description": "Performance sportswear for the faithful",
         "button_label": "Shop now",
         "button_url": "shopify://collections/all",
         "enable_autoplay": true,
         "autoplay_delay": 5000,
         "transition_speed": 800,
-        "enable_loop": true
+        "enable_loop": true,
+        "heading_font": "archivo_n9",
+        "description_font": "archivo_n4"
       }
     },
     "hero_video_A3zCNf": {

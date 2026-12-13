@@ -61,7 +61,7 @@
   </div>
 
   <div class="absolute inset-0 z-10 px-gutter grid-layout h-full pointer-events-none">
-    <div class="row-start-1 col-start-1 col-end-8 sm:col-start-1 sm:col-end-5 md:col-start-1 md:col-end-6 flex items-end mb-[100px] lg:mb-[40px] pb-20 lg:pb-8">
+    <div class="row-start-1 col-start-1 col-end-8 sm:col-start-1 sm:col-end-5 md:col-start-1 md:col-end-6 flex items-end hero-carousel__copy">
       <div class="flex flex-col gap-0 pointer-events-auto">
         {% if section.settings.heading_line_1 != blank or section.settings.heading_line_2 != blank %}
           <h4 class="text-[200] text-[20px] lg:text-[26px] tracking-[12px]">
@@ -69,7 +69,7 @@
               <span class="flex">{{ section.settings.heading_line_1 }}</span>
             {% endif %}
           </h4>
-          <h2 class="lead-text">
+          <h2 class="lead-text hero-carousel__title">
             {% if section.settings.heading_line_2 != blank %}
               <span class="flex">{{ section.settings.heading_line_2 }}</span>
             {% endif %}
@@ -83,13 +83,13 @@
         {% endif %}
 
         {% if section.settings.description != blank %}
-          <h6 class="w-full tracking-[0.15em] text-[18px] lg:text-[22px]">{{ section.settings.description }}</h6>
+          <h6 class="w-full hero-carousel__desc">{{ section.settings.description }}</h6>
         {% endif %}
 
         {% if section.settings.button_label != blank %}
           <a
             href="{{ section.settings.button_url | default: '#' }}"
-            class="flex items-center text-pre medium group/play w-fit px-[20px] py-[12px] bg-white text-black rounded-[3px] mt-2"
+            class="flex items-center text-pre medium group/play w-fit px-[20px] py-[12px] bg-white text-black rounded-[3px] hero-carousel__btn"
           >
             <span>{{ section.settings.button_label }}</span>
           </a>
@@ -98,6 +98,46 @@
     </div>
   </div>
 </section>
+
+{%- liquid
+  assign hc_heading_font = section.settings.heading_font
+  assign hc_desc_font = section.settings.description_font
+-%}
+<style>
+  {{ hc_heading_font | font_face: font_display: 'swap' }}
+  {{ hc_desc_font | font_face: font_display: 'swap' }}
+  #heroCarousel-{{ section.id }} .hero-carousel__title {
+    font-family: {{ hc_heading_font.family }}, {{ hc_heading_font.fallback_families }};
+    font-weight: {{ hc_heading_font.weight }};
+    font-style: {{ hc_heading_font.style }};
+    font-size: 22px;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  #heroCarousel-{{ section.id }} .hero-carousel__desc {
+    font-family: {{ hc_desc_font.family }}, {{ hc_desc_font.fallback_families }};
+    font-weight: {{ hc_desc_font.weight }};
+    font-style: {{ hc_desc_font.style }};
+    font-size: 15px;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  #heroCarousel-{{ section.id }} .hero-carousel__copy { padding-bottom: 172px; }
+  #heroCarousel-{{ section.id }} .hero-carousel__btn { margin-top: 20px; }
+  #heroCarousel-{{ section.id }} h4 span,
+  #heroCarousel-{{ section.id }} .hero-carousel__desc { white-space: nowrap; }
+  @media (min-width: 768px) {
+    #heroCarousel-{{ section.id }} .hero-carousel__title { font-size: 3.571rem; }
+  }
+  @media (min-width: 1024px) {
+    #heroCarousel-{{ section.id }} .hero-carousel__desc { font-size: 22px; }
+    #heroCarousel-{{ section.id }} .hero-carousel__title { font-size: 8.571rem; }
+    #heroCarousel-{{ section.id }} .hero-carousel__copy { padding-bottom: 48px; }
+    #heroCarousel-{{ section.id }} .hero-carousel__btn { margin-top: 24px; }
+  }
+</style>
 
 {% if section.blocks.size > 1 %}
   <style>
@@ -195,6 +235,18 @@
       "type": "url",
       "id": "button_url",
       "label": "Button link"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Heading line 2 font",
+      "default": "archivo_n9"
+    },
+    {
+      "type": "font_picker",
+      "id": "description_font",
+      "label": "Description font",
+      "default": "archivo_n4"
     },
     {
       "type": "header",
