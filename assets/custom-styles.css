@@ -5455,3 +5455,37 @@ html {
 }
 /* Product page sections: open sections size to their real content, no empty gaps */
 .block-accordion div > input:checked ~ .tab-accordion-item-content { height: auto !important; }
+
+/* Product page Add to cart: solid black pill, clearly a button on every screen */
+#product-form-add-to-cart {
+  background: #111 !important;
+  color: #fff !important;
+  border: 1px solid #111 !important;
+  border-radius: 999px !important;
+  min-height: 44px !important;
+  padding: 0 20px !important;
+  font-size: 12px !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  animation: none !important;
+}
+#product-form-add-to-cart:hover { background: #fff !important; color: #111 !important; }
+#product-form-add-to-cart[disabled] { background: #e9e9e9 !important; border-color: #e9e9e9 !important; color: #888 !important; }
+button-animated, button-animated * { animation: none !important; }
+
+/* Same black pill on the sticky add to cart bar and the bundle pages */
+.sticky-add-to-cart-action button[name="add"] {
+  background: #111 !important;
+  color: #fff !important;
+  border: 1px solid #111 !important;
+  border-radius: 999px !important;
+  min-height: 40px !important;
+  padding: 0 18px !important;
+  font-size: 12px !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  animation: none !important;
+}
+.sticky-add-to-cart-action button[name="add"][disabled] { background: #e9e9e9 !important; border-color: #e9e9e9 !important; color: #888 !important; }
+.cb-submit { border-radius: 999px !important; }
+.cb-dynamic .shopify-payment-button__button { border-radius: 999px !important; overflow: hidden; }

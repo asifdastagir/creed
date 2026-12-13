@@ -89,7 +89,7 @@
             "button_height": 40,
             "button_height_mobile": 40,
             "add_to_cart_ajax": true,
-            "button_animation": "shakeX",
+            "button_animation": "none",
             "button_delay_start": 10,
             "button_pause": 10,
             "button_add_to_cart_hide": false

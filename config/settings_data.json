@@ -120,7 +120,7 @@
     "mobile_bottom_navigation_catalog": true,
     "mobile_bottom_navigation_account": "default",
     "mobile_bottom_navigation_wishlist": "default",
-    "mobile_bottom_navigation_cart": "default",
+    "mobile_bottom_navigation_cart": "header",
     "product_card_color_options_name": "Color,اللون,Цвят,Barva,Farbe,Χρώμα,Color,Väri,Couleur,צֶבַע,रंग,Boja,Szín,Warna,Colore,色,Farge,Kleur,Farge,Kolor,顏色",
     "newsletter_popup_yes": true,
     "newsletter_popup_home_only_yes": false,
