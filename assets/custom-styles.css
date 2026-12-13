@@ -5511,3 +5511,8 @@ button-animated, button-animated * { animation: none !important; }
 .related-asif .prd-2up { display: none !important; }
 .related-asif .prd-bot > *:not(.prd-name):not(.prd-price) { display: none !important; }
 .related-asif .prd-name { font-size: 12px !important; }
+/* Mobile: tighter gap between the size guide link and the buy row */
+@media (max-width: 767px) {
+  .prd-block-info .mt-product-global:has(> .prd-block-links) { height: 24px !important; max-height: 24px !important; overflow: visible !important; }
+  .prd-block-info .mt-product-global:has(> .prd-block-links) + .mt-product-global { margin-top: 8px !important; }
+}
