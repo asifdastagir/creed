@@ -851,7 +851,7 @@
                     input.dispatchEvent(new Event('change', { bubbles: true }));
                   }
                   var content = box.querySelector('.tab-accordion-item-content');
-                  if (content) content.style.height = 'auto';
+                  if (content) { content.style.removeProperty('height'); content.style.setProperty('--tab-height', content.scrollHeight + 'px'); }
                   var top = box.getBoundingClientRect().top + window.pageYOffset - 90;
                   window.scrollTo({ top: top, behavior: 'smooth' });
                 }
