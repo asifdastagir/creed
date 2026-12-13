@@ -5492,3 +5492,22 @@ button-animated, button-animated * { animation: none !important; }
 
 /* Homepage Shop Nocturn row sits closer to the hero on mobile */
 @media (max-width: 1023px) { section.product-carousel.py-6 { padding-top: 42px !important; } }
+
+/* Product page "Customers also purchased": small left heading, cards show photo, name, price only */
+.related-asif .title-wrap { text-align: left !important; margin-bottom: 16px !important; }
+.related-asif .section-title {
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  margin: 0 !important;
+  text-align: left !important;
+}
+.related-asif .prd-hover,
+.related-asif quickview-popup,
+.related-asif .prd-rating,
+.related-asif .prd-category,
+.related-asif .prd-2up { display: none !important; }
+.related-asif .prd-bot > *:not(.prd-name):not(.prd-price) { display: none !important; }
+.related-asif .prd-name { font-size: 12px !important; }
