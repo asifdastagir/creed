@@ -15,7 +15,52 @@
         "kicker": "Bundle",
         "pending_label": "Select both sizes",
         "add_label": "Add to cart"
-      }
+      },
+      "blocks": {
+        "fit_intro_aero": {
+          "type": "fit_intro",
+          "settings": {
+            "product": "aeroweave™-duo",
+            "text": "Two sizes, built for four. Compression fit with a second skin feel.",
+            "note": "Between sizes? Choose the larger size for a less restrictive feel."
+          }
+        },
+        "fit_ml_aero": {
+          "type": "fit_size",
+          "settings": {
+            "product": "aeroweave™-duo",
+            "size": "M/L",
+            "fits": "Fits Medium to Large",
+            "build": "Lean to athletic builds",
+            "a1_image": "shopify://shop_images/A7404379.jpg",
+            "a1_name": "Wassim",
+            "a1_stats": "175 cm · 75 kg",
+            "a1_note": ""
+          }
+        },
+        "fit_lxl_aero": {
+          "type": "fit_size",
+          "settings": {
+            "product": "aeroweave™-duo",
+            "size": "L/XL",
+            "fits": "Fits Large to Extra Large",
+            "build": "Broader builds, wider shoulders and chest",
+            "a1_image": "shopify://shop_images/4_2.jpg",
+            "a1_name": "Ollie",
+            "a1_stats": "187 cm · 98 kg",
+            "a1_note": "In white, pictured",
+            "a2_image": "shopify://shop_images/12_1.jpg",
+            "a2_name": "HQ",
+            "a2_stats": "184 cm · 87 kg",
+            "a2_note": "In black with cap, pictured"
+          }
+        }
+      },
+      "block_order": [
+        "fit_intro_aero",
+        "fit_ml_aero",
+        "fit_lxl_aero"
+      ]
     },
     "product_fabric_features": {
       "type": "product-fabric-features",

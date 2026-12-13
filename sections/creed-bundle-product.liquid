@@ -251,7 +251,22 @@
           {%- endunless -%}
         {%- endif -%}
 
-        {%- if size_guide_url != blank -%}
+        {%- liquid
+          assign has_fit_cards = false
+          assign fit_intro = blank
+          for block in section.blocks
+            if block.settings.product.id == product.id
+              if block.type == 'fit_size'
+                assign has_fit_cards = true
+              elsif block.type == 'fit_intro'
+                assign fit_intro = block
+              endif
+            endif
+          endfor
+        -%}
+        {%- if has_fit_cards -%}
+          <button type="button" class="cb-guide" data-cb-open-fit="cb-fit-{{ section.id }}">Not sure of your size?</button>
+        {%- elsif size_guide_url != blank -%}
           <a class="cb-guide" href="{{ size_guide_url }}" target="_blank" rel="noopener">Size guide</a>
         {%- endif -%}
 
@@ -296,6 +311,64 @@
         endif
       -%}
       <div class="cb-details">
+        {%- if has_fit_cards -%}
+          <div class="block-accordion" id="cb-fitguide-{{ section.id }}">
+            <div class="tab-accordion-item">
+              <input type="checkbox" name="tab-accordion" id="cb-fit-{{ section.id }}">
+              <label for="cb-fit-{{ section.id }}" class="text-uppercase">Fit Guide<span class="toggle-arrow"></span></label>
+              <div class="tab-accordion-item-content js-set-height">
+                <div class="tab-accordion-item-content-inside">
+                  <div class="cb-fit">
+                    {%- if fit_intro != blank and fit_intro.settings.text != blank -%}
+                      <p class="cb-fit__intro" {{ fit_intro.shopify_attributes }}>{{ fit_intro.settings.text | escape }}</p>
+                    {%- endif -%}
+                    <div class="cb-fit__cards">
+                      {%- for block in section.blocks -%}
+                        {%- if block.type == 'fit_size' and block.settings.product.id == product.id -%}
+                          <div class="cb-fit__card" {{ block.shopify_attributes }}>
+                            <p class="cb-fit__size">{{ block.settings.size | escape }}</p>
+                            <p class="cb-fit__fits">{{ block.settings.fits | escape }}</p>
+                            <p class="cb-fit__build">{{ block.settings.build | escape }}</p>
+                            {%- if block.settings.a1_name != blank or block.settings.a2_name != blank -%}
+                              <ul class="cb-fit__people">
+                                {%- for i in (1..2) -%}
+                                  {%- liquid
+                                    assign k_img = 'a' | append: i | append: '_image'
+                                    assign k_name = 'a' | append: i | append: '_name'
+                                    assign k_stats = 'a' | append: i | append: '_stats'
+                                    assign k_note = 'a' | append: i | append: '_note'
+                                  -%}
+                                  {%- if block.settings[k_name] != blank -%}
+                                    <li class="cb-fit__person">
+                                      {%- if block.settings[k_img] != blank -%}
+                                        {{ block.settings[k_img] | image_url: width: 120, height: 120, crop: 'top' | image_tag: alt: block.settings[k_name], class: 'cb-fit__avatar', loading: 'lazy', width: 36, height: 36 }}
+                                      {%- endif -%}
+                                      <span class="cb-fit__who">
+                                        <span class="cb-fit__name">{{ block.settings[k_name] | escape }}</span>
+                                        {%- if block.settings[k_stats] != blank -%}<span class="cb-fit__stats">{{ block.settings[k_stats] | escape }}</span>{%- endif -%}
+                                        {%- if block.settings[k_note] != blank -%}<span class="cb-fit__note-small">{{ block.settings[k_note] | escape }}</span>{%- endif -%}
+                                      </span>
+                                    </li>
+                                  {%- endif -%}
+                                {%- endfor -%}
+                              </ul>
+                            {%- endif -%}
+                          </div>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </div>
+                    {%- if fit_intro != blank and fit_intro.settings.note != blank -%}
+                      <p class="cb-fit__note">{{ fit_intro.settings.note | escape }}</p>
+                    {%- endif -%}
+                    {%- if size_guide_url != blank -%}
+                      <a class="cb-fit__link" href="{{ size_guide_url }}" target="_blank" rel="noopener">View full size guide</a>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
         {%- if bundle_intro != blank or listing_description != blank -%}
           <div class="block-accordion">
             <div class="tab-accordion-item">
@@ -313,7 +386,7 @@
           </div>
         {%- endif -%}
 
-        {%- if source_product.metafields.custom.models_details.value != blank -%}
+        {%- if source_product.metafields.custom.models_details.value != blank and has_fit_cards == false -%}
           <div class="block-accordion">
             <div class="tab-accordion-item">
               <input type="checkbox" name="tab-accordion" id="cb-model-{{ section.id }}">
@@ -375,7 +448,8 @@
           </div>
         {%- endif -%}
 
-        {%- if listing_fit != blank or bundle_sizing != blank or source_product.metafields.custom.sized.value != blank -%}
+        {%- if has_fit_cards -%}
+        {%- elsif listing_fit != blank or bundle_sizing != blank or source_product.metafields.custom.sized.value != blank -%}
           <div class="block-accordion">
             <div class="tab-accordion-item">
               <input type="checkbox" name="tab-accordion" id="cb-fit-{{ section.id }}">
@@ -460,6 +534,37 @@
       "id": "discount_note",
       "label": "Discount code note",
       "info": "Leave blank until you confirm whether discount codes apply to bundles. Nothing is shown when this is empty."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "fit_intro",
+      "name": "Fit Guide intro",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Bundle this applies to" },
+        { "type": "text", "id": "text", "label": "Intro line", "default": "Two sizes, built for four. Compression fit with a second skin feel." },
+        { "type": "text", "id": "note", "label": "Note under the sizes", "default": "Between sizes? Choose the larger size for a less restrictive feel." }
+      ]
+    },
+    {
+      "type": "fit_size",
+      "name": "Fit Guide size card",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Bundle this applies to" },
+        { "type": "text", "id": "size", "label": "Size", "default": "M/L" },
+        { "type": "text", "id": "fits", "label": "Fits", "default": "Fits Medium to Large" },
+        { "type": "text", "id": "build", "label": "Build", "default": "Leaner, slimmer builds" },
+        { "type": "header", "content": "Athlete 1" },
+        { "type": "image_picker", "id": "a1_image", "label": "Photo" },
+        { "type": "text", "id": "a1_name", "label": "Name" },
+        { "type": "text", "id": "a1_stats", "label": "Height and weight", "info": "For example: 187 cm · 98 kg" },
+        { "type": "text", "id": "a1_note", "label": "Note", "info": "For example: In white, pictured" },
+        { "type": "header", "content": "Athlete 2" },
+        { "type": "image_picker", "id": "a2_image", "label": "Photo" },
+        { "type": "text", "id": "a2_name", "label": "Name" },
+        { "type": "text", "id": "a2_stats", "label": "Height and weight" },
+        { "type": "text", "id": "a2_note", "label": "Note" }
+      ]
     }
   ],
   "presets": [

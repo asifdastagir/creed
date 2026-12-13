@@ -199,3 +199,16 @@
   function start() { document.querySelectorAll("[data-cb-gallery]").forEach(initGallery); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
+
+(function () {
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('[data-cb-open-fit]');
+    if (!btn) return;
+    e.preventDefault();
+    var input = document.getElementById(btn.getAttribute('data-cb-open-fit'));
+    if (!input) return;
+    if (!input.checked) input.click();
+    var box = input.closest('.block-accordion');
+    if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
