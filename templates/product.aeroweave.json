@@ -24,7 +24,8 @@
           "settings": {
             "spacing_blocks": 0,
             "use_global_blocks_desktop_space": false
-          }
+          },
+          "disabled": true
         },
         "b9205a37-550c-4593-81b2-3b63ca982935": {
           "type": "price",

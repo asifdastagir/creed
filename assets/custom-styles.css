@@ -5516,3 +5516,19 @@ button-animated, button-animated * { animation: none !important; }
   .prd-block-info .mt-product-global:has(> .prd-block-links) { height: 24px !important; max-height: 24px !important; overflow: visible !important; }
   .prd-block-info .mt-product-global:has(> .prd-block-links) + .mt-product-global { margin-top: 8px !important; }
 }
+
+/* Fit type as grey subtext right under the product name */
+.prd-block-name[data-creed-fit]::after {
+  content: attr(data-creed-fit);
+  display: block;
+  margin-top: 4px;
+  font-family: var(--body-font-family, inherit);
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6f6f6f;
+}
+.prd-block-name[data-creed-fit] { line-height: 1.15 !important; }
+.prd-block-name[data-creed-fit]::after { margin-top: 3px; line-height: 1.2; }

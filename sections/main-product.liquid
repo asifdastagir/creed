@@ -371,7 +371,20 @@
               {%- endif -%}
             </div>
           {%- when 'title' -%}
-            <h1 class="prd-block-name  mt-product-global" {% render 'product-block-style', block: block %} {{ block.shopify_attributes }}>
+            {%- liquid
+              assign creed_fit_label = blank
+              for creed_fit_item in product.metafields.custom.sized.value
+                if creed_fit_item.sized_list.value != blank
+                  assign creed_fit_label = creed_fit_item.sized_list.value
+                elsif creed_fit_item.sized_list != blank
+                  assign creed_fit_label = creed_fit_item.sized_list
+                endif
+                if creed_fit_label != blank
+                  break
+                endif
+              endfor
+            -%}
+            <h1 class="prd-block-name  mt-product-global" {% if creed_fit_label != blank %}data-creed-fit="{{ creed_fit_label | escape }}"{% endif %} {% render 'product-block-style', block: block %} {{ block.shopify_attributes }}>
               {{ product.title | escape }}
             </h1>
           {%- when 'meta_extended' -%}
