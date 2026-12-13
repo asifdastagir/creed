@@ -1,0 +1,79 @@
+{%- liquid
+  assign cart_ids = cart.items | map: 'product_id' | join: ','
+  assign cart_ids = ',' | append: cart_ids | append: ','
+  assign picked = ','
+  assign picked_count = 0
+  assign limit = section.settings.limit
+  assign seeds = cart.items | map: 'product'
+-%}
+
+{%- capture cards -%}
+  {%- for seed in seeds -%}
+    {%- assign recs = seed.metafields['shopify--discovery--product_recommendation'].complementary_products.value -%}
+    {%- for rec in recs -%}
+      {%- if picked_count >= limit -%}{%- break -%}{%- endif -%}
+      {%- assign rec_key = ',' | append: rec.id | append: ',' -%}
+      {%- if rec.available -%}
+        {%- unless cart_ids contains rec_key or picked contains rec_key -%}
+          {%- assign picked = picked | append: rec.id | append: ',' -%}
+          {%- assign picked_count = picked_count | plus: 1 -%}
+          {%- render 'creed-complete-look-card', product: rec, section_id: section.id -%}
+        {%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if picked_count > 0 -%}
+  <section class="ccl" aria-labelledby="ccl-title-{{ section.id }}">
+    <div class="ccl__head">
+      <h2 class="ccl__title" id="ccl-title-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.subheading != blank -%}
+        <p class="ccl__sub">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+    </div>
+    <ul class="ccl__list" role="list">
+      {{ cards }}
+    </ul>
+  </section>
+{%- endif -%}
+
+<style>
+  .ccl { max-width: 1178px; margin: 48px auto 24px; padding: 0 16px; }
+  .ccl__head { margin-bottom: 18px; }
+  .ccl__title { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; margin: 0; text-transform: none; }
+  .ccl__sub { font-size: 13px; color: #6b6b6b; margin: 6px 0 0; }
+  .ccl__list { list-style: none; margin: 0 !important; padding: 4px 4px 18px !important; display: grid; grid-template-columns: repeat(4, minmax(0, 260px)); gap: 20px; }
+  .ccl-card { display: flex; flex-direction: column; min-width: 0; }
+  .ccl-card__media { display: block; position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: #fff; border: 1px solid #ececec; padding: 10px; box-shadow: 0 0 14px rgba(0,0,0,0.08), 0 10px 24px rgba(0,0,0,0.07); }
+  .ccl-card__media img { position: absolute; top: 10px; left: 10px; width: calc(100% - 20px) !important; height: calc(100% - 20px) !important; max-width: none; object-fit: contain; display: block; }
+  .ccl-card__name { font-size: 13px; line-height: 1.3; margin: 12px 0 4px; min-height: calc(13px * 1.3 * 2); font-weight: 400; }
+  .ccl-card__name a { color: inherit; text-decoration: none; }
+  .ccl-card__price { font-size: 13px; font-weight: 600; margin: 0 0 10px; }
+  .ccl-card__form { margin-top: auto; display: grid; gap: 8px; }
+  .ccl-card__select { width: 100%; height: 36px; font-size: 12px; border: 1px solid #d8d8d8; background: #fff; padding: 0 8px; border-radius: 0; color: #111; }
+  .ccl-card__add { width: 100%; height: 38px; background: #111; color: #fff; border: 1px solid #111; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+  .ccl-card__add:hover { background: #fff; color: #111; }
+  .ccl-card__add:focus-visible, .ccl-card__select:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+  @media (max-width: 767px) {
+    .ccl { margin-top: 36px; }
+    .ccl__list { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 4px 4px 18px !important; margin: 0 !important; scrollbar-width: none; }
+    .ccl__list::-webkit-scrollbar { display: none; }
+    .ccl-card { flex: 0 0 46%; scroll-snap-align: start; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Complete the look",
+  "tag": "div",
+  "class": "creed-complete-look-section",
+  "enabled_on": { "templates": ["cart"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Complete the look" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Picked to pair with what's in your cart." },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 8, "step": 1, "default": 4 }
+  ],
+  "presets": [ { "name": "Complete the look" } ]
+}
+{% endschema %}

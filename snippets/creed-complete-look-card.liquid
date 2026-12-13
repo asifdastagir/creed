@@ -1,0 +1,30 @@
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign img = product.featured_media
+-%}
+<li class="ccl-card">
+  <a class="ccl-card__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if img -%}
+      {{ img | image_url: width: 600 | image_tag: alt: product.title, loading: 'lazy', widths: '300, 450, 600' }}
+    {%- endif -%}
+  </a>
+  <h3 class="ccl-card__name"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+  <p class="ccl-card__price">{{ v.price | money }}</p>
+  {%- form 'product', product, class: 'ccl-card__form' -%}
+    <input type="hidden" name="return_to" value="{{ routes.cart_url }}">
+    <input type="hidden" name="quantity" value="1">
+    {%- if product.has_only_default_variant -%}
+      <input type="hidden" name="id" value="{{ v.id }}">
+    {%- else -%}
+      <label class="visually-hidden" for="ccl-{{ section_id }}-{{ product.id }}">{{ product.options | join: ' / ' }}</label>
+      <select class="ccl-card__select" name="id" id="ccl-{{ section_id }}-{{ product.id }}">
+        {%- for variant in product.variants -%}
+          {%- if variant.available -%}
+            <option value="{{ variant.id }}" {% if variant.id == v.id %}selected{% endif %}>{{ variant.title | escape }}</option>
+          {%- endif -%}
+        {%- endfor -%}
+      </select>
+    {%- endif -%}
+    <button type="submit" class="ccl-card__add" aria-label="Add {{ product.title | escape }} to cart">Add</button>
+  {%- endform -%}
+</li>

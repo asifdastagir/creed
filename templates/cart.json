@@ -14,13 +14,11 @@
       "blocks": {
         "subtotal": {
           "type": "subtotal",
-          "settings": {
-          }
+          "settings": {}
         },
         "buttons": {
           "type": "buttons",
-          "settings": {
-          }
+          "settings": {}
         }
       },
       "block_order": [
@@ -61,10 +59,19 @@
         "heading": "Recently Viewed Products",
         "subtitle": ""
       }
+    },
+    "complete_look": {
+      "type": "creed-complete-look",
+      "settings": {
+        "heading": "Complete the look",
+        "subheading": "Picked to pair with what's in your cart.",
+        "limit": 4
+      }
     }
   },
   "order": [
     "cart-items",
+    "complete_look",
     "1645029375ffdfc4ec"
   ]
 }
