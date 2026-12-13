@@ -6,7 +6,7 @@
 
 <section
   id="heroCarousel-{{ section.id }}"
-  class="hero-carousel relative h-screen clip-container bg-black text-white overflow-hidden"
+  class="hero-carousel hero-carousel--short relative clip-container bg-black text-white overflow-hidden"
 >
   <div class="swiper hero-carousel-swiper h-full" data-hero-carousel>
     <div class="swiper-wrapper h-full">
@@ -104,6 +104,8 @@
   assign hc_desc_font = section.settings.description_font
 -%}
 <style>
+  #heroCarousel-{{ section.id }}.hero-carousel--short { height: 68vh; height: 68svh; min-height: 440px; }
+  @media (min-width: 1024px) { #heroCarousel-{{ section.id }}.hero-carousel--short { height: 100vh; min-height: 0; max-height: none; } }
   {{ hc_heading_font | font_face: font_display: 'swap' }}
   {{ hc_desc_font | font_face: font_display: 'swap' }}
   #heroCarousel-{{ section.id }} .hero-carousel__title {
