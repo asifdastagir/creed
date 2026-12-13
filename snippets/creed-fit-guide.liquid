@@ -1,0 +1,67 @@
+{%- comment -%} Fit Guide accordion with size cards. Pass block. {%- endcomment -%}
+{%- liquid
+  assign guide = product.metafields.custom.size_guide.value
+  assign guide_url = blank
+  if guide != blank
+    assign guide_url = guide.url
+  endif
+-%}
+<div class="block-accordion mt-product-global cfg" data-creed-fit {% render 'product-block-style', block: block %} {{ block.shopify_attributes }}>
+  <div class="tab-accordion-item">
+    <input type="checkbox" name="tab-accordion" id="tabAccordion{{ block.id }}" {% if block.settings.opened %}checked{% endif %}>
+    <label for="tabAccordion{{ block.id }}" class="text-uppercase">{{ block.settings.heading | default: 'Fit Guide' }}<span class="toggle-arrow"></span></label>
+    <div class="tab-accordion-item-content js-set-height">
+      <div class="tab-accordion-item-content-inside">
+        <div class="cb-fit">
+          {%- if block.settings.intro != blank -%}<p class="cb-fit__intro">{{ block.settings.intro | escape }}</p>{%- endif -%}
+          <div class="cb-fit__cards">
+            {%- for c in (1..2) -%}
+              {%- liquid
+                assign k_size = 'c' | append: c | append: '_size'
+                assign k_fits = 'c' | append: c | append: '_fits'
+                assign k_build = 'c' | append: c | append: '_build'
+              -%}
+              {%- if block.settings[k_size] != blank -%}
+                <div class="cb-fit__card">
+                  <p class="cb-fit__size">{{ block.settings[k_size] | escape }}</p>
+                  {%- if block.settings[k_fits] != blank -%}<p class="cb-fit__fits">{{ block.settings[k_fits] | escape }}</p>{%- endif -%}
+                  {%- if block.settings[k_build] != blank -%}<p class="cb-fit__build">{{ block.settings[k_build] | escape }}</p>{%- endif -%}
+                  <ul class="cb-fit__people">
+                    {%- for a in (1..3) -%}
+                      {%- liquid
+                        assign k_card = 'a' | append: a | append: '_card'
+                        assign k_img = 'a' | append: a | append: '_image'
+                        assign k_name = 'a' | append: a | append: '_name'
+                        assign k_stats = 'a' | append: a | append: '_stats'
+                        assign k_pic = 'a' | append: a | append: '_pictured_on'
+                        assign card_no = block.settings[k_card] | plus: 0
+                        assign is_pictured = false
+                        if block.settings[k_pic] != blank and product.handle contains block.settings[k_pic]
+                          assign is_pictured = true
+                        endif
+                      -%}
+                      {%- if block.settings[k_name] != blank and card_no == c -%}
+                        <li class="cb-fit__person">
+                          {%- if block.settings[k_img] != blank -%}
+                            {{ block.settings[k_img] | image_url: width: 120, height: 120, crop: 'top' | image_tag: alt: block.settings[k_name], class: 'cb-fit__avatar', loading: 'lazy', width: 36, height: 36 }}
+                          {%- endif -%}
+                          <span class="cb-fit__who">
+                            <span class="cb-fit__name">{{ block.settings[k_name] | escape }}</span>
+                            {%- if block.settings[k_stats] != blank -%}<span class="cb-fit__stats">{{ block.settings[k_stats] | escape }}</span>{%- endif -%}
+                            {%- if is_pictured -%}<span class="cb-fit__note-small">Pictured</span>{%- endif -%}
+                          </span>
+                        </li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          {%- if block.settings.note != blank -%}<p class="cb-fit__note">{{ block.settings.note | escape }}</p>{%- endif -%}
+          {%- if guide_url != blank -%}<a class="cb-fit__link" href="{{ guide_url }}" target="_blank" rel="noopener">View full size guide</a>{%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

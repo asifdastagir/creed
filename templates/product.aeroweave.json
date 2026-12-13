@@ -1,0 +1,328 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "bb4d64a3-e671-4e68-a82b-040cd63b5066": {
+          "type": "title",
+          "settings": {
+            "spacing_blocks": 16,
+            "use_global_blocks_desktop_space": false
+          }
+        },
+        "product_sized_pdp": {
+          "type": "product_sized",
+          "settings": {
+            "spacing_blocks": 0,
+            "use_global_blocks_desktop_space": false
+          }
+        },
+        "b9205a37-550c-4593-81b2-3b63ca982935": {
+          "type": "price",
+          "settings": {
+            "spacing_blocks": 16,
+            "use_global_blocks_desktop_space": false,
+            "product_page_price_tax_included": true
+          }
+        },
+        "14d99583-84dc-4dae-aec3-8f51bd93b1a6": {
+          "type": "meta",
+          "settings": {
+            "spacing_blocks": 16,
+            "use_global_blocks_desktop_space": true,
+            "vendor": false,
+            "availability": false,
+            "rating": true
+          }
+        },
+        "99f0f2da-d3ea-474c-b74a-2eedb6bb3849": {
+          "type": "short_description",
+          "settings": {
+            "spacing_blocks": 30,
+            "use_global_blocks_desktop_space": true,
+            "show_title": true,
+            "text": ""
+          }
+        },
+        "color_siblings_pdp": {
+          "type": "color_siblings",
+          "settings": {
+            "spacing_blocks": 16,
+            "use_global_blocks_desktop_space": false,
+            "heading": "Color",
+            "metafield_namespace": "custom",
+            "metafield_key": "related_colors",
+            "swatch_size": 36
+          }
+        },
+        "b7f80323-d148-407e-88e9-b918d1c12ffa": {
+          "type": "variant_picker",
+          "settings": {
+            "spacing_blocks": 16,
+            "use_global_blocks_desktop_space": false,
+            "picker_type": "button",
+            "use_pics": true,
+            "use_variants_media": true
+          }
+        },
+        "5cc92dbb-1d55-4545-bf33-0e414cc5c4b8": {
+          "type": "buy_buttons",
+          "settings": {
+            "spacing_blocks": 80,
+            "use_global_blocks_desktop_space": true,
+            "show_dynamic_checkout": true,
+            "show_cart_note": false,
+            "wishlist": false,
+            "checkout_agreement": false,
+            "button_height": 40,
+            "button_height_mobile": 40,
+            "add_to_cart_ajax": true,
+            "button_animation": "shakeX",
+            "button_delay_start": 10,
+            "button_pause": 10,
+            "button_add_to_cart_hide": false
+          }
+        },
+        "description_zzQLwa": {
+          "type": "description",
+          "settings": {
+            "spacing_blocks": 30,
+            "use_global_blocks_desktop_space": true,
+            "heading": "Description",
+            "opened": true
+          }
+        },
+        "collapsible_tab_dTVwH9": {
+          "type": "model_details",
+          "settings": {
+            "spacing_blocks": 30,
+            "use_global_blocks_desktop_space": true,
+            "opened": true,
+            "heading": "Model Details"
+          }
+        },
+        "collapsible_tab_dkNbn8": {
+          "type": "collapsible_tab",
+          "settings": {
+            "spacing_blocks": 30,
+            "use_global_blocks_desktop_space": true,
+            "opened": true,
+            "heading": "Designed For",
+            "content": "<p>{{ product.metafields.custom.design_for_product | metafield_tag }}</p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_DypnGi": {
+          "type": "collapsible_tab",
+          "settings": {
+            "spacing_blocks": 30,
+            "use_global_blocks_desktop_space": true,
+            "opened": true,
+            "heading": "Material Tech ",
+            "content": "{{ product.metafields.custom.material_tech | metafield_tag }}",
+            "page": ""
+          }
+        },
+        "collapsible_tab_94PAyf": {
+          "type": "collapsible_tab",
+          "settings": {
+            "spacing_blocks": 30,
+            "use_global_blocks_desktop_space": true,
+            "opened": true,
+            "heading": "Key Features",
+            "content": "{{ product.metafields.custom.key_features | metafield_tag }}",
+            "page": ""
+          }
+        },
+        "creed_fit_link": {
+          "type": "creed_fit_link",
+          "settings": {
+            "use_global_blocks_desktop_space": false,
+            "spacing_blocks": 16,
+            "text": "Not sure of your size?"
+          }
+        },
+        "creed_bundle_upsell": {
+          "type": "creed_bundle_upsell",
+          "settings": {
+            "use_global_blocks_desktop_space": false,
+            "spacing_blocks": 0,
+            "bundle": "aeroweave™-duo",
+            "headline": "Train in both. Save [save].",
+            "subtitle": "Black + White"
+          }
+        },
+        "creed_fit_guide": {
+          "type": "creed_fit_guide",
+          "settings": {
+            "use_global_blocks_desktop_space": true,
+            "spacing_blocks": 30,
+            "heading": "Fit Guide",
+            "opened": false,
+            "intro": "Engineered stretch lets one size move across two, so two sizes fit four. Compression fit with a second skin feel.",
+            "note": "Between sizes? Choose the larger size for a less restrictive feel.",
+            "c1_size": "M/L",
+            "c1_fits": "Fits Medium to Large",
+            "c1_build": "Lean to athletic builds",
+            "c2_size": "L/XL",
+            "c2_fits": "Fits Large to Extra Large",
+            "c2_build": "Broader builds, wider shoulders and chest",
+            "a1_card": "1",
+            "a1_image": "shopify://shop_images/A7404379.jpg",
+            "a1_name": "Wassim",
+            "a1_stats": "175 cm · 75 kg",
+            "a1_pictured_on": "black",
+            "a2_card": "2",
+            "a2_image": "shopify://shop_images/4_2.jpg",
+            "a2_name": "Ollie",
+            "a2_stats": "187 cm · 98 kg",
+            "a2_pictured_on": "white",
+            "a3_card": "2",
+            "a3_image": "shopify://shop_images/12_1.jpg",
+            "a3_name": "HQ",
+            "a3_stats": "184 cm · 87 kg",
+            "a3_pictured_on": "black"
+          }
+        }
+      },
+      "block_order": [
+        "bb4d64a3-e671-4e68-a82b-040cd63b5066",
+        "product_sized_pdp",
+        "b9205a37-550c-4593-81b2-3b63ca982935",
+        "14d99583-84dc-4dae-aec3-8f51bd93b1a6",
+        "99f0f2da-d3ea-474c-b74a-2eedb6bb3849",
+        "color_siblings_pdp",
+        "b7f80323-d148-407e-88e9-b918d1c12ffa",
+        "creed_fit_link",
+        "5cc92dbb-1d55-4545-bf33-0e414cc5c4b8",
+        "creed_bundle_upsell",
+        "creed_fit_guide",
+        "description_zzQLwa",
+        "collapsible_tab_dTVwH9",
+        "collapsible_tab_dkNbn8",
+        "collapsible_tab_DypnGi",
+        "collapsible_tab_94PAyf"
+      ],
+      "custom_css": [
+        ".holder {--margin-top-desktop: 30px; --margin-top-mobile: 20px;}"
+      ],
+      "settings": {
+        "section_width": "global",
+        "container_max_width": 1762,
+        "spacing_sections": 50,
+        "use_global_desktop_space": false,
+        "spacing_sections_mobile": 20,
+        "use_global_mobile_space": false,
+        "spacing_padding_sections": 100,
+        "use_global_desktop_space_padding": true,
+        "spacing_padding_sections_mobile": 70,
+        "use_global_mobile_space_padding": true,
+        "background": false,
+        "bottom_tabs": false,
+        "inner_tabs_to_horizontal": false,
+        "apps_placement": "default",
+        "media_layout": "thumbs",
+        "thumbs_position": "right",
+        "thumbs_cover": true,
+        "product_media_main_fill_color": "bg-white",
+        "pjpg": true,
+        "enable_video_looping": false,
+        "thumbs": true,
+        "show_social": false,
+        "payment_enable": false,
+        "availability_output": "simple",
+        "availability_status_low": 8,
+        "availability_status_low_custom_text": "Hurry, only left [X] in stock!",
+        "availability_status_low_default_text": true,
+        "availability_status_low_color_schema": "none",
+        "availability_status_many_custom_text": "Many in Stock",
+        "availability_status_many_default_text": true,
+        "availability_status_many_color_schema": "none",
+        "availability_status_variant_title": true,
+        "availability_variants_map": true,
+        "availability_width": 500,
+        "availability_variant_image": false,
+        "availability_add_to_cart": true,
+        "color_title": "",
+        "color_price_regular": "",
+        "color_price_old": ""
+      }
+    },
+    "product_fabric_features": {
+      "type": "product-fabric-features",
+      "name": "Fabric Features",
+      "settings": {
+        "heading": "",
+        "background_color": "#f3f3f3",
+        "button_1_label": "SHOP TETRA-LITE",
+        "button_1_url": "",
+        "button_2_label": "EXPLORE ALL FABRICS",
+        "button_2_url": "",
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
+    },
+    "product_snap_card_RymQEU": {
+      "type": "product-snap-card",
+      "disabled": true,
+      "name": "Product Snap Card",
+      "settings": {
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
+    },
+    "product-related": {
+      "type": "product-related",
+      "settings": {
+        "section_width": "global",
+        "container_max_width": 1178,
+        "spacing_sections": 0,
+        "use_global_desktop_space": true,
+        "spacing_sections_mobile": 0,
+        "use_global_mobile_space": true,
+        "spacing_padding_sections": 100,
+        "use_global_desktop_space_padding": true,
+        "spacing_padding_sections_mobile": 70,
+        "use_global_mobile_space_padding": true,
+        "background": false,
+        "title": "Customers also Purchased",
+        "subtitle": ""
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "disabled": true,
+      "settings": {
+        "section_width": "global",
+        "container_max_width": 1178,
+        "spacing_sections": 100,
+        "use_global_desktop_space": true,
+        "spacing_sections_mobile": 70,
+        "use_global_mobile_space": true,
+        "spacing_padding_sections": 100,
+        "use_global_desktop_space_padding": true,
+        "spacing_padding_sections_mobile": 70,
+        "use_global_mobile_space_padding": true,
+        "background": false,
+        "heading": "Customers also Purchased",
+        "subtitle": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "product_fabric_features",
+    "product_snap_card_RymQEU",
+    "product-related",
+    "product-recommendations"
+  ]
+}

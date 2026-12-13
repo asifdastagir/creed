@@ -378,7 +378,7 @@
                 <div class="tab-accordion-item-content-inside">
                   <div class="rte">
                     {{ bundle_intro }}
-                    {{ listing_description }}
+                    {%- if has_fit_cards -%}{{ source_description | split: '<p><strong>Fit Guide' | first }}{%- else -%}{{ listing_description }}{%- endif -%}
                   </div>
                 </div>
               </div>
