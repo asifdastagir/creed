@@ -132,21 +132,44 @@
   </nav>
 
   <div class="cb-product__layout">
-    <div class="cb-product__media">
-      {%- if product_images.size > 0 -%}
-        {%- for media in product_images -%}
-          {%- assign image_alt = media.alt | default: product.title -%}
-          {%- if forloop.first -%}
-            {{ media | image_url: width: 1600 | image_tag: alt: image_alt, loading: 'eager', widths: '500, 800, 1200, 1600' }}
-          {%- else -%}
-            {{ media | image_url: width: 1600 | image_tag: alt: image_alt, loading: 'lazy', widths: '500, 800, 1200, 1600' }}
+    <div class="cb-product__media cb-gallery" data-cb-gallery>
+      <div class="cb-gallery__viewport">
+        <div class="cb-gallery__track" data-cb-track tabindex="0" aria-label="{{ product.title | escape }} images">
+          {%- if product_images.size > 0 -%}
+            {%- for media in product_images -%}
+              {%- assign image_alt = media.alt | default: product.title -%}
+              <div class="cb-gallery__slide" data-cb-slide>
+                {%- if forloop.first -%}
+                  {{ media | image_url: width: 1600 | image_tag: alt: image_alt, loading: 'eager', widths: '500, 800, 1200, 1600', sizes: '(max-width: 900px) 100vw, 60vw' }}
+                {%- else -%}
+                  {{ media | image_url: width: 1600 | image_tag: alt: image_alt, loading: 'lazy', widths: '500, 800, 1200, 1600', sizes: '(max-width: 900px) 100vw, 60vw' }}
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          {%- elsif product.title contains 'Nocturn' -%}
+            <div class="cb-gallery__slide" data-cb-slide><img src="{{ 'creed-bundle-nocturn-duo.jpg' | asset_url }}" alt="{{ product.title | escape }}" width="1720" height="1100"></div>
+          {%- elsif product.title contains 'Aeroweave' -%}
+            <div class="cb-gallery__slide" data-cb-slide><img src="{{ 'creed-bundle-aeroweave-black.jpg' | asset_url }}" alt="Black Aeroweave Baselayer" width="1220" height="1630"></div>
+            <div class="cb-gallery__slide" data-cb-slide><img src="{{ 'creed-bundle-aeroweave-white.jpg' | asset_url }}" alt="White Aeroweave Baselayer" width="1220" height="1630"></div>
           {%- endif -%}
-        {%- endfor -%}
-      {%- elsif product.title contains 'Nocturn' -%}
-        <img src="{{ 'creed-bundle-nocturn-duo.jpg' | asset_url }}" alt="{{ product.title | escape }}" width="1720" height="1100">
-      {%- elsif product.title contains 'Aeroweave' -%}
-        <img src="{{ 'creed-bundle-aeroweave-black.jpg' | asset_url }}" alt="Black Aeroweave Baselayer" width="1220" height="1630">
-        <img src="{{ 'creed-bundle-aeroweave-white.jpg' | asset_url }}" alt="White Aeroweave Baselayer" width="1220" height="1630">
+        </div>
+        {%- if product_images.size > 1 -%}
+          <button type="button" class="cb-gallery__arrow cb-gallery__arrow--prev" data-cb-prev aria-label="Previous image">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <button type="button" class="cb-gallery__arrow cb-gallery__arrow--next" data-cb-next aria-label="Next image">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+        {%- endif -%}
+      </div>
+      {%- if product_images.size > 1 -%}
+        <div class="cb-gallery__thumbs">
+          {%- for media in product_images -%}
+            <button type="button" class="cb-gallery__thumb{% if forloop.first %} is-active{% endif %}" data-cb-thumb="{{ forloop.index0 }}" aria-label="Show image {{ forloop.index }}">
+              {{ media | image_url: width: 200 | image_tag: alt: '', loading: 'lazy' }}
+            </button>
+          {%- endfor -%}
+        </div>
       {%- endif -%}
     </div>
 
@@ -265,6 +288,12 @@
         <p class="cb-note">{{ section.settings.discount_note | escape }}</p>
       {%- endif -%}
 
+      {%- liquid
+        assign bundle_sizing = blank
+        if product.description contains '<p>Sizing<br>'
+          assign bundle_sizing = product.description | split: '<p>Sizing<br>' | last | split: '</p>' | first
+        endif
+      -%}
       <div class="cb-details">
         {%- if bundle_intro != blank or listing_description != blank -%}
           <div class="block-accordion">
@@ -283,10 +312,56 @@
           </div>
         {%- endif -%}
 
+        {%- if source_product.metafields.custom.models_details.value != blank -%}
+          <div class="block-accordion">
+            <div class="tab-accordion-item">
+              <input type="checkbox" name="tab-accordion" id="cb-model-{{ section.id }}">
+              <label for="cb-model-{{ section.id }}" class="text-uppercase">Model Details<span class="toggle-arrow"></span></label>
+              <div class="tab-accordion-item-content js-set-height">
+                <div class="tab-accordion-item-content-inside">
+                  {% render 'model-details', product: source_product %}
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if source_product.metafields.custom.design_for_product != blank -%}
+          <div class="block-accordion">
+            <div class="tab-accordion-item">
+              <input type="checkbox" name="tab-accordion" id="cb-designed-{{ section.id }}">
+              <label for="cb-designed-{{ section.id }}" class="text-uppercase">Designed For<span class="toggle-arrow"></span></label>
+              <div class="tab-accordion-item-content js-set-height">
+                <div class="tab-accordion-item-content-inside">
+                  <div class="rte">
+                    <p>{{ source_product.metafields.custom.design_for_product | metafield_tag }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if source_product.metafields.custom.material_tech != blank -%}
+          <div class="block-accordion">
+            <div class="tab-accordion-item">
+              <input type="checkbox" name="tab-accordion" id="cb-material-{{ section.id }}">
+              <label for="cb-material-{{ section.id }}" class="text-uppercase">Material Tech<span class="toggle-arrow"></span></label>
+              <div class="tab-accordion-item-content js-set-height">
+                <div class="tab-accordion-item-content-inside">
+                  <div class="rte">
+                    {{ source_product.metafields.custom.material_tech | metafield_tag }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+
         {%- if source_product.metafields.custom.key_features != blank -%}
           <div class="block-accordion">
             <div class="tab-accordion-item">
-              <input type="checkbox" name="tab-accordion" id="cb-features-{{ section.id }}" checked>
+              <input type="checkbox" name="tab-accordion" id="cb-features-{{ section.id }}">
               <label for="cb-features-{{ section.id }}" class="text-uppercase">Key Features<span class="toggle-arrow"></span></label>
               <div class="tab-accordion-item-content js-set-height">
                 <div class="tab-accordion-item-content-inside">
@@ -299,16 +374,22 @@
           </div>
         {%- endif -%}
 
-        {%- if listing_fit != blank or source_product.metafields.custom.sized.value != blank -%}
+        {%- if listing_fit != blank or bundle_sizing != blank or source_product.metafields.custom.sized.value != blank -%}
           <div class="block-accordion">
             <div class="tab-accordion-item">
-              <input type="checkbox" name="tab-accordion" id="cb-fit-{{ section.id }}" checked>
-              <label for="cb-fit-{{ section.id }}" class="text-uppercase">Fit<span class="toggle-arrow"></span></label>
+              <input type="checkbox" name="tab-accordion" id="cb-fit-{{ section.id }}">
+              <label for="cb-fit-{{ section.id }}" class="text-uppercase">Fit Guide<span class="toggle-arrow"></span></label>
               <div class="tab-accordion-item-content js-set-height">
                 <div class="tab-accordion-item-content-inside">
                   <div class="rte">
                     {% render 'product-sized', product: source_product %}
-                    {{ listing_fit }}
+                    {%- if bundle_sizing != blank -%}
+                      <p>{{ bundle_sizing }}</p>
+                    {%- endif -%}
+                    {{ listing_fit | replace: '<p><strong>Fit Guide</strong></p>', '' }}
+                    {%- if size_guide_url != blank -%}
+                      <p><a href="{{ size_guide_url }}" target="_blank" rel="noopener">View size guide</a></p>
+                    {%- endif -%}
                   </div>
                 </div>
               </div>

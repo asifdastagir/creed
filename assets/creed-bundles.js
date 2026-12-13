@@ -154,3 +154,41 @@
     boot();
   }
 })();
+
+(function () {
+  function initGallery(root) {
+    var track = root.querySelector("[data-cb-track]");
+    if (!track) return;
+    var slides = track.querySelectorAll("[data-cb-slide]");
+    var thumbs = root.querySelectorAll("[data-cb-thumb]");
+    var prev = root.querySelector("[data-cb-prev]");
+    var next = root.querySelector("[data-cb-next]");
+    function current() {
+      return Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+    }
+    function go(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
+    }
+    function update() {
+      var i = current();
+      thumbs.forEach(function (t, n) { t.classList.toggle("is-active", n === i); });
+      if (prev) prev.disabled = i <= 0;
+      if (next) next.disabled = i >= slides.length - 1;
+    }
+    if (prev) prev.addEventListener("click", function () { go(current() - 1); });
+    if (next) next.addEventListener("click", function () { go(current() + 1); });
+    thumbs.forEach(function (t) {
+      t.addEventListener("click", function () { go(parseInt(t.getAttribute("data-cb-thumb"), 10)); });
+    });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(current() + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(current() - 1); }
+    });
+    var timer;
+    track.addEventListener("scroll", function () { clearTimeout(timer); timer = setTimeout(update, 60); });
+    update();
+  }
+  function start() { document.querySelectorAll("[data-cb-gallery]").forEach(initGallery); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
