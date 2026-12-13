@@ -5532,3 +5532,11 @@ button-animated, button-animated * { animation: none !important; }
 }
 .prd-block-name[data-creed-fit] { line-height: 1.15 !important; }
 .prd-block-name[data-creed-fit]::after { margin-top: 3px; line-height: 1.2; }
+
+/* Shop grid: name and price get their own strip below the photo, never touching it */
+@media (min-width: 768px) {
+  .prd-grid .prd--style1 .prd-image-wrap, .prd-grid .prd .prd-image-wrap { margin-bottom: 12px !important; }
+  .prd-grid .prd .prd-top { padding: 0 14px 16px !important; gap: 10px; align-items: flex-start; }
+  .prd-grid .prd .prd-top .prd-name, .prd-grid .prd .prd-top .prd-name a { font-size: 13px !important; line-height: 1.35 !important; }
+  .prd-grid .prd .prd-top [class*="price"] { font-size: 13px !important; white-space: nowrap; }
+}
