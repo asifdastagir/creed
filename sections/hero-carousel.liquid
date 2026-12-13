@@ -64,7 +64,7 @@
     <div class="row-start-1 col-start-1 col-end-8 sm:col-start-1 sm:col-end-5 md:col-start-1 md:col-end-6 flex items-end hero-carousel__copy">
       <div class="flex flex-col gap-0 pointer-events-auto">
         {% if section.settings.heading_line_1 != blank or section.settings.heading_line_2 != blank %}
-          <h4 class="text-[200] text-[20px] lg:text-[26px] tracking-[12px]">
+          <h4 class="text-[200] text-[20px] lg:text-[26px] tracking-[12px] hero-carousel__kicker">
             {% if section.settings.heading_line_1 != blank %}
               <span class="flex">{{ section.settings.heading_line_1 }}</span>
             {% endif %}
@@ -110,7 +110,7 @@
     font-family: {{ hc_heading_font.family }}, {{ hc_heading_font.fallback_families }};
     font-weight: {{ hc_heading_font.weight }};
     font-style: {{ hc_heading_font.style }};
-    font-size: 22px;
+    font-size: 34px;
     line-height: 0.95;
     letter-spacing: -0.01em;
     text-transform: uppercase;
@@ -126,8 +126,13 @@
   }
   #heroCarousel-{{ section.id }} .hero-carousel__copy { padding-bottom: 172px; }
   #heroCarousel-{{ section.id }} .hero-carousel__btn { margin-top: 20px; }
+  #heroCarousel-{{ section.id }} .hero-carousel__desc { margin-top: 12px; }
+  @media (max-width: 767px) {
+    #heroCarousel-{{ section.id }} .hero-carousel__kicker { font-size: 13px; letter-spacing: 0.35em; margin-bottom: 8px; }
+  }
   #heroCarousel-{{ section.id }} h4 span,
-  #heroCarousel-{{ section.id }} .hero-carousel__desc { white-space: nowrap; }
+  #heroCarousel-{{ section.id }} .hero-carousel__desc,
+  #heroCarousel-{{ section.id }} .hero-carousel__title span { white-space: nowrap; }
   @media (min-width: 768px) {
     #heroCarousel-{{ section.id }} .hero-carousel__title { font-size: 3.571rem; }
   }
@@ -136,8 +141,43 @@
     #heroCarousel-{{ section.id }} .hero-carousel__title { font-size: 8.571rem; }
     #heroCarousel-{{ section.id }} .hero-carousel__copy { padding-bottom: 48px; }
     #heroCarousel-{{ section.id }} .hero-carousel__btn { margin-top: 24px; }
+    #heroCarousel-{{ section.id }} .hero-carousel__desc { margin-top: 8px; }
   }
 </style>
+<script>
+  (function () {
+    var root = document.getElementById('heroCarousel-{{ section.id }}');
+    if (!root) return;
+    var copy = root.querySelector('.hero-carousel__copy');
+    if (!copy) return;
+    function fixedBarTop() {
+      var vh = window.innerHeight;
+      var el = document.elementFromPoint(window.innerWidth / 2, vh - 4);
+      while (el && el !== document.body) {
+        var pos = window.getComputedStyle(el).position;
+        if (pos === 'fixed' || pos === 'sticky') {
+          var top = el.getBoundingClientRect().top;
+          if (top > vh * 0.7) return top;
+        }
+        el = el.parentElement;
+      }
+      return vh;
+    }
+    function place() {
+      if (window.innerWidth >= 1024) { copy.style.paddingBottom = ''; return; }
+      if (window.scrollY > 10) return;
+      var rect = root.getBoundingClientRect();
+      var heroBottom = rect.bottom + window.scrollY;
+      var visibleBottom = fixedBarTop();
+      var pad = Math.max(24, Math.round(heroBottom - visibleBottom + 20));
+      copy.style.paddingBottom = pad + 'px';
+    }
+    place();
+    window.addEventListener('load', place);
+    window.addEventListener('resize', place);
+    setTimeout(place, 1500);
+  })();
+</script>
 
 {% if section.blocks.size > 1 %}
   <style>
