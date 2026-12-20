@@ -365,30 +365,11 @@
         "use_global_mobile_space": true
       }
     },
-    "17933576872152731e": {
-      "type": "apps",
-      "blocks": {
-        "trustpilot_trustpilot_review_collector_widget_9iqN8N": {
-          "type": "shopify://apps/trustpilot/blocks/trustpilot_review_collector_widget/af628f2e-96c9-437f-bc0a-e8f7ff3fa8b4",
-          "settings": {
-            "locale": "en-US",
-            "width": 16,
-            "height": 57,
-            "vertical_space": 6,
-            "font_family": "Lato",
-            "font_color": "#22292f",
-            "border_color": "#0067ff"
-          }
-        }
-      },
-      "block_order": [
-        "trustpilot_trustpilot_review_collector_widget_9iqN8N"
-      ],
+    "review_strip_creed": {
+      "type": "review-strip",
       "settings": {
-        "spacing_sections": 100,
-        "use_global_desktop_space": true,
-        "spacing_sections_mobile": 70,
-        "use_global_mobile_space": true
+        "primary_url": "https://www.trustpilot.com/evaluate/creedlabel.com",
+        "secondary_url": "https://www.trustpilot.com/review/creedlabel.com"
       }
     }
   },
@@ -407,6 +388,6 @@
     "text_promo_component_XMEgYD",
     "media_compnent_FBQaXr",
     "17933576516e2a1396",
-    "17933576872152731e"
+    "review_strip_creed"
   ]
 }
