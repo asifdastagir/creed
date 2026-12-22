@@ -53,7 +53,7 @@
             "use_global_blocks_desktop_space": false,
             "picker_type": "button",
             "use_pics": true,
-            "use_variants_media": true
+            "use_variants_media": false
           }
         },
         "2f540e78-040a-4fc2-a26e-8063b6bd5043": {
