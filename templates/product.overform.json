@@ -1,0 +1,311 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "bb4d64a3-e671-4e68-a82b-040cd63b5066": {
+          "type": "title",
+          "settings": {
+            "spacing_blocks": 16,
+            "use_global_blocks_desktop_space": false
+          }
+        },
+        "b9205a37-550c-4593-81b2-3b63ca982935": {
+          "type": "price",
+          "settings": {
+            "spacing_blocks": 16,
+            "use_global_blocks_desktop_space": false,
+            "product_page_price_tax_included": true
+          }
+        },
+        "14d99583-84dc-4dae-aec3-8f51bd93b1a6": {
+          "type": "meta",
+          "settings": {
+            "spacing_blocks": 16,
+            "use_global_blocks_desktop_space": true,
+            "vendor": false,
+            "availability": false,
+            "rating": false
+          }
+        },
+        "99f0f2da-d3ea-474c-b74a-2eedb6bb3849": {
+          "type": "short_description",
+          "settings": {
+            "spacing_blocks": 30,
+            "use_global_blocks_desktop_space": true,
+            "show_title": true,
+            "text": ""
+          }
+        },
+        "b7f80323-d148-407e-88e9-b918d1c12ffa": {
+          "type": "variant_picker",
+          "settings": {
+            "spacing_blocks": 16,
+            "use_global_blocks_desktop_space": false,
+            "picker_type": "button",
+            "use_pics": true,
+            "use_variants_media": true
+          }
+        },
+        "2f540e78-040a-4fc2-a26e-8063b6bd5043": {
+          "type": "sizing_guide_pdf",
+          "settings": {
+            "spacing_blocks": 16,
+            "use_global_blocks_desktop_space": false,
+            "text": "Sizing guide",
+            "pdf_url": "",
+            "icon": "icon-size"
+          }
+        },
+        "5cc92dbb-1d55-4545-bf33-0e414cc5c4b8": {
+          "type": "buy_buttons",
+          "settings": {
+            "spacing_blocks": 0,
+            "use_global_blocks_desktop_space": true,
+            "show_dynamic_checkout": true,
+            "show_cart_note": false,
+            "wishlist": false,
+            "checkout_agreement": false,
+            "button_height": 40,
+            "button_height_mobile": 40,
+            "add_to_cart_ajax": true,
+            "button_animation": "none",
+            "button_delay_start": 10,
+            "button_pause": 10,
+            "button_add_to_cart_hide": false
+          }
+        },
+        "description_zzQLwa": {
+          "type": "description",
+          "settings": {
+            "spacing_blocks": 30,
+            "use_global_blocks_desktop_space": true,
+            "heading": "Description",
+            "opened": true
+          }
+        },
+        "collapsible_tab_dkNbn8": {
+          "type": "collapsible_tab",
+          "settings": {
+            "spacing_blocks": 30,
+            "use_global_blocks_desktop_space": true,
+            "opened": false,
+            "heading": "Designed For",
+            "content": "<p>{{ product.metafields.custom.for | metafield_tag }}</p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_J9gEzJ": {
+          "type": "collapsible_tab",
+          "settings": {
+            "spacing_blocks": 30,
+            "use_global_blocks_desktop_space": true,
+            "opened": false,
+            "heading": "Material Tech",
+            "content": "<ul><li>100% Pure Cotton: Naturally breathable, hypoallergenic, and gentle on skin.</li><li>Moisture Regulation: Cotton fibres absorb and release moisture, keeping<br/>comfort steady.</li><li>Premium Drape: Mid-weight cotton offers flow without losing structure.</li></ul>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_y7Nrpq": {
+          "type": "collapsible_tab",
+          "settings": {
+            "spacing_blocks": 30,
+            "use_global_blocks_desktop_space": true,
+            "opened": false,
+            "heading": "Key Features",
+            "content": "<ul><li><em>Oversized Fit:</em> Relaxed silhouette designed for freedom of movement.</li><li><em>Straight Hem with Side Slits:</em> A clean, standard cut with small slits for movement.</li><li><em>Minimalist Design:</em> Clean aesthetic with subtle branding, a raised silicone vinyl print and the Creed Warrior embroidery.</li><li><em>Durable Build:</em> Reinforced seams for longevity and performance wear.</li><li><em>Everyday Versatility:</em> Blends training functionality with essentials-ready style.</li></ul>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "bb4d64a3-e671-4e68-a82b-040cd63b5066",
+        "b9205a37-550c-4593-81b2-3b63ca982935",
+        "14d99583-84dc-4dae-aec3-8f51bd93b1a6",
+        "99f0f2da-d3ea-474c-b74a-2eedb6bb3849",
+        "b7f80323-d148-407e-88e9-b918d1c12ffa",
+        "2f540e78-040a-4fc2-a26e-8063b6bd5043",
+        "5cc92dbb-1d55-4545-bf33-0e414cc5c4b8",
+        "description_zzQLwa",
+        "collapsible_tab_dkNbn8",
+        "collapsible_tab_J9gEzJ",
+        "collapsible_tab_y7Nrpq"
+      ],
+      "custom_css": [
+        ".holder {--margin-top-desktop: 30px; --margin-top-mobile: 20px;}"
+      ],
+      "settings": {
+        "section_width": "global",
+        "container_max_width": 1762,
+        "spacing_sections": 50,
+        "use_global_desktop_space": false,
+        "spacing_sections_mobile": 20,
+        "use_global_mobile_space": false,
+        "spacing_padding_sections": 100,
+        "use_global_desktop_space_padding": true,
+        "spacing_padding_sections_mobile": 70,
+        "use_global_mobile_space_padding": true,
+        "background": false,
+        "bottom_tabs": false,
+        "inner_tabs_to_horizontal": false,
+        "apps_placement": "default",
+        "media_layout": "thumbs",
+        "thumbs_position": "right",
+        "thumbs_cover": true,
+        "product_media_main_fill_color": "bg-white",
+        "pjpg": true,
+        "enable_video_looping": false,
+        "thumbs": true,
+        "show_social": false,
+        "payment_enable": false,
+        "availability_output": "simple",
+        "availability_status_low": 8,
+        "availability_status_low_custom_text": "Hurry, only left [X] in stock!",
+        "availability_status_low_default_text": true,
+        "availability_status_low_color_schema": "none",
+        "availability_status_many_custom_text": "Many in Stock",
+        "availability_status_many_default_text": true,
+        "availability_status_many_color_schema": "none",
+        "availability_status_variant_title": true,
+        "availability_variants_map": true,
+        "availability_width": 500,
+        "availability_variant_image": false,
+        "availability_add_to_cart": true,
+        "color_title": "",
+        "color_price_regular": "",
+        "color_price_old": ""
+      }
+    },
+    "blocks_FqCJcH": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_ffa57c4_zbkf8w": {
+          "type": "ai_gen_block_ffa57c4",
+          "settings": {
+            "section_margin_top": 100,
+            "section_margin_bottom": 0,
+            "section_padding_top": 0,
+            "section_padding_bottom": 0,
+            "section_padding_horizontal": 20,
+            "columns_desktop": "3",
+            "columns_mobile": "1",
+            "mobile_layout": "column",
+            "text_alignment": "left",
+            "column_spacing": 30,
+            "content_spacing": 20,
+            "text_spacing": 12,
+            "column_padding": 15,
+            "image_width": 120,
+            "image_border_radius": 8,
+            "column_border_radius": 0,
+            "background_color": "#ffffff",
+            "column_background_color": "#ffffff",
+            "title_color": "#000000",
+            "description_color": "#666666",
+            "button_color": "#000f9f",
+            "button_hover_color": "#000000",
+            "button_text_color": "#ffffff",
+            "title_size": 18,
+            "title_weight": "600",
+            "description_size": 14,
+            "button_size": 13,
+            "button_border_radius": 6,
+            "image_1": "shopify://shop_images/72931.png",
+            "title_1": "Breathable Fabric",
+            "description_1": "",
+            "button_text_1": "",
+            "button_link_1": "",
+            "image_2": "shopify://shop_images/72929.png",
+            "title_2": "Pure Cotton",
+            "description_2": "",
+            "button_text_2": "Durable Build",
+            "button_link_2": "",
+            "image_3": "shopify://shop_images/IMG_1139_1.png",
+            "title_3": "Durable Build",
+            "description_3": "",
+            "button_text_3": "",
+            "button_link_3": "",
+            "title_4": "",
+            "description_4": "",
+            "button_text_4": "",
+            "button_link_4": "",
+            "title_5": "",
+            "description_5": "",
+            "button_text_5": "",
+            "button_link_5": "",
+            "title_6": "",
+            "description_6": "",
+            "button_text_6": "",
+            "button_link_6": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_ffa57c4_zbkf8w"
+      ],
+      "settings": {}
+    },
+    "product_snap_card_RymQEU": {
+      "type": "product-snap-card",
+      "name": "Product Snap Card",
+      "settings": {
+        "margin_top": 100,
+        "margin_bottom": 0
+      }
+    },
+    "product-related": {
+      "type": "product-related",
+      "settings": {
+        "section_width": "global",
+        "container_max_width": 1178,
+        "spacing_sections": 100,
+        "use_global_desktop_space": true,
+        "spacing_sections_mobile": 70,
+        "use_global_mobile_space": true,
+        "spacing_padding_sections": 100,
+        "use_global_desktop_space_padding": true,
+        "spacing_padding_sections_mobile": 70,
+        "use_global_mobile_space_padding": true,
+        "background": false,
+        "title": "Recommended",
+        "subtitle": ""
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "disabled": true,
+      "settings": {
+        "section_width": "global",
+        "container_max_width": 1178,
+        "spacing_sections": 100,
+        "use_global_desktop_space": true,
+        "spacing_sections_mobile": 70,
+        "use_global_mobile_space": true,
+        "spacing_padding_sections": 100,
+        "use_global_desktop_space_padding": true,
+        "spacing_padding_sections_mobile": 70,
+        "use_global_mobile_space_padding": true,
+        "background": false,
+        "heading": "Customers also purchased",
+        "subtitle": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "blocks_FqCJcH",
+    "product_snap_card_RymQEU",
+    "product-related",
+    "product-recommendations"
+  ]
+}
