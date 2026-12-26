@@ -3,7 +3,16 @@
 {%- endcomment -%}
 <section id="CreedDetails-{{ section.id }}" class="creed-details" style="--cd-bg: {{ section.settings.background_color }}; --cd-fg: {{ section.settings.text_color }};">
   {%- if section.settings.eyebrow != blank -%}
-    <p class="creed-details__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    <div class="creed-details__head">
+      {%- if section.settings.eyebrow_creed_type -%}
+        <h2 class="creed-details__eyebrow creed-details__eyebrow--type">{% render 'creed-type', text: section.settings.eyebrow %}</h2>
+      {%- else -%}
+        <p class="creed-details__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.eyebrow_sub != blank -%}
+        <p class="creed-details__sub">{{ section.settings.eyebrow_sub | escape }}</p>
+      {%- endif -%}
+    </div>
   {%- endif -%}
   <div class="creed-details__track" data-cd-track tabindex="0" aria-label="{{ section.settings.eyebrow | default: 'Details' | escape }}">
     {%- for block in section.blocks -%}
@@ -58,6 +67,14 @@
     #CreedDetails-{{ section.id }} .creed-details__text { font-size: 13px; }
     #CreedDetails-{{ section.id }} .creed-details__bar { margin: 36px 40px 0; }
   }
+  #CreedDetails-{{ section.id }} .creed-details__head { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 0 16px 20px; }
+  #CreedDetails-{{ section.id }} .creed-details__head .creed-details__eyebrow { margin: 0; }
+  #CreedDetails-{{ section.id }} .creed-details__eyebrow--type .creed-type { display: block; height: 14px; width: auto; }
+  #CreedDetails-{{ section.id }} .creed-details__sub { margin: 0; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.55; }
+  @media screen and (min-width: 990px) {
+    #CreedDetails-{{ section.id }} .creed-details__head { margin: 0 40px 24px; }
+    #CreedDetails-{{ section.id }} .creed-details__eyebrow--type .creed-type { height: 18px; }
+  }
 </style>
 <script>
   (function () {
@@ -87,7 +104,9 @@
   "tag": "section",
   "class": "creed-details-section",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "The details" },
+    { "type": "text", "id": "eyebrow", "label": "Heading", "default": "Anatomy" },
+    { "type": "checkbox", "id": "eyebrow_creed_type", "label": "Heading in CREED type", "default": true },
+    { "type": "text", "id": "eyebrow_sub", "label": "Line beside heading" },
     { "type": "checkbox", "id": "use_creed_type", "label": "Card titles in CREED type", "default": true },
     { "type": "color", "id": "background_color", "label": "Background", "default": "#ffffff" },
     { "type": "color", "id": "text_color", "label": "Text", "default": "#0b0b0b" },

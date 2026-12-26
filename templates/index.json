@@ -429,12 +429,14 @@
       "type": "creed-details-slider",
       "name": "Details Summer 27",
       "settings": {
-        "eyebrow": "The details",
+        "eyebrow": "ANATOMY",
         "use_creed_type": false,
         "background_color": "#ffffff",
         "text_color": "#0b0b0b",
         "padding_top": 56,
-        "padding_bottom": 56
+        "padding_bottom": 56,
+        "eyebrow_creed_type": true,
+        "eyebrow_sub": "Summer ’27"
       },
       "block_order": [
         "d1",
@@ -465,7 +467,7 @@
         "d3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/s27_details_zip.jpg",
+            "image": "shopify://shop_images/nxh02_spec_zip_v2.jpg",
             "title": "CONCEALED ZIP",
             "text": "A hidden zip pocket keeps your phone, cards or keys secure.",
             "link": "shopify://products/nomad-x-hydro-2-in-1-liner-short"
@@ -496,12 +498,14 @@
       "type": "creed-details-slider",
       "name": "Details Nocturn",
       "settings": {
-        "eyebrow": "The details",
+        "eyebrow": "ANATOMY",
         "use_creed_type": true,
         "background_color": "#ffffff",
         "text_color": "#0b0b0b",
         "padding_top": 56,
-        "padding_bottom": 56
+        "padding_bottom": 56,
+        "eyebrow_creed_type": true,
+        "eyebrow_sub": "Nocturn Vol. 01"
       },
       "block_order": [
         "n1",
