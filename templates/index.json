@@ -330,7 +330,8 @@
         "cta_new_tab": false,
         "margin_top": 0,
         "margin_bottom": 0
-      }
+      },
+      "disabled": true
     },
     "text_promo_component_XMEgYD": {
       "type": "text-promo-component",
@@ -579,6 +580,45 @@
         "padding_top": 80,
         "padding_bottom": 80
       }
+    },
+    "home_ethos": {
+      "type": "creed-ethos",
+      "blocks": {
+        "e1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group.jpg"
+          }
+        },
+        "e2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group_dbbb69db-f508-43ad-be8f-2c615098f041.png"
+          }
+        },
+        "e3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group_1.png"
+          }
+        }
+      },
+      "block_order": [
+        "e1",
+        "e2",
+        "e3"
+      ],
+      "settings": {
+        "heading": "ETHOS",
+        "subheading": "Born from Mass Awakening",
+        "text": "<p>The idea of being fully awake: in movement, in discipline, and in the choices we make.</p>",
+        "button_label": "Read our ethos",
+        "button_url": "shopify://pages/about",
+        "background_color": "#0b0b0b",
+        "text_color": "#ffffff",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
     }
   },
   "order": [
@@ -597,6 +637,7 @@
     "snap_card_component_4TfcKt",
     "snap_card_component_WkxQM4",
     "image_parallax_zamTdA",
+    "home_ethos",
     "text_promo_component_XMEgYD",
     "home_new_creed",
     "media_compnent_FBQaXr",
