@@ -22,7 +22,8 @@
         "padding_bottom_style1": 60,
         "padding_top_style2": 100,
         "padding_bottom_style2": 100
-      }
+      },
+      "disabled": true
     },
     "snap_card_component_Te9mGU": {
       "type": "snap-card-component",
@@ -38,7 +39,8 @@
         "link_label": "Discover the Science",
         "margin_top": 40,
         "margin_bottom": 40
-      }
+      },
+      "disabled": true
     },
     "story_WQFYWU": {
       "type": "story",
@@ -90,7 +92,8 @@
       "settings": {
         "story_subtitle": "The Team",
         "story_title": "The Creed team is a union of designers and athletes who share one pursuit: refinement. Every detail matters. Every choice is intentional. Together, we shape apparel that balances form and function with discipline and restraint."
-      }
+      },
+      "disabled": true
     },
     "story_nKApV6": {
       "type": "story",
@@ -98,7 +101,8 @@
       "settings": {
         "story_subtitle": "why we do what we do",
         "story_title": "Our people are motivated by details and driven by performance in all aspects of life. Obsessed with learning, anything that can optimise output gets their attention."
-      }
+      },
+      "disabled": true
     },
     "snap_card_component_hLcNFQ": {
       "type": "snap-card-component",
@@ -115,7 +119,8 @@
         "link_label": "Discover the Science",
         "margin_top": 0,
         "margin_bottom": 0
-      }
+      },
+      "disabled": true
     },
     "image_parallax_yDjGC9": {
       "type": "image-parallax",
@@ -154,10 +159,156 @@
         "cta_new_tab": false,
         "margin_top": 0,
         "margin_bottom": 0
+      },
+      "disabled": true
+    },
+    "about_intro": {
+      "type": "creed-text-intro",
+      "settings": {
+        "heading": "INCEPTION",
+        "heading_creed_type": true,
+        "subheading": "Est. 07.01.2025",
+        "text": "<p>Creed Label is a Sydney sportswear label born from Mass Awakening. Built for those who train with purpose and move with conviction.</p>",
+        "image": "shopify://shop_images/IMG_0149.jpg",
+        "image_mobile": "",
+        "background_color": "#ffffff",
+        "text_color": "#0b0b0b",
+        "padding_top": 56,
+        "padding_bottom": 8,
+        "image_contained": true
+      }
+    },
+    "about_timeline": {
+      "type": "creed-details-slider",
+      "settings": {
+        "eyebrow": "TIMELINE",
+        "eyebrow_creed_type": true,
+        "eyebrow_sub": "From idea to collection",
+        "use_creed_type": true,
+        "background_color": "#ffffff",
+        "text_color": "#0b0b0b",
+        "padding_top": 64,
+        "padding_bottom": 56
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ],
+      "blocks": {
+        "t1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/IMG_0130.jpg",
+            "title": "INCEPTION",
+            "text": "Oct 2024. An idea took shape: be fully awake in movement, in discipline and in the choices we make."
+          }
+        },
+        "t2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/IMG_0074.jpg",
+            "title": "DESIGN",
+            "text": "Jan 2025. First sketches and early samples. Every cut, hem and silhouette considered for performance and coverage."
+          }
+        },
+        "t3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/20251007_063357.jpg",
+            "title": "COLLABORATION",
+            "text": "Apr 2025. Designers and athletes refining the product together, one detail at a time."
+          }
+        },
+        "t4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/DSC05293.jpg",
+            "title": "PRODUCTION",
+            "text": "Sep 2025. The first collection made real. Technical fabrics, built to train in."
+          }
+        },
+        "t5": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/01.jpg",
+            "title": "NOCTURN",
+            "text": "Vol. 01, Winter ’26. Black and white. Built for the hours before the world wakes.",
+            "link": "shopify://collections/new-collection"
+          }
+        }
+      }
+    },
+    "about_pillars": {
+      "type": "creed-pillars",
+      "settings": {
+        "heading": "PILLARS",
+        "subheading": "",
+        "background_color": "#ffffff",
+        "text_color": "#0b0b0b",
+        "padding_top": 24,
+        "padding_bottom": 40
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "blocks": {
+        "p1": {
+          "type": "pillar",
+          "settings": {
+            "title": "FUNCTION",
+            "text": "Design follows function. Every detail is there for a reason."
+          }
+        },
+        "p2": {
+          "type": "pillar",
+          "settings": {
+            "title": "PERFORMANCE",
+            "text": "Technical fabrics, tested in training."
+          }
+        },
+        "p3": {
+          "type": "pillar",
+          "settings": {
+            "title": "DESIGN",
+            "text": "Minimal, controlled, intentional."
+          }
+        },
+        "p4": {
+          "type": "pillar",
+          "settings": {
+            "title": "DEEN",
+            "text": "Faith is the foundation of the Creed ethos. It shapes our values and our vision."
+          }
+        }
+      }
+    },
+    "about_close": {
+      "type": "creed-text-intro",
+      "settings": {
+        "heading": "NOT A TREND. A CREED.",
+        "heading_creed_type": true,
+        "subheading": "",
+        "text": "",
+        "button_label": "Shop now",
+        "button_url": "shopify://collections/all",
+        "background_color": "#0b0b0b",
+        "text_color": "#ffffff",
+        "padding_top": 72,
+        "padding_bottom": 72
       }
     }
   },
   "order": [
+    "about_intro",
+    "about_timeline",
+    "about_pillars",
+    "about_close",
     "page_heading_VHMzBD",
     "snap_card_component_Te9mGU",
     "story_WQFYWU",

@@ -1,0 +1,51 @@
+{%- comment -%} Pillars list: CREED type heading and items with a CREED type title and one line of text. {%- endcomment -%}
+<section id="CreedPillars-{{ section.id }}" class="creed-pillars" style="--cp-bg: {{ section.settings.background_color }}; --cp-fg: {{ section.settings.text_color }};">
+  {%- if section.settings.heading != blank -%}
+    <div class="creed-pillars__head">
+      <h2 class="creed-pillars__heading">{% render 'creed-type', text: section.settings.heading %}</h2>
+      {%- if section.settings.subheading != blank -%}<p class="creed-pillars__sub">{{ section.settings.subheading | escape }}</p>{%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="creed-pillars__grid">
+    {%- for block in section.blocks -%}
+      <div class="creed-pillars__item" {{ block.shopify_attributes }}>
+        {%- if block.settings.title != blank -%}<h3 class="creed-pillars__title">{% render 'creed-type', text: block.settings.title %}</h3>{%- endif -%}
+        {%- if block.settings.text != blank -%}<p class="creed-pillars__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+<style>
+  #CreedPillars-{{ section.id }} { background: var(--cp-bg); color: var(--cp-fg); padding: {{ section.settings.padding_top }}px 16px {{ section.settings.padding_bottom }}px; }
+  #CreedPillars-{{ section.id }} .creed-pillars__head { margin-bottom: 28px; }
+  #CreedPillars-{{ section.id }} .creed-pillars__heading { margin: 0; }
+  #CreedPillars-{{ section.id }} .creed-pillars__heading .creed-type { display: block; height: 14px; width: auto; }
+  #CreedPillars-{{ section.id }} .creed-pillars__sub { margin: 8px 0 0; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.55; }
+  #CreedPillars-{{ section.id }} .creed-pillars__grid { display: grid; grid-template-columns: 1fr; gap: 0; }
+  #CreedPillars-{{ section.id }} .creed-pillars__item { padding: 20px 0; border-top: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 15%, transparent); }
+  #CreedPillars-{{ section.id }} .creed-pillars__title { margin: 0; }
+  #CreedPillars-{{ section.id }} .creed-pillars__title .creed-type { display: block; height: 11px; width: auto; }
+  #CreedPillars-{{ section.id }} .creed-pillars__text { margin: 10px 0 0; font-size: 13px; line-height: 1.55; opacity: 0.7; max-width: 40ch; }
+  @media screen and (min-width: 990px) {
+    #CreedPillars-{{ section.id }} { padding-left: 40px; padding-right: 40px; }
+    #CreedPillars-{{ section.id }} .creed-pillars__grid { grid-template-columns: repeat(4, 1fr); gap: 32px; }
+    #CreedPillars-{{ section.id }} .creed-pillars__heading .creed-type { height: 18px; }
+    #CreedPillars-{{ section.id }} .creed-pillars__title .creed-type { height: 13px; }
+  }
+</style>
+{% schema %}
+{
+  "name": "Pillars",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "PILLARS" },
+    { "type": "text", "id": "subheading", "label": "Line under heading" },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#0b0b0b" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [ { "type": "pillar", "name": "Pillar", "settings": [ { "type": "text", "id": "title", "label": "Title" }, { "type": "text", "id": "text", "label": "Text" } ] } ],
+  "presets": [ { "name": "Pillars" } ]
+}
+{% endschema %}
