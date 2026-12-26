@@ -275,7 +275,8 @@
       "settings": {
         "margin_top": 100,
         "margin_bottom": 0
-      }
+      },
+      "disabled": true
     },
     "product-related": {
       "type": "product-related",
