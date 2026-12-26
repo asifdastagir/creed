@@ -50,14 +50,53 @@
                   assign default_variant = product.selected_or_first_available_variant | default: product.variants.first
                   assign default_image = default_variant.featured_media | default: product.featured_media
                 -%}
+                {%- liquid
+                  assign split_colours = false
+                  assign colour_pos = 0
+                  if section.settings.split_by_colour
+                    for opt in product.options_with_values
+                      assign on = opt.name | downcase
+                      if on == 'colour' or on == 'color'
+                        assign colour_pos = opt.position
+                        assign colour_list = opt.values
+                        assign split_colours = true
+                      endif
+                    endfor
+                  endif
+                  unless split_colours
+                    assign colour_list = 'single' | split: ','
+                  endunless
+                -%}
+                {%- for colour in colour_list -%}
+                {%- liquid
+                  assign card_url = product.url
+                  if split_colours
+                    for v in product.variants
+                      case colour_pos
+                        when 1
+                          assign vc = v.option1
+                        when 2
+                          assign vc = v.option2
+                        else
+                          assign vc = v.option3
+                      endcase
+                      if vc == colour
+                        assign default_variant = v
+                        assign default_image = v.featured_media | default: product.featured_media
+                        assign card_url = v.url
+                        break
+                      endif
+                    endfor
+                  endif
+                -%}
                 <div class="swiper-slide product-carousel__slide">
                   <div class="product-carousel__card group p-2" data-product-card>
                     <a
-                      href="{{ product.url }}"
+                      href="{{ card_url }}"
                       class="product-carousel__link block"
                       data-product-link
                       {% if default_variant %}
-                        data-product-url="{{ product.url }}"
+                        data-product-url="{{ card_url }}"
                       {% endif %}
                     >
                       <div class="product-carousel__media relative overflow-hidden bg-[#FFFFFF] aspect-[3/4] mb-2 border border-black">
@@ -89,7 +128,7 @@
                         {% endif %}
 
                         <h3 class="product-carousel__title text-[12px] lg:text-[13px] text-black leading-snug mb-0.5" data-product-title>
-                          {{ product.title | escape }}
+                          {{ product.title | escape }}{% if split_colours %}<span class="block text-[#8A8A8A]">{{ colour | escape }}</span>{% endif %}
                         </h3>
 
                         <p class="product-carousel__price text-[12px] lg:text-[13px] text-[#8A8A8A] mb-1" data-product-price>
@@ -101,7 +140,7 @@
                       </div>
                     </a>
 
-                    {% if related_colors != blank %}
+                    {% if related_colors != blank and split_colours == false %}
                       <div class="product-carousel__swatches swiper-no-swiping flex items-center gap-3 mt-auto pt-1" aria-label="Available colors" data-product-swatches>
                         {% for sibling in related_colors limit: 8 %}
                           {% unless sibling == blank %}
@@ -122,6 +161,7 @@
                     {% endif %}
                   </div>
                 </div>
+              {%- endfor -%}
               {%- endfor -%}
             {%- else -%}
               {%- for i in (1..6) -%}
@@ -426,6 +466,12 @@
       "type": "collection",
       "id": "collection",
       "label": "Collection"
+    },
+    {
+      "type": "checkbox",
+      "id": "split_by_colour",
+      "label": "Show each colour as its own card",
+      "default": false
     },
     {
       "type": "range",

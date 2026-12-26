@@ -222,7 +222,8 @@
         "link_label": "Discover the Science",
         "margin_top": 0,
         "margin_bottom": 0
-      }
+      },
+      "disabled": true
     },
     "snap_card_component_bWMLi4": {
       "type": "snap-card-component",
@@ -238,7 +239,8 @@
         "link_label": "Discover the Science",
         "margin_top": 0,
         "margin_bottom": 0
-      }
+      },
+      "disabled": true
     },
     "snap_card_component_MjieJ7": {
       "type": "snap-card-component",
@@ -371,16 +373,204 @@
         "primary_url": "https://www.trustpilot.com/evaluate/creedlabel.com",
         "secondary_url": "https://www.trustpilot.com/review/creedlabel.com"
       }
+    },
+    "hero_s27": {
+      "type": "hero-carousel",
+      "name": "Hero Summer 27",
+      "block_order": [
+        "slide_s27"
+      ],
+      "blocks": {
+        "slide_s27": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/s27_hero_desktop.jpg",
+            "image_mobile": "shopify://shop_images/s27_hero_mobile.jpg"
+          }
+        }
+      },
+      "settings": {
+        "heading_line_1": "SUMMER ’27",
+        "heading_line_2": "COLLECTION",
+        "volume_label": "",
+        "description": "Built where the land meets the sea.",
+        "button_label": "Pre-order",
+        "button_url": "shopify://collections/summer-27",
+        "enable_autoplay": false,
+        "autoplay_delay": 5000,
+        "transition_speed": 800,
+        "enable_loop": false,
+        "heading_font": "archivo_n9",
+        "description_font": "archivo_n4",
+        "use_creed_type": true
+      },
+      "disabled": true
+    },
+    "product_carousel_s27": {
+      "type": "product-carousel",
+      "name": "Product Carousel Summer 27",
+      "settings": {
+        "eyebrow": "NEW ARRIVALS",
+        "heading": "SHOP SUMMER ’27",
+        "swipe_label": "SWIPE TO BROWSE →",
+        "collection": "summer-27",
+        "limit": 12,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "link_1_label": "Shop all",
+        "link_1_url": "shopify://collections/summer-27",
+        "link_2_label": "",
+        "link_2_url": "",
+        "split_by_colour": true
+      },
+      "disabled": true
+    },
+    "details_s27": {
+      "type": "creed-details-slider",
+      "name": "Details Summer 27",
+      "settings": {
+        "eyebrow": "The details",
+        "use_creed_type": false,
+        "background_color": "#ffffff",
+        "text_color": "#0b0b0b",
+        "padding_top": 56,
+        "padding_bottom": 56
+      },
+      "block_order": [
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5"
+      ],
+      "blocks": {
+        "d1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/s27_details_hydrotek.jpg",
+            "title": "HYDRO-TEK™ FABRIC",
+            "text": "Lightweight, quick drying shell that moves from the water to the gym.",
+            "link": "shopify://products/nomad-x-hydro-2-in-1-liner-short"
+          }
+        },
+        "d2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/s27_details_waistband.jpg",
+            "title": "HIGH WAISTBAND",
+            "text": "A jacquard band that rises to the navel for full coverage and a secure hold.",
+            "link": "shopify://products/nomad-x-hydro-2-in-1-liner-short"
+          }
+        },
+        "d3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/s27_details_zip.jpg",
+            "title": "CONCEALED ZIP",
+            "text": "A hidden zip pocket keeps your phone, cards or keys secure.",
+            "link": "shopify://products/nomad-x-hydro-2-in-1-liner-short"
+          }
+        },
+        "d4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/s27_details_overform.jpg",
+            "title": "OVERFORM™ TEE",
+            "text": "Raised silicone CREED branding on soft 100% cotton.",
+            "link": "shopify://products/overform-oversized-tee"
+          }
+        },
+        "d5": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/s27_details_embroidery.jpg",
+            "title": "THE CREED MARK",
+            "text": "武 | ك embroidered at the back neck. Warrior and faith.",
+            "link": "shopify://products/overform-oversized-tee"
+          }
+        }
+      },
+      "disabled": true
+    },
+    "details_nocturn": {
+      "type": "creed-details-slider",
+      "name": "Details Nocturn",
+      "settings": {
+        "eyebrow": "The details",
+        "use_creed_type": true,
+        "background_color": "#ffffff",
+        "text_color": "#0b0b0b",
+        "padding_top": 56,
+        "padding_bottom": 56
+      },
+      "block_order": [
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "n5"
+      ],
+      "blocks": {
+        "n1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/6_1.jpg",
+            "title": "AEROWEAVE™ KNIT",
+            "text": "Seamless 3D knit with a cross hatch ventilation zone across the chest.",
+            "link": "shopify://products/aeroweave™-baselayer-black"
+          }
+        },
+        "n2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/5_326d4644-d673-4523-93b0-9af974631f26.jpg",
+            "title": "BUILT FOR FOUR",
+            "text": "Two sizes, M/L and L/XL, cover four through compression stretch.",
+            "link": "shopify://products/aeroweave™-baselayer-white"
+          }
+        },
+        "n3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Use_this_image_for_panel_2.jpg",
+            "title": "NOMAD X ACTIVE™",
+            "text": "2 in 1. A performance shell over a full length compression liner.",
+            "link": "shopify://products/nomad-x-active™-liner-short"
+          }
+        },
+        "n4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/9.jpg",
+            "title": "TERRAFORM™",
+            "text": "Durable nylon and spandex fabric, with a liner pocket that holds your phone close.",
+            "link": "shopify://products/nomad-x-active™-liner-short"
+          }
+        },
+        "n5": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/2_2.jpg",
+            "title": "MICROVENT™",
+            "text": "Micro perforated fabric that lets air move through the Nocturn Tank.",
+            "link": "shopify://products/nocturn-tank-top-black"
+          }
+        }
+      }
     }
   },
   "order": [
     "hero_carousel_3CxJNQ",
+    "hero_s27",
     "hero_video_A3zCNf",
     "product_carousel_LVc7kB",
+    "product_carousel_s27",
     "index_product_carousel_Mnqkxp",
     "index_product_carousel_LmqA6z",
     "snap_card_component_YLqD8W",
     "snap_card_component_bWMLi4",
+    "details_nocturn",
+    "details_s27",
     "snap_card_component_MjieJ7",
     "snap_card_component_4TfcKt",
     "snap_card_component_WkxQM4",

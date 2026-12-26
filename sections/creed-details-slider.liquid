@@ -1,0 +1,111 @@
+{%- comment -%}
+  Details slider: swipeable portrait cards with caption underneath and a progress bar.
+{%- endcomment -%}
+<section id="CreedDetails-{{ section.id }}" class="creed-details" style="--cd-bg: {{ section.settings.background_color }}; --cd-fg: {{ section.settings.text_color }};">
+  {%- if section.settings.eyebrow != blank -%}
+    <p class="creed-details__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+  {%- endif -%}
+  <div class="creed-details__track" data-cd-track tabindex="0" aria-label="{{ section.settings.eyebrow | default: 'Details' | escape }}">
+    {%- for block in section.blocks -%}
+      <article class="creed-details__card" {{ block.shopify_attributes }}>
+        {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}" class="creed-details__link">{%- endif -%}
+        <div class="creed-details__media">
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1100', sizes: '(min-width: 990px) 30vw, 80vw', alt: block.settings.image.alt | default: block.settings.title }}
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag }}
+          {%- endif -%}
+        </div>
+        <div class="creed-details__caption">
+          {%- if block.settings.title != blank -%}
+            {%- if section.settings.use_creed_type -%}
+              <h3 class="creed-details__title creed-details__title--type">{% render 'creed-type', text: block.settings.title %}</h3>
+            {%- else -%}
+              <h3 class="creed-details__title">{{ block.settings.title | escape }}</h3>
+            {%- endif -%}
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <p class="creed-details__text">{{ block.settings.text | escape }}</p>
+          {%- endif -%}
+        </div>
+        {%- if block.settings.link != blank -%}</a>{%- endif -%}
+      </article>
+    {%- endfor -%}
+  </div>
+  <div class="creed-details__bar" aria-hidden="true"><span data-cd-thumb></span></div>
+</section>
+
+<style>
+  #CreedDetails-{{ section.id }} { background: var(--cd-bg); color: var(--cd-fg); padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px; }
+  #CreedDetails-{{ section.id }} .creed-details__eyebrow { margin: 0 16px 18px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; }
+  #CreedDetails-{{ section.id }} .creed-details__track { display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; padding: 0 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  #CreedDetails-{{ section.id }} .creed-details__track::-webkit-scrollbar { display: none; }
+  #CreedDetails-{{ section.id }} .creed-details__card { scroll-snap-align: start; min-width: 0; }
+  #CreedDetails-{{ section.id }} .creed-details__link { color: inherit; text-decoration: none; display: block; }
+  #CreedDetails-{{ section.id }} .creed-details__media { aspect-ratio: 4 / 5; overflow: hidden; background: #111; border-radius: 2px; }
+  #CreedDetails-{{ section.id }} .creed-details__media img, #CreedDetails-{{ section.id }} .creed-details__media svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #CreedDetails-{{ section.id }} .creed-details__caption { padding-top: 14px; }
+  #CreedDetails-{{ section.id }} .creed-details__title { margin: 0; font-size: 12px; letter-spacing: 0.18em; font-weight: 500; text-transform: uppercase; }
+  #CreedDetails-{{ section.id }} .creed-details__title--type .creed-type { display: block; height: 11px; width: auto; }
+  #CreedDetails-{{ section.id }} .creed-details__text { margin: 8px 0 0; font-size: 12px; line-height: 1.5; opacity: 0.6; max-width: 34ch; }
+  #CreedDetails-{{ section.id }} .creed-details__bar { position: relative; height: 1px; margin: 28px 16px 0; background: currentColor; opacity: 1; }
+  #CreedDetails-{{ section.id }} .creed-details__bar::before { content: ''; position: absolute; inset: 0; background: var(--cd-bg); opacity: 0.8; }
+  #CreedDetails-{{ section.id }} .creed-details__bar span { position: absolute; top: -1px; left: 0; height: 3px; width: 20%; background: currentColor; transition: transform 0.1s linear; }
+  @media screen and (min-width: 990px) {
+    #CreedDetails-{{ section.id }} .creed-details__eyebrow { margin: 0 40px 24px; }
+    #CreedDetails-{{ section.id }} .creed-details__track { grid-auto-columns: calc((100% - 80px - 30px) / 3.3); gap: 14px; padding: 0 40px; scroll-padding-left: 40px; }
+    #CreedDetails-{{ section.id }} .creed-details__title--type .creed-type { height: 13px; }
+    #CreedDetails-{{ section.id }} .creed-details__text { font-size: 13px; }
+    #CreedDetails-{{ section.id }} .creed-details__bar { margin: 36px 40px 0; }
+  }
+</style>
+<script>
+  (function () {
+    var root = document.getElementById('CreedDetails-{{ section.id }}');
+    if (!root) return;
+    var track = root.querySelector('[data-cd-track]');
+    var thumb = root.querySelector('[data-cd-thumb]');
+    var bar = thumb.parentNode;
+    function update() {
+      var max = track.scrollWidth - track.clientWidth;
+      var ratio = track.scrollWidth ? track.clientWidth / track.scrollWidth : 1;
+      var w = Math.max(ratio, 0.12) * bar.clientWidth;
+      thumb.style.width = w + 'px';
+      var p = max > 0 ? track.scrollLeft / max : 0;
+      thumb.style.transform = 'translateX(' + (p * (bar.clientWidth - w)) + 'px)';
+      bar.style.visibility = max > 1 ? 'visible' : 'hidden';
+    }
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Details slider",
+  "tag": "section",
+  "class": "creed-details-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "The details" },
+    { "type": "checkbox", "id": "use_creed_type", "label": "Card titles in CREED type", "default": true },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#0b0b0b" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image (4:5)" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Details slider", "blocks": [ { "type": "card" }, { "type": "card" }, { "type": "card" } ] } ]
+}
+{% endschema %}
