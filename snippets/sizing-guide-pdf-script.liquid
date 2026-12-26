@@ -91,6 +91,7 @@
     function openSizingPdf(event) {
       var trigger = event.target.closest('.js-sizing-pdf-open');
       if (!trigger) return;
+      if (isMobile()) return;
 
       var root = trigger.closest('[data-sizing-pdf-root]');
       if (!root) return;
