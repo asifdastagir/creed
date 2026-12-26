@@ -343,7 +343,8 @@
         "cta_url": "",
         "margin_top": 40,
         "margin_bottom": 40
-      }
+      },
+      "disabled": true
     },
     "media_compnent_FBQaXr": {
       "type": "media-compnent",
@@ -561,6 +562,20 @@
           }
         }
       }
+    },
+    "home_new_creed": {
+      "type": "creed-text-intro",
+      "settings": {
+        "heading": "A NEW CREED",
+        "heading_creed_type": true,
+        "subheading": "Faith driven performance",
+        "text": "<p>Sportswear engineered with purpose and function, without compromising on faith driven values. Every piece is built for those who demand performance and stand by their convictions.</p>",
+        "button_label": "",
+        "background_color": "#ffffff",
+        "text_color": "#0b0b0b",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
     }
   },
   "order": [
@@ -580,6 +595,7 @@
     "snap_card_component_WkxQM4",
     "image_parallax_zamTdA",
     "text_promo_component_XMEgYD",
+    "home_new_creed",
     "media_compnent_FBQaXr",
     "17933576516e2a1396",
     "review_strip_creed"

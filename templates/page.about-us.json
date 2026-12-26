@@ -194,8 +194,7 @@
         "t1",
         "t2",
         "t3",
-        "t4",
-        "t5"
+        "t4"
       ],
       "blocks": {
         "t1": {
@@ -228,15 +227,6 @@
             "image": "shopify://shop_images/DSC05293.jpg",
             "title": "PRODUCTION",
             "text": "Sep 2025. The first collection made real. Technical fabrics, built to train in."
-          }
-        },
-        "t5": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/01.jpg",
-            "title": "NOCTURN",
-            "text": "Vol. 01, Winter ’26. Black and white. Built for the hours before the world wakes.",
-            "link": "shopify://collections/new-collection"
           }
         }
       }
