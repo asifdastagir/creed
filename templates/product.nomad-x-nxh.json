@@ -356,7 +356,7 @@
         "spec_waist": {
           "type": "spec",
           "settings": {
-            "image": "shopify://shop_images/nxh02_spec_waistband.jpg",
+            "image": "shopify://shop_images/nxh02_spec_waistband_v4.jpg",
             "title": "High Waistband",
             "text": "<p>Rises to the navel for full coverage and a secure hold through lifts, runs and swims.</p>"
           }
@@ -364,7 +364,7 @@
         "spec_zip": {
           "type": "spec",
           "settings": {
-            "image": "shopify://shop_images/nxh02_spec_zip.jpg",
+            "image": "shopify://shop_images/nxh02_spec_zip_v2.jpg",
             "title": "Concealed Zip Pocket",
             "text": "<p>A hidden zip pocket keeps your phone, cards or keys secure. Mesh lining lets water drain through.</p>"
           }
