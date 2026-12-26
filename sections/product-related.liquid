@@ -10,6 +10,23 @@
     endfor
   endif
 
+  comment
+    Creed: pair tops with bottoms. A product in Bottoms shows Tops, a product in Tops shows Bottoms.
+  endcomment
+  assign pair_collection = nil
+  for c in product.collections
+    if c.handle == 'bottoms'
+      assign pair_collection = collections['tops']
+      break
+    elsif c.handle == 'tops'
+      assign pair_collection = collections['bottoms']
+      break
+    endif
+  endfor
+  if pair_collection != nil and pair_collection.products_count > 0
+    assign collection = pair_collection
+  endif
+
   assign store_width = settings.container_max_width
 
   if section.settings.section_width == 'custom'
