@@ -352,11 +352,14 @@
       "settings": {
         "margin_top": 0,
         "margin_bottom": 0,
-        "image": "shopify://shop_images/Mass_awakening_banner.png",
-        "image_mobile": "shopify://shop_images/Mass_5a01cd5b-b1e1-4562-9958-3be8b168c84b.jpg",
+        "image": "shopify://shop_images/3_ca6d5902-e1ff-45f1-8b5a-2c5ebcdb460a.jpg",
+        "image_mobile": "shopify://shop_images/3_ca6d5902-e1ff-45f1-8b5a-2c5ebcdb460a.jpg",
         "video": "",
         "button_label": "About Us",
-        "button_url": "shopify://pages/about"
+        "button_url": "shopify://pages/about",
+        "show_ma_logo": true,
+        "mono_grade": true,
+        "focal": "center 30%"
       }
     },
     "17933576516e2a1396": {

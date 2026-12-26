@@ -9,6 +9,7 @@
         <div
           class="px-gutter text-center flex flex-col h-full items-center justify-center lg:justify-between before:block gap-y-8 py-10 lg:py-16 relative z-10">
 
+          {%- if section.settings.show_ma_logo -%}<div class="media-ma-logo">{% render 'mass-awakening-logo' %}</div>{%- endif -%}
           {%- if section.settings.button_label != blank -%}
           <a href="{{ section.settings.button_url }}"
             class="flex justify-center items-center gap-2 text-pre large group/play mt-[120px] lg:mt-0">
@@ -47,6 +48,12 @@
   </div>
 </section>
 
+<style>
+  #mediaComponent-{{ section.id }} .media-ma-logo { width: min(72vw, 520px); color: #fff; margin-top: auto; }
+  #mediaComponent-{{ section.id }} .media-ma-logo svg { display: block; width: 100%; height: auto; }
+  {%- if section.settings.show_ma_logo -%} #mediaComponent-{{ section.id }} .px-gutter { justify-content: center; } #mediaComponent-{{ section.id }} .px-gutter > a { margin-top: 28px; } {%- endif -%}
+  {%- if section.settings.mono_grade -%} #mediaComponent-{{ section.id }} picture img { filter: grayscale(1) contrast(1.35) brightness(0.45); object-fit: cover !important; object-position: {{ section.settings.focal | default: 'center 30%' }}; } @media (min-width: 1024px) { #mediaComponent-{{ section.id }} picture img { object-position: center 12%; } } {%- endif -%}
+</style>
 {% schema %}
 {
 "name": "Media Component",
@@ -78,6 +85,9 @@
 "id": "image",
 "label": "Background Image"
 },
+{ "type": "checkbox", "id": "show_ma_logo", "label": "Show Mass Awakening logo", "default": false },
+{ "type": "checkbox", "id": "mono_grade", "label": "Dark black and white grade", "default": false },
+{ "type": "text", "id": "focal", "label": "Image position", "default": "center 30%" },
 {
 "type": "image_picker",
 "id": "image_mobile",
