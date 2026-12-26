@@ -5540,3 +5540,19 @@ button-animated, button-animated * { animation: none !important; }
   .prd-grid .prd .prd-top .prd-name, .prd-grid .prd .prd-top .prd-name a { font-size: 13px !important; line-height: 1.35 !important; }
   .prd-grid .prd .prd-top [class*="price"] { font-size: 13px !important; white-space: nowrap; }
 }
+
+/* Sizing guide link: keep it above neighbouring product blocks so taps reach it */
+[data-sizing-pdf-root] {
+    position: relative;
+    z-index: 20;
+}
+[data-sizing-pdf-root] .js-sizing-pdf-open {
+    position: relative;
+    z-index: 21;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 0;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: rgba(0,0,0,0.08);
+}
