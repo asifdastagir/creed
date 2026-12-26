@@ -88,7 +88,7 @@
     "phone": "",
     "header_settings": false,
     "header_settings_icon": "auto",
-    "header_sticky_always_visible": false,
+    "header_sticky_always_visible": true,
     "header_main_padding_top": 20,
     "header_main_padding_bottom": 20,
     "header_main_padding_mobile": 15,
