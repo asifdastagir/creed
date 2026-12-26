@@ -1,0 +1,131 @@
+{%- comment -%}
+  Creed Tech Specs: swipeable feature cards (image, title, text).
+{%- endcomment -%}
+<section id="CreedTechSpecs-{{ section.id }}" class="creed-tech-specs" style="background: {{ section.settings.background_color }};">
+  <div class="creed-tech-specs__inner">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="creed-tech-specs__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    <div class="creed-tech-specs__track">
+      {%- for block in section.blocks -%}
+        <article class="creed-tech-specs__card" {{ block.shopify_attributes }}>
+          <div class="creed-tech-specs__media">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 1080 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, 80vw', widths: '400, 600, 800, 1080', alt: block.settings.image.alt | default: block.settings.title }}
+            {%- else -%}
+              {{ 'product-apparel-1' | placeholder_svg_tag: 'creed-tech-specs__placeholder' }}
+            {%- endif -%}
+          </div>
+          {%- if block.settings.title != blank -%}
+            <h3 class="creed-tech-specs__title">{{ block.settings.title }}</h3>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <div class="creed-tech-specs__text">{{ block.settings.text }}</div>
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  #CreedTechSpecs-{{ section.id }} .creed-tech-specs__inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+  }
+  #CreedTechSpecs-{{ section.id }} .creed-tech-specs__heading {
+    margin: 0 0 22px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #111;
+    text-align: left;
+  }
+  #CreedTechSpecs-{{ section.id }} .creed-tech-specs__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 14px;
+    padding: 0 14px 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  #CreedTechSpecs-{{ section.id }} .creed-tech-specs__track::-webkit-scrollbar { display: none; }
+  #CreedTechSpecs-{{ section.id }} .creed-tech-specs__card {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+  #CreedTechSpecs-{{ section.id }} .creed-tech-specs__media {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #e9e9e9;
+  }
+  #CreedTechSpecs-{{ section.id }} .creed-tech-specs__media img,
+  #CreedTechSpecs-{{ section.id }} .creed-tech-specs__placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  #CreedTechSpecs-{{ section.id }} .creed-tech-specs__title {
+    margin: 18px 4px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #111;
+    text-align: left;
+  }
+  #CreedTechSpecs-{{ section.id }} .creed-tech-specs__text {
+    margin: 0 4px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #666;
+    text-align: left;
+  }
+  #CreedTechSpecs-{{ section.id }} .creed-tech-specs__text p { margin: 0; }
+  @media (min-width: 990px) {
+    #CreedTechSpecs-{{ section.id }} .creed-tech-specs__heading { padding: 0 20px; }
+    #CreedTechSpecs-{{ section.id }} .creed-tech-specs__track {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-columns: auto;
+      overflow: visible;
+      gap: 16px;
+      padding: 0 20px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Creed tech specs",
+  "class": "section-creed-tech-specs",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Tech Specs" },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#f5f5f5" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 44 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "spec",
+      "name": "Spec card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Feature" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Describe the feature.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Creed tech specs", "blocks": [ { "type": "spec" }, { "type": "spec" }, { "type": "spec" } ] }
+  ]
+}
+{% endschema %}
