@@ -301,10 +301,74 @@
         "heading": "Customers also purchased",
         "subtitle": ""
       }
+    },
+    "creed_anatomy": {
+      "type": "creed-details-slider",
+      "name": "Anatomy",
+      "settings": {
+        "eyebrow": "ANATOMY",
+        "eyebrow_creed_type": true,
+        "eyebrow_sub": "OverForm™ Oversized Tee",
+        "use_creed_type": true,
+        "background_color": "#ffffff",
+        "text_color": "#0b0b0b",
+        "padding_top": 72,
+        "padding_bottom": 0
+      },
+      "block_order": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5"
+      ],
+      "blocks": {
+        "a1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/s27_details_overform.jpg",
+            "title": "RAISED VINYL",
+            "text": "Silicone vinyl CREED branding, front and back, with a subtle raised finish."
+          }
+        },
+        "a2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/overform_black_cut.jpg",
+            "title": "RELAXED CUT",
+            "text": "Oversized through the body and sleeves, with a clean straight hem."
+          }
+        },
+        "a3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/overform_black_mark.jpg",
+            "title": "THE CREED MARK",
+            "text": "武 Warrior. ك Creed. Embroidered at the back neck."
+          }
+        },
+        "a4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/overform_black_slit.jpg",
+            "title": "SIDE SLITS",
+            "text": "A small slit on each side lets the hem move with you."
+          }
+        },
+        "a5": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/overform_black_cotton.jpg",
+            "title": "PURE COTTON",
+            "text": "100% cotton with a soft finish against the skin."
+          }
+        }
+      }
     }
   },
   "order": [
     "main",
+    "creed_anatomy",
     "blocks_FqCJcH",
     "product_snap_card_RymQEU",
     "product-related",
