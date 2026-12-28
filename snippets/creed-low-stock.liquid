@@ -1,0 +1,41 @@
+{%- comment -%}
+  Low stock note under the size picker. Shows the real stock count when the chosen variant has 1 to `threshold` left.
+  Accepts: product, current_variant, section_id, threshold (default 3)
+{%- endcomment -%}
+{%- liquid
+  assign low_max = threshold | default: 3
+  assign first_left = 0
+  if current_variant.available and current_variant.inventory_management == 'shopify' and current_variant.inventory_policy == 'deny'
+    assign first_left = current_variant.inventory_quantity
+  endif
+-%}
+<p class="creed-low-stock" id="CreedLowStock-{{ section_id }}" role="status" {% if first_left < 1 or first_left > low_max %}hidden{% endif %}>Only <span data-left>{{ first_left }}</span> left</p>
+<script>
+  (function () {
+    var note = document.getElementById('CreedLowStock-{{ section_id }}');
+    if (!note) return;
+    var max = {{ low_max }};
+    var variants = [
+      {%- for v in product.variants -%}
+        {%- liquid
+          assign left = 0
+          if v.available and v.inventory_management == 'shopify' and v.inventory_policy == 'deny'
+            assign left = v.inventory_quantity
+          endif
+        -%}
+        { o: {{ v.options | json }}, q: {{ left }} }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ];
+    var box = note.closest('.prd-block-info') || document;
+    function update() {
+      var picked = Array.prototype.map.call(box.querySelectorAll('.prd-option-list input[type="radio"]:checked'), function (i) { return i.value; });
+      var match = variants.filter(function (v) { return v.o.length === picked.length && v.o.every(function (x, n) { return x === picked[n]; }); })[0];
+      var left = match ? match.q : 0;
+      note.querySelector('[data-left]').textContent = left;
+      note.hidden = left < 1 || left > max;
+    }
+    box.addEventListener('change', function (e) {
+      if (e.target && e.target.type === 'radio') { update(); setTimeout(update, 400); }
+    });
+  })();
+</script>

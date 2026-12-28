@@ -1,0 +1,42 @@
+/* CREED product page type scale: compact, on a 16 / 14 / 13 system */
+.prd-block-info .prd-block-name { font-size: 19px !important; line-height: 1.25 !important; }
+.prd-block-info .prd-block-price .prd-price-regular,
+.prd-block-info .prd-block-price .prd-price-new,
+.prd-block-info .prd-block-price .prd-price-sale { font-size: 16px !important; line-height: 1.4 !important; font-weight: 600 !important; color: #0b0b0b !important; }
+.prd-block-info .prd-block-price .prd-price-old { font-size: 13px !important; line-height: 1.4 !important; font-weight: 400 !important; }
+.prd-block-info .prd-block-price { margin-top: 8px !important; }
+.prd-block-info .prd-option-title,
+.prd-block-info .color-siblings .js-option-name { font-size: 13px !important; font-weight: 500 !important; line-height: 18px !important; }
+.prd-block-info .prd-option-title span { font-size: 13px !important; font-weight: 400 !important; line-height: 18px !important; }
+.prd-block-info .prd-option + .prd-option { margin-top: 16px !important; padding-top: 16px !important; }
+.prd-block-info label.label-option-color { width: 30px !important; height: 30px !important; min-width: 0 !important; padding: 0 !important; margin: 6px 16px 6px 5px !important; border: 0 !important; outline: 0 !important; border-radius: 50% !important; background: none !important; box-shadow: 0 0 0 1px rgba(0,0,0,.12) !important; }
+.prd-block-info label.label-option-color > span { width: 100% !important; margin: 0 !important; }
+.prd-block-info label.label-option-color .image-container { width: 100% !important; margin: 0 !important; border-radius: 50% !important; overflow: hidden !important; }
+.prd-block-info label.label-option-color img { width: 100% !important; height: 100% !important; max-width: none !important; border-radius: 50% !important; transform: scale(1.35) !important; }
+.prd-block-info label.label-option-color.swatch-active { box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px #0b0b0b !important; }
+.prd-block-info label.label-option-color::before,
+.prd-block-info label.label-option-color::after { display: none !important; }
+.prd-block-info .label-radio:not(.label-option-color) { font-size: 13px !important; }
+.prd-block-info .prd-block-links { margin-top: 16px !important; margin-bottom: 20px !important; }
+.prd-block-info .prd-block-actions { margin-top: 30px !important; }
+.prd-block-info .prd-block-actions .prd-block-actions { margin-top: 0 !important; }
+.prd-block-info .tab-accordion-item > label { font-size: 15px !important; line-height: 22px !important; font-weight: 500 !important; padding-top: 14px !important; padding-bottom: 14px !important; }
+.prd-block-info .tab-accordion-item-content-inside { padding-bottom: 20px !important; }
+.prd-block-info .tab-accordion-item-content-inside .rte,
+.prd-block-info .tab-accordion-item-content-inside .rte p,
+.prd-block-info .tab-accordion-item-content-inside .rte li,
+.prd-block-info .tab-accordion-item-content-inside .rte em,
+.prd-block-info .tab-accordion-item-content-inside .rte strong,
+.prd-block-info .tab-accordion-item-content-inside .rte span { font-size: 14px !important; line-height: 1.55 !important; }
+.prd-block-info .tab-accordion-item-content-inside .rte p + p { padding-top: 10px !important; }
+@media (min-width: 992px) {
+  .prd-block-info .prd-block-name { font-size: 24px !important; }
+  .prd-block-info .prd-block-price .prd-price-regular,
+  .prd-block-info .prd-block-price .prd-price-new,
+  .prd-block-info .prd-block-price .prd-price-sale { font-size: 18px !important; }
+}
+/* Stock: no coloured bars, low stock is said in words */
+.prd-block-info .quantity-status { display: none !important; }
+.prd-block-info .creed-low-stock { margin: 8px 0 0; font-size: 12px; line-height: 16px; font-weight: 500; color: #0b0b0b; }
+.prd-block-info .creed-low-stock[hidden] { display: none; }
+.swiper-slide-thumb::before { border-color: #0b0b0b !important; }

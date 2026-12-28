@@ -389,11 +389,67 @@
         "background_color": "#f5f5f5",
         "padding_top": 44,
         "padding_bottom": 48
+      },
+      "disabled": true
+    },
+    "creed_anatomy": {
+      "type": "creed-details-slider",
+      "name": "Anatomy",
+      "settings": {
+        "eyebrow": "ANATOMY",
+        "eyebrow_creed_type": true,
+        "eyebrow_sub": "Nomad X Hydro™ 2",
+        "use_creed_type": true,
+        "background_color": "#ffffff",
+        "text_color": "#0b0b0b",
+        "padding_top": 72,
+        "padding_bottom": 0
+      },
+      "block_order": [
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "blocks": {
+        "a1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/s27_details_hydrotek.jpg",
+            "title": "HYDRO-TEK™ FABRIC",
+            "text": "Lightweight, quick drying shell that moves from the water to the gym."
+          }
+        },
+        "a2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/s27_details_waistband.jpg",
+            "title": "HIGH WAISTBAND",
+            "text": "A jacquard band that rises to the navel for full coverage and a secure hold."
+          }
+        },
+        "a3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/nxh02_spec_zip_v2.jpg",
+            "title": "HIDDEN POCKET",
+            "text": "A concealed zip pocket for your phone, cards or keys. Mesh lining lets water drain."
+          }
+        },
+        "a4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/nxh02_anatomy_liner.jpg",
+            "title": "BUILT IN LINER",
+            "text": "Compression liner to just below the knee, under a sharp angular side cut."
+          }
+        }
       }
     }
   },
   "order": [
     "main",
+    "creed_anatomy",
     "blocks_ehgzYX",
     "tech_specs",
     "product_snap_card_RymQEU",

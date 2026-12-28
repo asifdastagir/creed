@@ -319,8 +319,7 @@
         "a1",
         "a2",
         "a3",
-        "a4",
-        "a5"
+        "a4"
       ],
       "blocks": {
         "a1": {
@@ -353,14 +352,6 @@
             "image": "shopify://shop_images/overform_black_slit.jpg",
             "title": "SIDE SLITS",
             "text": "A small slit on each side lets the hem move with you."
-          }
-        },
-        "a5": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/overform_black_cotton.jpg",
-            "title": "PURE COTTON",
-            "text": "100% cotton with a soft finish against the skin."
           }
         }
       }
