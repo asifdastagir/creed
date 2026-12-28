@@ -47,12 +47,12 @@
         "description": "Performance sportswear for the faithful",
         "button_label": "Shop now",
         "button_url": "shopify://collections/all",
+        "heading_font": "archivo_n9",
+        "description_font": "archivo_n4",
         "enable_autoplay": true,
         "autoplay_delay": 5000,
         "transition_speed": 800,
-        "enable_loop": true,
-        "heading_font": "archivo_n9",
-        "description_font": "archivo_n4"
+        "enable_loop": true
       }
     },
     "hero_video_A3zCNf": {
@@ -78,14 +78,14 @@
         "eyebrow": "NEW ARRIVALS",
         "heading": "SHOP NOCTURN",
         "swipe_label": "SWIPE TO BROWSE →",
-        "collection": "new-collection",
-        "limit": 12,
-        "margin_top": 0,
-        "margin_bottom": 0,
         "link_1_label": "Shop all",
         "link_1_url": "shopify://collections/all",
         "link_2_label": "Shop bundles",
-        "link_2_url": "shopify://collections/bundles"
+        "link_2_url": "shopify://collections/bundles",
+        "collection": "new-collection",
+        "limit": 12,
+        "margin_top": 0,
+        "margin_bottom": 0
       }
     },
     "index_product_carousel_Mnqkxp": {
@@ -210,6 +210,7 @@
     },
     "snap_card_component_YLqD8W": {
       "type": "snap-card-component",
+      "disabled": true,
       "name": "Snap Card Component",
       "settings": {
         "style": "style1",
@@ -222,11 +223,11 @@
         "link_label": "Discover the Science",
         "margin_top": 0,
         "margin_bottom": 0
-      },
-      "disabled": true
+      }
     },
     "snap_card_component_bWMLi4": {
       "type": "snap-card-component",
+      "disabled": true,
       "name": "Snap Card Component",
       "settings": {
         "style": "style1",
@@ -239,8 +240,7 @@
         "link_label": "Discover the Science",
         "margin_top": 0,
         "margin_bottom": 0
-      },
-      "disabled": true
+      }
     },
     "snap_card_component_MjieJ7": {
       "type": "snap-card-component",
@@ -320,6 +320,7 @@
         "parallax_image_BTcQB7",
         "parallax_image_qeeAm4"
       ],
+      "disabled": true,
       "name": "Text + Parallax Component",
       "settings": {
         "subtitle": "ETHOS",
@@ -330,11 +331,11 @@
         "cta_new_tab": false,
         "margin_top": 0,
         "margin_bottom": 0
-      },
-      "disabled": true
+      }
     },
     "text_promo_component_XMEgYD": {
       "type": "text-promo-component",
+      "disabled": true,
       "name": "Text Promo Component",
       "settings": {
         "heading": "A new",
@@ -344,8 +345,7 @@
         "cta_url": "",
         "margin_top": 40,
         "margin_bottom": 40
-      },
-      "disabled": true
+      }
     },
     "media_compnent_FBQaXr": {
       "type": "media-compnent",
@@ -354,13 +354,13 @@
         "margin_top": 0,
         "margin_bottom": 0,
         "image": "shopify://shop_images/3_ca6d5902-e1ff-45f1-8b5a-2c5ebcdb460a.jpg",
+        "show_ma_logo": true,
+        "mono_grade": true,
+        "focal": "center 30%",
         "image_mobile": "shopify://shop_images/3_ca6d5902-e1ff-45f1-8b5a-2c5ebcdb460a.jpg",
         "video": "",
         "button_label": "Ethos",
-        "button_url": "shopify://pages/about",
-        "show_ma_logo": true,
-        "mono_grade": true,
-        "focal": "center 30%"
+        "button_url": "shopify://pages/about"
       }
     },
     "17933576516e2a1396": {
@@ -381,10 +381,6 @@
     },
     "hero_s27": {
       "type": "hero-carousel",
-      "name": "Hero Summer 27",
-      "block_order": [
-        "slide_s27"
-      ],
       "blocks": {
         "slide_s27": {
           "type": "slide",
@@ -394,6 +390,11 @@
           }
         }
       },
+      "block_order": [
+        "slide_s27"
+      ],
+      "disabled": true,
+      "name": "Hero Summer 27",
       "settings": {
         "heading_line_1": "SUMMER ’27",
         "heading_line_2": "COLLECTION",
@@ -401,55 +402,36 @@
         "description": "Built where the land meets the sea.",
         "button_label": "Pre-order",
         "button_url": "shopify://collections/summer-27",
+        "use_creed_type": true,
+        "heading_font": "archivo_n9",
+        "description_font": "archivo_n4",
         "enable_autoplay": false,
         "autoplay_delay": 5000,
         "transition_speed": 800,
-        "enable_loop": false,
-        "heading_font": "archivo_n9",
-        "description_font": "archivo_n4",
-        "use_creed_type": true
-      },
-      "disabled": true
+        "enable_loop": false
+      }
     },
     "product_carousel_s27": {
       "type": "product-carousel",
+      "disabled": true,
       "name": "Product Carousel Summer 27",
       "settings": {
         "eyebrow": "NEW ARRIVALS",
         "heading": "SHOP SUMMER ’27",
         "swipe_label": "SWIPE TO BROWSE →",
-        "collection": "summer-27",
-        "limit": 12,
-        "margin_top": 0,
-        "margin_bottom": 0,
         "link_1_label": "Shop all",
         "link_1_url": "shopify://collections/summer-27",
         "link_2_label": "",
         "link_2_url": "",
-        "split_by_colour": true
-      },
-      "disabled": true
+        "collection": "summer-27",
+        "split_by_colour": true,
+        "limit": 12,
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
     },
     "details_s27": {
       "type": "creed-details-slider",
-      "name": "Details Summer 27",
-      "settings": {
-        "eyebrow": "ANATOMY",
-        "use_creed_type": false,
-        "background_color": "#ffffff",
-        "text_color": "#0b0b0b",
-        "padding_top": 56,
-        "padding_bottom": 56,
-        "eyebrow_creed_type": true,
-        "eyebrow_sub": "Summer ’27"
-      },
-      "block_order": [
-        "d1",
-        "d2",
-        "d3",
-        "d4",
-        "d5"
-      ],
       "blocks": {
         "d1": {
           "type": "card",
@@ -457,7 +439,7 @@
             "image": "shopify://shop_images/s27_details_hydrotek.jpg",
             "title": "HYDRO-TEK™ FABRIC",
             "text": "Lightweight, quick drying shell that moves from the water to the gym.",
-            "link": "shopify://products/nomad-x-hydro-2-in-1-liner-short"
+            "link": "shopify://products/nomad-x-hydro-2-liner-short"
           }
         },
         "d2": {
@@ -466,7 +448,7 @@
             "image": "shopify://shop_images/s27_details_waistband.jpg",
             "title": "HIGH WAISTBAND",
             "text": "A jacquard band that rises to the navel for full coverage and a secure hold.",
-            "link": "shopify://products/nomad-x-hydro-2-in-1-liner-short"
+            "link": "shopify://products/nomad-x-hydro-2-liner-short"
           }
         },
         "d3": {
@@ -475,7 +457,7 @@
             "image": "shopify://shop_images/nxh02_spec_zip_v2.jpg",
             "title": "CONCEALED ZIP",
             "text": "A hidden zip pocket keeps your phone, cards or keys secure.",
-            "link": "shopify://products/nomad-x-hydro-2-in-1-liner-short"
+            "link": "shopify://products/nomad-x-hydro-2-liner-short"
           }
         },
         "d4": {
@@ -497,28 +479,28 @@
           }
         }
       },
-      "disabled": true
-    },
-    "details_nocturn": {
-      "type": "creed-details-slider",
-      "name": "Details Nocturn",
+      "block_order": [
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5"
+      ],
+      "disabled": true,
+      "name": "Details Summer 27",
       "settings": {
         "eyebrow": "ANATOMY",
-        "use_creed_type": true,
+        "eyebrow_creed_type": true,
+        "eyebrow_sub": "Summer ’27",
+        "use_creed_type": false,
         "background_color": "#ffffff",
         "text_color": "#0b0b0b",
         "padding_top": 56,
-        "padding_bottom": 56,
-        "eyebrow_creed_type": true,
-        "eyebrow_sub": "Nocturn Vol. 01"
-      },
-      "block_order": [
-        "n1",
-        "n2",
-        "n3",
-        "n4",
-        "n5"
-      ],
+        "padding_bottom": 56
+      }
+    },
+    "details_nocturn": {
+      "type": "creed-details-slider",
       "blocks": {
         "n1": {
           "type": "card",
@@ -565,6 +547,24 @@
             "link": "shopify://products/nocturn-tank-top-black"
           }
         }
+      },
+      "block_order": [
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "n5"
+      ],
+      "name": "Details Nocturn",
+      "settings": {
+        "eyebrow": "ANATOMY",
+        "eyebrow_creed_type": true,
+        "eyebrow_sub": "Nocturn Vol. 01",
+        "use_creed_type": true,
+        "background_color": "#ffffff",
+        "text_color": "#0b0b0b",
+        "padding_top": 56,
+        "padding_bottom": 56
       }
     },
     "home_new_creed": {
