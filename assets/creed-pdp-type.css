@@ -40,3 +40,11 @@
 .prd-block-info .creed-low-stock { margin: 8px 0 0; font-size: 12px; line-height: 16px; font-weight: 500; color: #0b0b0b; }
 .prd-block-info .creed-low-stock[hidden] { display: none; }
 .swiper-slide-thumb::before { border-color: #0b0b0b !important; }
+/* 10% off button sits clear above the floating Add to Cart bar */
+@media (max-width: 767px) {
+  .newsletter-floating-btn { bottom: 172px !important; }
+}
+@media (min-width: 768px) {
+  body:has(.sticky-add-to-cart--open) .newsletter-floating-btn { bottom: 212px !important; }
+}
+.sticky-add-to-cart .quantity-status { display: none !important; }

@@ -5556,3 +5556,7 @@ button-animated, button-animated * { animation: none !important; }
     pointer-events: auto;
     -webkit-tap-highlight-color: rgba(0,0,0,0.08);
 }
+
+/* Smaller 10% off button */
+.newsletter-floating-btn { width: auto !important; min-width: 0 !important; height: auto !important; padding: 8px 18px !important; }
+.newsletter-floating-btn__text { font-size: 11px !important; line-height: 16px !important; letter-spacing: 0.08em !important; }
