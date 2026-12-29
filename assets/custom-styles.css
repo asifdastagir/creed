@@ -5560,3 +5560,7 @@ button-animated, button-animated * { animation: none !important; }
 /* Smaller 10% off button */
 .newsletter-floating-btn { width: auto !important; min-width: 0 !important; height: auto !important; padding: 8px 18px !important; }
 .newsletter-floating-btn__text { font-size: 11px !important; line-height: 16px !important; letter-spacing: 0.08em !important; }
+
+/* STOQ: hide the Notify me button on sold out sizes, pre-order button is not affected */
+.restock-rocket-button-container:has(> .restock-rocket-button[aria-haspopup="dialog"]),
+.restock-rocket-button[aria-haspopup="dialog"] { display: none !important; }

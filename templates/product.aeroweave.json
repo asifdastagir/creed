@@ -317,10 +317,65 @@
         "heading": "Customers also Purchased",
         "subtitle": ""
       }
+    },
+    "creed_anatomy": {
+      "type": "creed-details-slider",
+      "name": "Anatomy",
+      "settings": {
+        "eyebrow": "ANATOMY",
+        "eyebrow_creed_type": true,
+        "eyebrow_sub": "Aeroweave™ Baselayer",
+        "use_creed_type": true,
+        "background_color": "#ffffff",
+        "text_color": "#0b0b0b",
+        "padding_top": 56,
+        "padding_bottom": 56
+      },
+      "block_order": [
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "blocks": {
+        "a1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/aeroweave_white_chest.jpg",
+            "title": "3D KNIT PANEL",
+            "text": "A raised knit panel across the chest, shaped to the body for support."
+          }
+        },
+        "a2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/aeroweave_white_vent.jpg",
+            "title": "VENTILATION SYSTEM",
+            "text": "Open knit channels across the back let heat out where it builds up."
+          }
+        },
+        "a3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/aeroweave_white_softex.jpg",
+            "title": "NILIT® SOFTEX + LYCRA®",
+            "text": "Smooth and soft on the skin, with four way stretch that holds its shape."
+          }
+        },
+        "a4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/aeroweave_white_shield.jpg",
+            "title": "ANTIBACTERIAL SHIELD",
+            "text": "Helps reduce the growth of odor causing bacteria between sessions."
+          }
+        }
+      }
     }
   },
   "order": [
     "main",
+    "creed_anatomy",
     "product_fabric_features",
     "product_snap_card_RymQEU",
     "product-related",
