@@ -431,7 +431,7 @@
         "a3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/nxh02_spec_zip_v2.jpg",
+            "image": "shopify://shop_images/nxh02_light_pocket.jpg",
             "title": "HIDDEN POCKET",
             "text": "A concealed zip pocket for your phone, cards or keys. Mesh lining lets water drain."
           }
@@ -439,7 +439,7 @@
         "a4": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/nxh02_anatomy_liner.jpg",
+            "image": "shopify://shop_images/nxh02_light_liner.jpg",
             "title": "BUILT IN LINER",
             "text": "Compression liner to just below the knee, under a sharp angular side cut."
           }

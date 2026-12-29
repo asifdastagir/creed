@@ -333,7 +333,7 @@
         "a2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/overform_black_cut.jpg",
+            "image": "shopify://shop_images/overform_light_cut.jpg",
             "title": "RELAXED CUT",
             "text": "Oversized through the body and sleeves, with a clean straight hem."
           }
@@ -341,7 +341,7 @@
         "a3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/overform_black_mark.jpg",
+            "image": "shopify://shop_images/overform_light_mark.jpg",
             "title": "THE CREED MARK",
             "text": "武 Warrior. ك Creed. Embroidered at the back neck."
           }
@@ -349,7 +349,7 @@
         "a4": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/overform_black_slit.jpg",
+            "image": "shopify://shop_images/overform_light_slit.jpg",
             "title": "SIDE SLITS",
             "text": "A small slit on each side lets the hem move with you."
           }
