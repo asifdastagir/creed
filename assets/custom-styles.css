@@ -5558,7 +5558,7 @@ button-animated, button-animated * { animation: none !important; }
 }
 
 /* Smaller 10% off button */
-.newsletter-floating-btn { width: auto !important; min-width: 0 !important; height: auto !important; padding: 8px 18px !important; }
+.newsletter-floating-btn { width: auto !important; min-width: 0 !important; height: auto !important; padding: 0 !important; }
 .newsletter-floating-btn__text { font-size: 11px !important; line-height: 16px !important; letter-spacing: 0.08em !important; }
 
 /* STOQ: hide the Notify me button on sold out sizes, pre-order button is not affected */
@@ -5567,3 +5567,8 @@ button-animated, button-animated * { animation: none !important; }
 
 /* 10% off button stays everywhere except the cart page */
 body.template-cart .newsletter-floating-btn { display: none !important; }
+
+/* 10% off button: whole box is tappable, not only the words. Looks the same */
+.newsletter-floating-btn__content { position: relative; padding: 8px 18px !important; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.newsletter-floating-btn__content::before { content: ""; position: absolute; top: -8px; right: 0; bottom: -8px; left: -8px; }
+.newsletter-floating-btn__close { z-index: 1; }
