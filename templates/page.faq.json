@@ -99,12 +99,39 @@
             "answer": "<p><a href=\"/collections/all\" title=\"All products\"><span style=\"text-decoration:underline\"><strong>Shop</strong></span></a></p>",
             "category": "Contact"
           }
+        },
+        "qa_freeship": {
+          "type": "qa",
+          "settings": {
+            "title": "Do you offer free shipping?",
+            "answer": "<p>Yes, free standard shipping on Australian orders of $150 AUD or more, after discounts. Free shipping is not available outside Australia.</p>",
+            "category": "Orders & Shipping:"
+          }
+        },
+        "qa_customs1": {
+          "type": "qa",
+          "settings": {
+            "title": "Do I pay customs duties on international orders?",
+            "answer": "<p>Yes. Customs duties and import taxes are paid by the customer. Where possible, these are charged at checkout.</p>",
+            "category": "Orders & Shipping:"
+          }
+        },
+        "qa_discount": {
+          "type": "qa",
+          "settings": {
+            "title": "How do discount codes work?",
+            "answer": "<p>One code per order. Codes cannot be combined, added after an order is placed, or used on bundles. 15% codes cannot be used with the $150 free shipping offer. See our <a href=\"/pages/shipping\" title=\"Shipping\">Shipping page</a> for full details.</p>",
+            "category": "Orders & Shipping:"
+          }
         }
       },
       "block_order": [
         "6b6b6858-b39f-47d9-9cac-b6706a47a457",
         "qa_6TNzyB",
         "qa_LAxqQ3",
+        "qa_freeship",
+        "qa_customs1",
+        "qa_discount",
         "qa_LhVXCd",
         "qa_ibHmQq",
         "qa_bPKC88",
