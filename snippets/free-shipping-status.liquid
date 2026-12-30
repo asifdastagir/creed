@@ -1,9 +1,16 @@
 {% comment %}theme-check-disable  ValidHTMLTranslation{% endcomment %}
+{% comment %}Free shipping is for Australian orders only{% endcomment %}
+{%- liquid
+  assign show_free_shipping = false
+  if settings.free_shipping_enable and localization.country.iso_code == 'AU'
+    assign show_free_shipping = true
+  endif
+-%}
 {%- unless settings.catalog_mode -%}
-  {%- if settings.free_shipping_enable or settings.shipping_calculator -%}
+  {%- if show_free_shipping or settings.shipping_calculator -%}
     {%- if cart != empty or layout == 'product' -%}
       {%- liquid
-        if settings.free_shipping_enable
+        if show_free_shipping
           assign free_delivery = false
           assign delivery_limit = settings.free_shipping_limit
 
@@ -39,7 +46,7 @@
 
         assign freeShippingStatus = false
 
-        if settings.free_shipping_enable and delivery_limit != blank
+        if show_free_shipping and delivery_limit != blank
           if cart == empty or free_delivery
             assign freeShippingStatus = false
           else
@@ -64,9 +71,9 @@
 
       {%- if layout == 'header-cart' or layout == 'product' -%}
         <div data-free-shipping-status="{{ freeShippingStatus }}">
-          {%- if settings.free_shipping_enable -%}
+          {%- if show_free_shipping -%}
             <div class="minicart-drop-text {% if freeShippingStatus %}text-animated-static{% endif %}" data-animated-element {% if cart.total_weight > 0 %}data-tippy-content="{{ total_cart_weight | escape }}" data-tippy-placement="{{ total_cart_weight_placement }}"{% endif %}>
-              {%- if settings.free_shipping_enable and delivery_limit != blank -%}
+              {%- if show_free_shipping and delivery_limit != blank -%}
                 {%- if cart == empty -%}
                   <span>{{ 'theme.general.free_delivery_init_html' | t: add: how_much_to_add }}</span>
                 {%- else -%}
@@ -99,10 +106,10 @@
           {%- endif -%}
         </div>
       {%- elsif layout == 'main-cart-items' -%}
-        {%- if settings.free_shipping_enable -%}
+        {%- if show_free_shipping -%}
           <div class="cart-table-info-text w-100" data-free-shipping-status="{{ freeShippingStatus }}" aria-level="polite" role="status">
             <div aria-level="polite" role="status" {% if freeShippingStatus %}class="text-animated-static"{% endif %} data-animated-element>
-              {%- if settings.free_shipping_enable and delivery_limit != blank -%}
+              {%- if show_free_shipping and delivery_limit != blank -%}
                 {%- if cart == empty -%}
                   <span>{{ 'theme.general.free_delivery_init_html' | t: add: how_much_to_add }}</span>
                 {%- else -%}
