@@ -5572,3 +5572,35 @@ body.template-cart .newsletter-floating-btn { display: none !important; }
 .newsletter-floating-btn__content { position: relative; padding: 8px 18px !important; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .newsletter-floating-btn__content::before { content: ""; position: absolute; top: -8px; right: 0; bottom: -8px; left: -8px; }
 .newsletter-floating-btn__close { z-index: 1; }
+
+/* CREED 10% pop-up and its thank you box: white, black logo and button, square corners */
+#popupNewsletter.modal-wrap.fancybox-content,
+#popupSubscribeSuccess.modal-wrap.fancybox-content { width: 420px !important; max-width: calc(100% - 40px) !important; height: auto; margin: 0; padding: 0 !important; background: #fff; color: #0b0b0b; border: 0; border-radius: 0; box-shadow: 0 24px 60px rgba(0,0,0,.35); -webkit-backdrop-filter: none; backdrop-filter: none; }
+#popupNewsletter .newslettermodal-col-form { height: auto; padding: 0; }
+#popupNewsletter .form-wrap,
+#popupSubscribeSuccess .modal-wrap-text { display: block; width: 100%; min-height: 0; padding: 36px 36px 28px; text-align: left !important; }
+.creed-pop__logo { display: block; width: 112px; height: auto; margin: 0 0 34px; color: #0b0b0b; }
+.creed-pop__title { margin: 0 0 8px; padding: 0; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -.01em; text-align: left; text-transform: none; color: #0b0b0b; }
+.creed-pop__text { margin: 0 0 22px; font-size: 13px; line-height: 20px; color: #55585c; }
+#popupNewsletter form { margin: 0; }
+#popupNewsletter .form-group { margin: 0 0 10px; }
+#popupNewsletter input[type="email"] { height: 48px; padding: 0 44px 0 14px; background: #fff !important; color: #0b0b0b !important; border: 1px solid #0b0b0b !important; border-radius: 0 !important; box-shadow: none !important; font-size: 16px; letter-spacing: 0; }
+#popupNewsletter input[type="email"]::placeholder { color: #6b6f74 !important; font-size: 13px; opacity: 1 !important; }
+#popupNewsletter .nws-btn { display: block; width: 100%; height: 48px; margin: 0; padding: 0 14px; background: #0b0b0b; color: #fff; border: 1px solid #0b0b0b; border-radius: 0; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+#popupNewsletter .nws-btn:hover { background: #fff; color: #0b0b0b; }
+#popupNewsletter .nws-btn:focus-visible,
+#popupNewsletter input[type="email"]:focus-visible { outline: 2px solid #0b0b0b; outline-offset: 2px; }
+#popupNewsletter .creed-pop__fine { margin: 14px 0 0; font-size: 11px; line-height: 17px; color: #6b6f74; }
+#popupNewsletter .creed-pop__off { margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid #e4e5e7; text-align: left; }
+#popupNewsletter .creed-pop__off label { margin: 0; font-size: 12px; line-height: 18px; color: #0b0b0b; text-align: left !important; }
+#popupNewsletter .fancybox-close-small,
+#popupSubscribeSuccess .fancybox-close-small { top: 24px; right: 24px; width: 40px; height: 40px; padding: 8px; color: #0b0b0b; opacity: 1; }
+@media (max-width: 575px) {
+  #popupNewsletter .form-wrap, #popupSubscribeSuccess .modal-wrap-text { padding: 30px 24px 24px; }
+  #popupNewsletter .fancybox-close-small, #popupSubscribeSuccess .fancybox-close-small { top: 17px; right: 12px; }
+  .creed-pop__logo { margin-bottom: 28px; }
+}
+#popupNewsletter.modal-wrap .fancybox-button.fancybox-close-small svg path,
+#popupSubscribeSuccess.modal-wrap .fancybox-button.fancybox-close-small svg path { fill: #0b0b0b !important; }
+#popupNewsletter .form-control-check:not(.form-control-check--green) { display: none !important; }
+#popupSubscribeSuccess .modal-wrap-text { max-width: none !important; }
