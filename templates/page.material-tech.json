@@ -92,7 +92,7 @@
             "composition": "96.6% nylon, 3.4% spandex",
             "image": "shopify://shop_images/aeroweave_white_softex.jpg",
             "text": "<p>Two fibres, one fabric. NILIT® SOFTEX is the nylon. It makes up most of the fabric and gives it a smooth, soft feel against the skin.</p><p>The stretch comes from LYCRA® T-582L fibre, developed for greater heat resistance and strong recovery. It lets the knit stretch with your body, then helps it return to shape, session after session.</p>",
-            "label_1": "",
+            "label_1": "4 way stretch",
             "label_2": "Ultra soft",
             "icon_2": "shopify://shop_images/icon_clear_ultra_soft.png",
             "label_3": "Antibacterial shield",
@@ -100,7 +100,8 @@
             "button_label": "View products",
             "link": "shopify://collections/baselayer",
             "image_body": "shopify://shop_images/3_1e1bf082-93cd-41c8-b6e5-53405a4d613c.jpg",
-            "specs": "Nylon: 96.6% NILIT® SOFTEX\nStretch fibre: 3.4% LYCRA® T-582L"
+            "specs": "Nylon: 96.6% NILIT® SOFTEX\nStretch fibre: 3.4% LYCRA® T-582L",
+            "icon_1": "shopify://shop_images/icon_clear_4_way_stretch.png"
           }
         }
       },
