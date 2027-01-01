@@ -5615,3 +5615,6 @@ body.template-cart .newsletter-floating-btn { display: none !important; }
 .creed-spec li span:first-child { color: #666; }
 .creed-spec li span:last-child { text-align: right; }
 .creed-spec li > strong { color: #666; font-weight: inherit; }
+
+/* CRD emblem in the slide out menu */
+.dropdn-modal-slide-title .creed-emblem { display: block; height: 15px; width: auto; margin-left: 2px; }

@@ -45,7 +45,7 @@
   <div class="dropdn-content-block d-flex flex-column h-100">
     <div class="tab-wrap">
       <div class="dropdn-modal-slide-title-wrap d-flex align-items-center">
-        <div class="dropdn-modal-slide-title js-dropdn-modal-slide-title is-current" data-tab="tabMenu">{{ 'theme.general.menu' | t }}</div>
+        <div class="dropdn-modal-slide-title js-dropdn-modal-slide-title is-current" data-tab="tabMenu" aria-label="{{ 'theme.general.menu' | t }}">{% render 'creed-emblem' %}</div>
         {%- if show_tooltip -%}
           <div class="dropdn-modal-slide-title js-dropdn-modal-slide-title" data-tab="tabSettings">
             {%- if settings.header_settings_icon_on_mobile -%}
