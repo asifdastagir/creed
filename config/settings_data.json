@@ -508,24 +508,49 @@
       "announcement-bar": {
         "type": "announcement-bar",
         "blocks": {
-          "link_hRpmye": {
-            "type": "link",
+          "tick_nocturn": {
+            "type": "ticker",
             "settings": {
-              "title": "SHOP NOCTURN COLLECTION",
-              "text_2": "FREE SHIPPING AUSTRALIA WIDE OVER $150",
+              "text": "Shop Nocturn Vol. 01",
               "url": "shopify://collections/new-collection"
+            }
+          },
+          "tick_ship": {
+            "type": "ticker",
+            "settings": {
+              "text": "Free shipping Australia wide over [$150]",
+              "url": "shopify://pages/shipping"
+            }
+          },
+          "tick_tech": {
+            "type": "ticker",
+            "settings": {
+              "text": "Explore Material Tech",
+              "url": "shopify://pages/material-tech"
+            }
+          },
+          "tick_ten": {
+            "type": "ticker",
+            "settings": {
+              "text": "Join the list. [10%] off your first order",
+              "url": ""
             }
           }
         },
         "block_order": [
-          "link_hRpmye"
+          "tick_nocturn",
+          "tick_ship",
+          "tick_tech",
+          "tick_ten"
         ],
         "settings": {
           "enable": true,
           "height_desktop": 39,
           "height_mobile": 39,
           "font_size_desktop": 11,
-          "font_size_mobile": 11
+          "font_size_mobile": 11,
+          "ticker_accent": "#8FC1DA",
+          "ticker_speed": 50
         }
       },
       "header": {
