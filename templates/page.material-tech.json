@@ -1,0 +1,122 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "material_tech": {
+      "type": "creed-material-tech",
+      "blocks": {
+        "hydrotek": {
+          "type": "fabric",
+          "settings": {
+            "title": "HYDRO-TEK™",
+            "composition": "85% polyester, 15% spandex",
+            "image": "shopify://shop_images/Hydro-tek-min_1.jpg",
+            "text": "<p>A quick drying fabric engineered for land and sea. It pulls sweat and water away from the body, and its light structure moves freely in the gym and in the water.</p>",
+            "label_1": "Hydro-Tek™",
+            "icon_1": "shopify://shop_images/72926.png",
+            "label_2": "Moisture wicking",
+            "icon_2": "shopify://shop_images/Moisture_wicking_1.png",
+            "label_3": "Durable build",
+            "icon_3": "shopify://shop_images/72927.png",
+            "button_label": "View products",
+            "link": "/collections/hydro-tek"
+          }
+        },
+        "terraform": {
+          "type": "fabric",
+          "settings": {
+            "title": "TERRAFORM™",
+            "composition": "Nylon and spandex, shell and liner",
+            "image": "shopify://shop_images/10.jpg",
+            "text": "<p>Two layers working as one. A light outer shell in 74% nylon and 26% spandex, over a full length compression liner in 75% nylon and 25% spandex. Built to stretch with every stride and lift.</p>",
+            "label_1": "TerraForm™ Technology",
+            "icon_1": "shopify://shop_images/Terraform.png",
+            "label_2": "4 way stretch",
+            "icon_2": "shopify://shop_images/4-way_stretch.png",
+            "label_3": "Breathable",
+            "icon_3": "shopify://shop_images/Breathable.png",
+            "button_label": "View products",
+            "link": "shopify://products/nomad-x-active™-liner-short"
+          }
+        },
+        "microvent": {
+          "type": "fabric",
+          "settings": {
+            "title": "MICROVENT™",
+            "composition": "100% polyester",
+            "image": "shopify://shop_images/tank_black_microvent.jpg",
+            "text": "<p>A lightweight fabric with fine perforations across the surface. Air moves through, heat moves out, and sweat dries faster. Made for long sessions and hard conditioning.</p>",
+            "label_1": "MicroVent™",
+            "icon_1": "shopify://shop_images/5_20260723_163945_0004.png",
+            "label_2": "Lightweight",
+            "icon_2": "shopify://shop_images/6_20260723_163945_0005.png",
+            "label_3": "Moisture wicking",
+            "icon_3": "shopify://shop_images/Moisture_wicking_2ea1216c-53ef-47ab-b5a3-a74dbbb3ff27.png",
+            "button_label": "View products",
+            "link": "shopify://collections/tanks"
+          }
+        },
+        "cotton": {
+          "type": "fabric",
+          "settings": {
+            "title": "PURE COTTON",
+            "composition": "100% cotton",
+            "image": "shopify://shop_images/formOne.jpg",
+            "text": "<p>A dense, premium cotton with weight, but without the bulk. Soft and cool against the skin, with a structured drape that keeps its form. Made to resist pilling, so the surface stays clean with regular wear.</p>",
+            "label_1": "Pure cotton",
+            "icon_1": "shopify://shop_images/72929.png",
+            "label_2": "Breathable fabric",
+            "icon_2": "shopify://shop_images/72931.png",
+            "label_3": "Durable build",
+            "icon_3": "shopify://shop_images/IMG_1139_1.png",
+            "button_label": "View products",
+            "link": "shopify://collections/t-shirts"
+          }
+        },
+        "lycra_softex": {
+          "type": "fabric",
+          "settings": {
+            "title": "LYCRA® + NILIT® SOFTEX",
+            "composition": "96.6% nylon, 3.4% spandex",
+            "image": "shopify://shop_images/aeroweave_white_softex.jpg",
+            "text": "<p>Two fibres, one fabric. NILIT® SOFTEX is the nylon that gives it a smooth, soft feel against the skin. LYCRA® is the stretch fibre that moves with the body and helps the fabric hold its shape, session after session.</p>",
+            "label_1": "4 way stretch",
+            "icon_1": "shopify://shop_images/4-way_stretch.png",
+            "label_2": "Ultra soft",
+            "icon_2": "shopify://shop_images/Ultra_Soft.png",
+            "label_3": "Antibacterial shield",
+            "icon_3": "shopify://shop_images/Antibacterial.png",
+            "button_label": "View products",
+            "link": "shopify://collections/baselayer"
+          }
+        }
+      },
+      "block_order": [
+        "hydrotek",
+        "terraform",
+        "lycra_softex",
+        "microvent",
+        "cotton"
+      ],
+      "settings": {
+        "hero_image": "shopify://shop_images/carousel-3.jpg",
+        "heading": "MATERIAL TECH",
+        "subheading": "What Creed is made of",
+        "about_heading": "FABRIC WITH PURPOSE",
+        "about_link_label": "Read our ethos",
+        "about_link": "shopify://pages/about",
+        "about_text": "<p>Every Creed piece starts with the right fabric, and one question: what does it need to do?</p><p>That question comes from our ethos and its four pillars: function, performance, design and deen. We make performance sportswear, so fabric is where those pillars meet. It has to do its job in training, and it has to work with the cut, the coverage and the feel of the design. If it only does one of those, we keep looking.</p><p>Some fabrics are made for the water. Some are made for the run. Most need to be versatile, because few people train in only one way. You lift, you run, you swim, and what you wear should keep up.</p><p>These are the fabrics we use, what each one does, and where you will find it.</p>"
+      }
+    }
+  },
+  "order": [
+    "material_tech"
+  ]
+}
