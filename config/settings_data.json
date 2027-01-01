@@ -513,8 +513,7 @@
             "settings": {
               "title": "SHOP NOCTURN COLLECTION",
               "text_2": "FREE SHIPPING AUSTRALIA WIDE OVER $150",
-              "url": "shopify://collections/new-collection",
-              "button_target_blank": false
+              "url": "shopify://collections/new-collection"
             }
           }
         },

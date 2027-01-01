@@ -6,7 +6,64 @@
     --promoline-fontsize-mobile: {{ section.settings.font_size_mobile }}px;
   }
 </style>
-{%- if section.settings.enable -%}
+{%- assign ticker_count = 0 -%}
+{%- for block in section.blocks -%}{%- if block.type == 'ticker' -%}{%- assign ticker_count = ticker_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- if section.settings.enable and ticker_count > 0 -%}
+  {%- capture ticker_items -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'ticker' and block.settings.text != blank -%}
+        {%- assign t = block.settings.text | escape | replace: '[', '<b>' | replace: ']', '</b>' -%}
+        {%- if block.settings.url != blank -%}<a class="ctick__i" href="{{ block.settings.url }}">{{ t }}</a>{%- else -%}<span class="ctick__i">{{ t }}</span>{%- endif -%}
+        <i class="ctick__s" aria-hidden="true"></i>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign ticker_len = ticker_items | strip_html | strip_newlines | replace: '  ', '' | size -%}
+  {%- assign ticker_time = ticker_len | times: 3 | times: 11 | divided_by: section.settings.ticker_speed -%}
+  <div class="hdr-promoline ctick" role="region" aria-label="{{ 'sections.header.announcement' | t: default: 'Announcements' }}" style="--ctick-accent: {{ section.settings.ticker_accent }}; --ctick-time: {{ ticker_time }}s;">
+    <div class="ctick__view">
+      <div class="ctick__track">
+        <div class="ctick__g">{{ ticker_items }}</div>
+        <div class="ctick__g" aria-hidden="true" inert>{{ ticker_items }}</div>
+        <div class="ctick__g" aria-hidden="true" inert>{{ ticker_items }}</div>
+        <div class="ctick__g" aria-hidden="true" inert>{{ ticker_items }}</div>
+        <div class="ctick__g" aria-hidden="true" inert>{{ ticker_items }}</div>
+        <div class="ctick__g" aria-hidden="true" inert>{{ ticker_items }}</div>
+      </div>
+    </div>
+    <button type="button" class="ctick__p" aria-label="Pause" aria-pressed="false"><span></span></button>
+  </div>
+  <style>
+    .ctick { position: relative; overflow: hidden; height: var(--promoline-height-mobile); background: #000; }
+    .ctick__view { height: 100%; overflow: hidden; }
+    .ctick__track { display: flex; width: max-content; height: 100%; animation: ctick var(--ctick-time) linear infinite; will-change: transform; }
+    .ctick__g { display: flex; align-items: center; flex: 0 0 auto; height: 100%; }
+    .ctick .ctick__i { flex: 0 0 auto; white-space: nowrap; font-size: var(--promoline-fontsize-mobile); line-height: 1; letter-spacing: .14em; text-transform: uppercase; font-weight: 400; color: #fff; text-decoration: none; }
+    .ctick .ctick__i b { font-weight: 600; color: var(--ctick-accent); font-variant-numeric: tabular-nums; }
+    .ctick a.ctick__i:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .ctick a.ctick__i:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
+    .ctick__s { flex: 0 0 auto; width: 1px; height: 13px; margin: 0 30px; background: rgba(255,255,255,.45); transform: skewX(-32deg); }
+    .ctick__p { position: absolute; right: 0; top: 0; z-index: 2; width: 34px; height: 100%; padding: 0; border: 0; cursor: pointer; background: linear-gradient(to right, rgba(0,0,0,0), #000 45%); display: flex; align-items: center; justify-content: flex-end; }
+    .ctick__p span { display: block; width: 7px; height: 9px; margin-right: 10px; border: solid rgba(255,255,255,.55); border-width: 0 2px; }
+    .ctick.is-paused .ctick__p span { width: 0; height: 0; border-style: solid; border-width: 4.5px 0 4.5px 7px; border-color: transparent transparent transparent rgba(255,255,255,.7); }
+    .ctick__p:focus-visible { outline: 1px solid #fff; outline-offset: -4px; }
+    .ctick.is-paused .ctick__track { animation-play-state: paused; }
+    @media (hover: hover) { .ctick__view:hover .ctick__track { animation-play-state: paused; } }
+    @media (min-width: 992px) { .ctick { height: var(--promoline-height-desktop); } .ctick .ctick__i { font-size: var(--promoline-fontsize-desktop); } .ctick__s { margin: 0 48px; } }
+    @keyframes ctick { to { transform: translate3d(-50%, 0, 0); } }
+    @media (prefers-reduced-motion: reduce) { .ctick__track { animation: none; } .ctick__view { overflow-x: auto; scrollbar-width: none; } .ctick__p { display: none; } }
+  </style>
+  <script>
+    (function () {
+      var bar = document.querySelector('.ctick'), btn = bar && bar.querySelector('.ctick__p');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var p = bar.classList.toggle('is-paused');
+        btn.setAttribute('aria-pressed', p); btn.setAttribute('aria-label', p ? 'Play' : 'Pause');
+      });
+    })();
+  </script>
+{%- elsif section.settings.enable -%}
   <div class="hdr-promoline">
     <div class="container">
       <swiper-carousel class="promoline-text js-promoline-text-carousel">
@@ -78,7 +135,7 @@
 {
   "name": "Announcements",
   "tag": "section",
-  "max_blocks": 5,
+  "max_blocks": 8,
   "settings": [
     {
       "type": "checkbox",
@@ -127,12 +184,33 @@
       "default": 13
     },
     {
+      "type": "color",
+      "id": "ticker_accent",
+      "label": "Ticker number colour",
+      "default": "#8FC1DA"
+    },
+    {
+      "type": "range",
+      "id": "ticker_speed",
+      "min": 20, "max": 100, "step": 5,
+      "label": "Ticker speed",
+      "default": 45
+    },
+    {
       "type": "header",
       "content": "Colorization",
       "info": "set in Theme Settings / Colors - Announcement bar"
     }
   ],
   "blocks": [
+    {
+      "type": "ticker",
+      "name": "Ticker message",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Message", "default": "Free shipping over [$150]", "info": "Put a number in square brackets to colour it" },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    },
     {
       "type": "link",
       "name": "Text with link",
