@@ -590,7 +590,7 @@
                     <div class='tab-accordion-item-content js-set-height'>
                       <div class="tab-accordion-item-content-inside">
                         <div class="rte">
-                          {{ block.settings.content | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&' | replace: '&quot;', '"' }}
+                          {{ block.settings.content | replace: '<ul><li><strong>Composition<', '<ul class="creed-spec"><li><strong>Composition<' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&' | replace: '&quot;', '"' }}
                           {{ block.settings.page.content }}
                         </div>
                       </div>

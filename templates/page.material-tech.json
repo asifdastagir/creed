@@ -69,19 +69,20 @@
         "cotton": {
           "type": "fabric",
           "settings": {
-            "title": "PURE COTTON",
+            "title": "CRYOKNIT™",
             "composition": "100% cotton",
             "image": "shopify://shop_images/4_ac8bda23-dfbf-4935-9ed0-756d773a8452.jpg",
-            "text": "<p>A dense, premium cotton with weight, but without the bulk. Soft and cool against the skin, with a structured drape that keeps its form. Made to resist pilling, so the surface stays clean with regular wear.</p>",
-            "label_1": "Pure cotton",
-            "icon_1": "shopify://shop_images/72929.png",
+            "text": "<p>Cotton that feels cool the moment it touches your skin. Smooth, breathable and midweight, with a clean drape that does not feel heavy. Treated for pilling.</p>",
+            "label_1": "Cool touch",
+            "icon_1": "shopify://shop_images/creed_icon_cool_touch.png",
             "label_2": "Breathable fabric",
             "icon_2": "shopify://shop_images/72931.png",
-            "label_3": "Durable build",
-            "icon_3": "shopify://shop_images/IMG_1139_1.png",
+            "label_3": "Pure cotton",
+            "icon_3": "shopify://shop_images/72929.png",
             "button_label": "View products",
             "link": "shopify://collections/t-shirts",
-            "image_body": "shopify://shop_images/5_eb88bb9f-38ad-4378-99a0-206a40648953.jpg"
+            "image_body": "shopify://shop_images/5_eb88bb9f-38ad-4378-99a0-206a40648953.jpg",
+            "specs": "Weight: 230 gsm\nCool touch: Q-max ≥ 0.15\nFinish: Treated for pilling"
           }
         },
         "lycra_softex": {

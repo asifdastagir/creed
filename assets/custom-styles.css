@@ -5607,3 +5607,11 @@ body.template-cart .newsletter-floating-btn { display: none !important; }
 
 /* Registered mark: small and raised everywhere in text */
 .creed-reg { font-family: Arial, Helvetica, sans-serif; font-size: 0.58em; line-height: 0; position: relative; top: -0.55em; vertical-align: baseline; margin: 0 0 0 0.06em; padding: 0; font-weight: 400; letter-spacing: 0; color: inherit; }
+
+/* Fabric spec list */
+.creed-spec { list-style: none !important; margin: 18px 0 0 !important; padding: 0 !important; max-width: 440px; border-bottom: 1px solid #e4e4e4; }
+.creed-spec li { display: flex; justify-content: space-between; gap: 16px; margin: 0 !important; padding: 9px 0 !important; border-top: 1px solid #e4e4e4; font-size: 12px; line-height: 1.5; color: #0b0b0b; list-style: none !important; }
+.creed-spec li::before, .creed-spec li::marker { content: none !important; }
+.creed-spec li span:first-child { color: #666; }
+.creed-spec li span:last-child { text-align: right; }
+.creed-spec li > strong { color: #666; font-weight: inherit; }

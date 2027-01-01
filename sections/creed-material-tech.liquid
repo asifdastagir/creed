@@ -51,6 +51,12 @@
               {%- if s[lk] != blank -%}<li>{%- if s[ik] != blank -%}{%- assign icon_class = "cmt__icon" -%}{%- if s[ik].aspect_ratio > 0.95 -%}{%- assign icon_class = "cmt__icon cmt__icon--sq" -%}{%- endif -%}{{ s[ik] | image_url: width: 240 | image_tag: loading: "lazy", widths: "120, 240", sizes: "60px", class: icon_class, alt: "" }}{%- endif -%}<span>{{ s[lk] | escape }}</span></li>{%- endif -%}
             {%- endfor -%}
           </ul>
+          {%- if s.specs != blank -%}
+            <ul class="creed-spec">
+              {%- assign spec_lines = s.specs | newline_to_br | split: '<br />' -%}
+              {%- for line in spec_lines -%}{%- assign pair = line | strip | split: ': ' -%}{%- if pair.size > 1 -%}<li><span>{{ pair[0] | escape }}</span><span>{{ pair[1] | escape }}</span></li>{%- endif -%}{%- endfor -%}
+            </ul>
+          {%- endif -%}
           {%- if s.link != blank and s.button_label != blank -%}<a class="cmt__btn" href="{{ s.link }}" aria-label="{{ s.button_label | escape }}: {{ s.title | escape }}">{{ s.button_label | escape }}</a>{%- endif -%}
         </div>
       </article>
@@ -165,6 +171,7 @@
       { "type": "text", "id": "label_1", "label": "Highlight 1" }, { "type": "image_picker", "id": "icon_1", "label": "Icon 1" },
       { "type": "text", "id": "label_2", "label": "Highlight 2" }, { "type": "image_picker", "id": "icon_2", "label": "Icon 2" },
       { "type": "text", "id": "label_3", "label": "Highlight 3" }, { "type": "image_picker", "id": "icon_3", "label": "Icon 3" },
+      { "type": "textarea", "id": "specs", "label": "Spec list", "info": "One per line, like Weight: 230 gsm" },
       { "type": "header", "content": "Button" },
       { "type": "text", "id": "button_label", "label": "Button label", "default": "View products" },
       { "type": "url", "id": "link", "label": "Button link (collection or product)" }
