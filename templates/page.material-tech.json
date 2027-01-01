@@ -99,16 +99,16 @@
         }
       },
       "block_order": [
-        "hydrotek",
-        "terraform",
         "lycra_softex",
         "microvent",
+        "hydrotek",
+        "terraform",
         "cotton"
       ],
       "settings": {
         "hero_image": "shopify://shop_images/carousel-3.jpg",
         "heading": "MATERIAL TECH",
-        "subheading": "What Creed is made of",
+        "subheading": "Fabric anatomy",
         "about_heading": "FABRIC WITH PURPOSE",
         "about_link_label": "Read our ethos",
         "about_link": "shopify://pages/about",

@@ -25,7 +25,7 @@
   </div>
 </section>
 <style>
-  #CreedEthos-{{ section.id }} { background: var(--ce-bg); color: var(--ce-fg); padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px; }
+  #CreedEthos-{{ section.id }} { margin-top: {{ section.settings.margin_top | default: 0 }}px; background: var(--ce-bg); color: var(--ce-fg); padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px; }
   #CreedEthos-{{ section.id }} .creed-ethos__copy { padding: 0 16px; max-width: 560px; }
   #CreedEthos-{{ section.id }} .creed-ethos__heading { margin: 0; }
   #CreedEthos-{{ section.id }} .creed-ethos__heading .creed-type { display: block; height: 16px; width: auto; }
@@ -59,6 +59,7 @@
     { "type": "url", "id": "button_url", "label": "Button link" },
     { "type": "color", "id": "background_color", "label": "Background", "default": "#0b0b0b" },
     { "type": "color", "id": "text_color", "label": "Text", "default": "#ffffff" },
+    { "type": "range", "id": "margin_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
     { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 },
     { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 }
   ],
