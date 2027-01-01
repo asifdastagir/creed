@@ -26,7 +26,8 @@
             "label_3": "Durable build",
             "icon_3": "shopify://shop_images/72927.png",
             "button_label": "View products",
-            "link": "/collections/hydro-tek"
+            "link": "/collections/hydro-tek",
+            "image_body": "shopify://shop_images/3_2253efaf-b95d-4a52-98bf-58f1559eab31.jpg"
           }
         },
         "terraform": {
@@ -43,7 +44,8 @@
             "label_3": "Breathable",
             "icon_3": "shopify://shop_images/Breathable.png",
             "button_label": "View products",
-            "link": "shopify://products/nomad-x-active™-liner-short"
+            "link": "shopify://products/nomad-x-active™-liner-short",
+            "image_body": "shopify://shop_images/7.jpg"
           }
         },
         "microvent": {
@@ -60,7 +62,8 @@
             "label_3": "Moisture wicking",
             "icon_3": "shopify://shop_images/Moisture_wicking_2ea1216c-53ef-47ab-b5a3-a74dbbb3ff27.png",
             "button_label": "View products",
-            "link": "shopify://collections/tanks"
+            "link": "shopify://collections/tanks",
+            "image_body": "shopify://shop_images/2_2.jpg"
           }
         },
         "cotton": {
@@ -68,7 +71,7 @@
           "settings": {
             "title": "PURE COTTON",
             "composition": "100% cotton",
-            "image": "shopify://shop_images/formOne.jpg",
+            "image": "shopify://shop_images/4_ac8bda23-dfbf-4935-9ed0-756d773a8452.jpg",
             "text": "<p>A dense, premium cotton with weight, but without the bulk. Soft and cool against the skin, with a structured drape that keeps its form. Made to resist pilling, so the surface stays clean with regular wear.</p>",
             "label_1": "Pure cotton",
             "icon_1": "shopify://shop_images/72929.png",
@@ -77,7 +80,8 @@
             "label_3": "Durable build",
             "icon_3": "shopify://shop_images/IMG_1139_1.png",
             "button_label": "View products",
-            "link": "shopify://collections/t-shirts"
+            "link": "shopify://collections/t-shirts",
+            "image_body": "shopify://shop_images/5_eb88bb9f-38ad-4378-99a0-206a40648953.jpg"
           }
         },
         "lycra_softex": {
@@ -94,7 +98,8 @@
             "label_3": "Antibacterial shield",
             "icon_3": "shopify://shop_images/Antibacterial.png",
             "button_label": "View products",
-            "link": "shopify://collections/baselayer"
+            "link": "shopify://collections/baselayer",
+            "image_body": "shopify://shop_images/3_1e1bf082-93cd-41c8-b6e5-53405a4d613c.jpg"
           }
         }
       },
