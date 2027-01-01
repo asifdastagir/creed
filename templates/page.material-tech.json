@@ -91,16 +91,16 @@
             "title": "LYCRA® + NILIT® SOFTEX",
             "composition": "96.6% nylon, 3.4% spandex",
             "image": "shopify://shop_images/aeroweave_white_softex.jpg",
-            "text": "<p>Two fibres, one fabric. NILIT® SOFTEX is the nylon that gives it a smooth, soft feel against the skin. LYCRA® is the stretch fibre that moves with the body and helps the fabric hold its shape, session after session.</p>",
-            "label_1": "4 way stretch",
-            "icon_1": "shopify://shop_images/icon_clear_4_way_stretch.png",
+            "text": "<p>Two fibres, one fabric. NILIT® SOFTEX is the nylon. It makes up most of the fabric and gives it a smooth, soft feel against the skin.</p><p>The stretch comes from LYCRA® T-582L fibre, developed for greater heat resistance and strong recovery. It lets the knit stretch with your body, then helps it return to shape, session after session.</p>",
+            "label_1": "",
             "label_2": "Ultra soft",
             "icon_2": "shopify://shop_images/icon_clear_ultra_soft.png",
             "label_3": "Antibacterial shield",
             "icon_3": "shopify://shop_images/icon_clear_antibacterial.png",
             "button_label": "View products",
             "link": "shopify://collections/baselayer",
-            "image_body": "shopify://shop_images/3_1e1bf082-93cd-41c8-b6e5-53405a4d613c.jpg"
+            "image_body": "shopify://shop_images/3_1e1bf082-93cd-41c8-b6e5-53405a4d613c.jpg",
+            "specs": "Nylon: 96.6% NILIT® SOFTEX\nStretch fibre: 3.4% LYCRA® T-582L"
           }
         }
       },
@@ -118,7 +118,8 @@
         "about_heading": "FABRIC WITH PURPOSE",
         "about_link_label": "Read our ethos",
         "about_link": "shopify://pages/about",
-        "about_text": "<p>Every Creed piece starts with the right fabric, and one question: what does it need to do?</p><p>That question comes from our ethos and its four pillars: function, performance, design and deen. We make performance sportswear, so fabric is where those pillars meet. It has to do its job in training, and it has to work with the cut, the coverage and the feel of the design. If it only does one of those, we keep looking.</p><p>Some fabrics are made for the water. Some are made for the run. Most need to be versatile, because few people train in only one way. You lift, you run, you swim, and what you wear should keep up.</p><p>These are the fabrics we use, what each one does, and where you will find it.</p>"
+        "about_text": "<p>Every Creed piece starts with the right fabric, and one question: what does it need to do?</p><p>That question comes from our ethos and its four pillars: function, performance, design and deen. We make performance sportswear, so fabric is where those pillars meet. It has to do its job in training, and it has to work with the cut, the coverage and the feel of the design. If it only does one of those, we keep looking.</p><p>Some fabrics are made for the water. Some are made for the run. Most need to be versatile, because few people train in only one way. You lift, you run, you swim, and what you wear should keep up.</p><p>These are the fabrics we use, what each one does, and where you will find it.</p>",
+        "legal": "LYCRA® is a trademark of The LYCRA Company."
       }
     }
   },

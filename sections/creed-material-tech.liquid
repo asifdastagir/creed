@@ -62,6 +62,7 @@
       </article>
     {%- endfor -%}
   </div>
+  {%- if section.settings.legal != blank -%}<p class="cmt__legal">{{ section.settings.legal | escape }}</p>{%- endif -%}
 </div>
 <style>
   #CreedMT-{{ section.id }} { background: #fff; color: #0b0b0b; text-align: left; }
@@ -96,6 +97,8 @@
   #CreedMT-{{ section.id }} .cmt__copy { padding-top: 24px; }
   #CreedMT-{{ section.id }} .cmt__title .creed-type { display: block; height: 15px; width: auto; max-width: 100%; }
   #CreedMT-{{ section.id }} .cmt__text { margin-top: 16px; font-size: 13px; line-height: 1.65; color: #444; max-width: 52ch; }
+  #CreedMT-{{ section.id }} .cmt__text p + p { margin-top: 12px; }
+  #CreedMT-{{ section.id }} .cmt__legal { padding: 0 16px 32px; max-width: 1380px; margin: 0 auto; font-size: 10px; line-height: 1.6; color: #666; }
   #CreedMT-{{ section.id }} .cmt__highlights { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 440px; }
   #CreedMT-{{ section.id }} .cmt__highlights li { margin: 0; padding: 0; font-size: 11px; line-height: 1.4; color: #0b0b0b; }
   #CreedMT-{{ section.id }} .cmt__highlights li::before { content: none; }
@@ -153,6 +156,7 @@
     { "type": "image_picker", "id": "hero_image", "label": "Top image" },
     { "type": "text", "id": "heading", "label": "Heading (CREED type)", "default": "MATERIAL TECH" },
     { "type": "text", "id": "subheading", "label": "Line under heading" },
+    { "type": "text", "id": "legal", "label": "Small print at the bottom" },
     { "type": "richtext", "id": "text", "label": "Text" },
     { "type": "header", "content": "Introduction" },
     { "type": "text", "id": "about_heading", "label": "Heading (CREED type)" },
