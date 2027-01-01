@@ -5618,3 +5618,6 @@ body.template-cart .newsletter-floating-btn { display: none !important; }
 
 /* CRD emblem in the slide out menu */
 .dropdn-modal-slide-title .creed-emblem { display: block; height: 15px; width: auto; margin-left: 2px; }
+
+/* The site is designed light: stop browsers forcing their own dark mode on it */
+:root { color-scheme: only light; }
