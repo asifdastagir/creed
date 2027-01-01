@@ -5604,3 +5604,6 @@ body.template-cart .newsletter-floating-btn { display: none !important; }
 #popupSubscribeSuccess.modal-wrap .fancybox-button.fancybox-close-small svg path { fill: #0b0b0b !important; }
 #popupNewsletter .form-control-check:not(.form-control-check--green) { display: none !important; }
 #popupSubscribeSuccess .modal-wrap-text { max-width: none !important; }
+
+/* Registered mark: small and raised everywhere in text */
+.creed-reg { font-family: Arial, Helvetica, sans-serif; font-size: 0.58em; line-height: 0; position: relative; top: -0.55em; vertical-align: baseline; margin: 0 0 0 0.06em; padding: 0; font-weight: 400; letter-spacing: 0; color: inherit; }

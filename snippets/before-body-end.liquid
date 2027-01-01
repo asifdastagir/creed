@@ -205,3 +205,32 @@ endif
   }
 </script>
 {%- endif -%}
+
+<script>
+/* Registered mark: wraps every R mark in text so it sits small and raised. */
+(function () {
+  var SKIP = /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT|SELECT|OPTION|TITLE|IFRAME)$/;
+  function fix(root) {
+    if (!root || root.nodeType !== 1 || (root.textContent || '').indexOf('\u00AE') < 0) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), list = [], n;
+    while ((n = walker.nextNode())) {
+      var p = n.parentElement;
+      if (n.nodeValue.indexOf('\u00AE') < 0 || !p || SKIP.test(p.tagName) || p.closest('svg, sup, [contenteditable]')) continue;
+      list.push(n);
+    }
+    list.forEach(function (node) {
+      var parts = node.nodeValue.split('\u00AE'), frag = document.createDocumentFragment();
+      parts.forEach(function (t, i) {
+        if (i) { var s = document.createElement('sup'); s.className = 'creed-reg'; s.textContent = '\u00AE'; frag.appendChild(s); }
+        if (t) frag.appendChild(document.createTextNode(t));
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+  fix(document.body);
+  document.addEventListener('DOMContentLoaded', function () { fix(document.body); });
+  new MutationObserver(function (ms) {
+    ms.forEach(function (m) { m.addedNodes.forEach(function (x) { if (x.nodeType === 1 && x.className !== 'creed-reg') fix(x); }); });
+  }).observe(document.body, { childList: true, subtree: true });
+})();
+</script>

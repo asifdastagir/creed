@@ -13,13 +13,13 @@
   </div>
   {%- if section.blocks.size > 1 -%}
     <nav class="cmt__nav" aria-label="{{ section.settings.heading | escape }}">
-      {%- for block in section.blocks -%}<a href="#{{ block.settings.title | handleize }}">{{ block.settings.title | escape }}</a>{%- endfor -%}
+      {%- for block in section.blocks -%}<a href="#{{ block.settings.title | handleize }}">{{ block.settings.title | escape | replace: '®', '<sup class="creed-reg">®</sup>' }}</a>{%- endfor -%}
     </nav>
   {%- endif -%}
   {%- if section.settings.about_text != blank -%}
     <div class="cmt__about">
       <h2>{% render "creed-type", text: section.settings.about_heading %}</h2>
-      <div><div class="cmt__about-text">{{ section.settings.about_text }}</div>
+      <div><div class="cmt__about-text">{{ section.settings.about_text | replace: '®', '<sup class="creed-reg">®</sup>' }}</div>
       {%- if section.settings.about_link_label != blank and section.settings.about_link != blank -%}<a class="cmt__about-link" href="{{ section.settings.about_link }}">{{ section.settings.about_link_label | escape }}</a>{%- endif -%}</div>
     </div>
   {%- endif -%}
@@ -37,8 +37,8 @@
         </div>
         <div class="cmt__copy">
           <h2 class="cmt__title">{% render 'creed-type', text: s.title %}</h2>
-          {%- if s.composition != blank -%}<p class="cmt__sub">{{ s.composition | escape }}</p>{%- endif -%}
-          {%- if s.text != blank -%}<div class="cmt__text">{{ s.text }}</div>{%- endif -%}
+          {%- if s.composition != blank -%}<p class="cmt__sub">{{ s.composition | escape | replace: '®', '<sup class="creed-reg">®</sup>' }}</p>{%- endif -%}
+          {%- if s.text != blank -%}<div class="cmt__text">{{ s.text | replace: '®', '<sup class="creed-reg">®</sup>' }}</div>{%- endif -%}
           <ul class="cmt__highlights">
             {%- for i in (1..3) -%}
               {%- assign lk = "label_" | append: i -%}
