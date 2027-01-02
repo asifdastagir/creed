@@ -96,7 +96,7 @@
         {% if section.settings.button_label != blank %}
           <a
             href="{{ section.settings.button_url | default: '#' }}"
-            class="flex items-center text-pre medium group/play w-fit px-[20px] py-[12px] bg-white text-black rounded-[3px] hero-carousel__btn"
+            class="flex items-center text-pre medium group/play w-fit px-[20px] py-[12px] {% if section.settings.button_style == "outline" %}hero-carousel__btn--outline{% else %}bg-white text-black{% endif %} rounded-[3px] hero-carousel__btn"
           >
             <span>{{ section.settings.button_label }}</span>
           </a>
@@ -136,6 +136,9 @@
   #heroCarousel-{{ section.id }} .hero-carousel__copy { padding-bottom: 172px; }
   #heroCarousel-{{ section.id }} .hero-carousel__btn { margin-top: 20px; }
   #heroCarousel-{{ section.id }} .hero-carousel__btn { padding: 9px 16px !important; font-size: 11px !important; line-height: 1.2 !important; }
+  #heroCarousel-{{ section.id }} .hero-carousel__btn--outline { justify-content: center; min-width: 132px; min-height: 38px; padding: 0 20px !important; background: transparent; color: #fff; border: 1px solid #fff; border-radius: 8px; transition: background-color .25s ease, color .25s ease; }
+  #heroCarousel-{{ section.id }} .hero-carousel__btn--outline:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  @media (hover: hover) { #heroCarousel-{{ section.id }} .hero-carousel__btn--outline:hover { background: #fff; color: #000; } }
   #heroCarousel-{{ section.id }} .hero-carousel__desc { margin-top: 12px; }
   @media (max-width: 767px) {
     #heroCarousel-{{ section.id }} .hero-carousel__kicker { font-size: 13px; letter-spacing: 0.35em; margin-bottom: 8px; }
@@ -289,6 +292,7 @@
       "label": "Button label",
       "default": "Shop now"
     },
+    { "type": "select", "id": "button_style", "label": "Button style", "options": [{ "value": "solid", "label": "Solid white" }, { "value": "outline", "label": "Transparent outline" }], "default": "solid" },
     {
       "type": "url",
       "id": "button_url",

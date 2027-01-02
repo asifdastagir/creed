@@ -46,6 +46,15 @@
     endfor
   endif
 
+  assign creed_preorder = false
+  if target.available
+    for creed_group in product.selling_plan_groups
+      if creed_group.name == "Pre-order"
+        assign creed_preorder = true
+      endif
+    endfor
+  endif
+
   assign product_url_collection = product.url
 
   if settings.product_card_url_within_collection
@@ -78,6 +87,7 @@
       {% unless pre_order %}
       disabled{% endunless %}
       data-form-preorder>
+    {%- if creed_preorder -%}<input type="hidden" name="properties[Pre-order]" value="Ships early February">{%- endif -%}
     {%- if settings.product_card_add_to_cart -%}
       {%- if product_direct -%}
         <a
@@ -133,7 +143,7 @@
               <div data-load="loading"></div>
             </div>
             {%- if target.available -%}
-              {%- if target.inventory_management and target.inventory_quantity < 1 -%}
+              {%- if creed_preorder or target.inventory_management and target.inventory_quantity < 1 -%}
                 {%- assign text = 'theme.general.pre_order' | t -%}
               {%- else -%}
                 {%- assign text = 'products.product.add_to_cart' | t -%}
@@ -252,6 +262,7 @@
                 <span>{{ button_text | default: text }}</span>
               {%- else -%}
                 {%- assign text = 'theme.general.select_variant' | t -%}
+                {%- if creed_preorder -%}{%- assign text = 'theme.general.pre_order' | t -%}{%- endif -%}
                 <span>{{ button_text | default: text }}</span>
               {%- endif -%}
             </a>

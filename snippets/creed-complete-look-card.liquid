@@ -1,6 +1,12 @@
 {%- liquid
   assign v = product.selected_or_first_available_variant
   assign img = product.featured_media
+  assign creed_preorder = false
+  for creed_group in product.selling_plan_groups
+    if creed_group.name == "Pre-order" and v.available
+      assign creed_preorder = true
+    endif
+  endfor
 -%}
 <li class="ccl-card">
   <a class="ccl-card__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
@@ -13,6 +19,7 @@
   {%- form 'product', product, class: 'ccl-card__form' -%}
     <input type="hidden" name="return_to" value="{{ routes.cart_url }}">
     <input type="hidden" name="quantity" value="1">
+    {%- if creed_preorder -%}<input type="hidden" name="properties[Pre-order]" value="Ships early February">{%- endif -%}
     {%- if product.has_only_default_variant -%}
       <input type="hidden" name="id" value="{{ v.id }}">
     {%- else -%}
@@ -25,6 +32,6 @@
         {%- endfor -%}
       </select>
     {%- endif -%}
-    <button type="submit" class="ccl-card__add" aria-label="Add {{ product.title | escape }} to cart">Add</button>
+    <button type="submit" class="ccl-card__add" aria-label="Add {{ product.title | escape }} to cart">{% if creed_preorder %}Pre-order{% else %}Add{% endif %}</button>
   {%- endform -%}
 </li>

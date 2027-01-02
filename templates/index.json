@@ -52,7 +52,8 @@
         "enable_autoplay": true,
         "autoplay_delay": 5000,
         "transition_speed": 800,
-        "enable_loop": true
+        "enable_loop": true,
+        "button_style": "outline"
       }
     },
     "hero_video_A3zCNf": {
@@ -393,13 +394,12 @@
       "block_order": [
         "slide_s27"
       ],
-      "disabled": true,
       "name": "Hero Summer 27",
       "settings": {
         "heading_line_1": "SUMMER ’27",
         "heading_line_2": "COLLECTION",
         "volume_label": "",
-        "description": "Built where the land meets the sea.",
+        "description": "Built for land and sea.",
         "button_label": "Pre-order",
         "button_url": "shopify://collections/summer-27",
         "use_creed_type": true,
@@ -408,12 +408,13 @@
         "enable_autoplay": false,
         "autoplay_delay": 5000,
         "transition_speed": 800,
-        "enable_loop": false
-      }
+        "enable_loop": false,
+        "button_style": "outline"
+      },
+      "disabled": true
     },
     "product_carousel_s27": {
       "type": "product-carousel",
-      "disabled": true,
       "name": "Product Carousel Summer 27",
       "settings": {
         "eyebrow": "NEW ARRIVALS",
@@ -428,7 +429,8 @@
         "limit": 12,
         "margin_top": 0,
         "margin_bottom": 0
-      }
+      },
+      "disabled": true
     },
     "details_s27": {
       "type": "creed-details-slider",
@@ -463,7 +465,7 @@
         "d4": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/s27_details_overform.jpg",
+            "image": "shopify://shop_images/s27_details_overform_flat.jpg",
             "title": "OVERFORM™ TEE",
             "text": "Raised silicone CREED branding on soft 100% cotton.",
             "link": "shopify://products/overform-oversized-tee"
@@ -486,7 +488,6 @@
         "d4",
         "d5"
       ],
-      "disabled": true,
       "name": "Details Summer 27",
       "settings": {
         "eyebrow": "ANATOMY",
@@ -497,7 +498,8 @@
         "text_color": "#0b0b0b",
         "padding_top": 56,
         "padding_bottom": 56
-      }
+      },
+      "disabled": true
     },
     "details_nocturn": {
       "type": "creed-details-slider",
@@ -622,17 +624,17 @@
     }
   },
   "order": [
-    "hero_carousel_3CxJNQ",
     "hero_s27",
+    "product_carousel_s27",
+    "details_s27",
+    "hero_carousel_3CxJNQ",
     "hero_video_A3zCNf",
     "product_carousel_LVc7kB",
-    "product_carousel_s27",
     "index_product_carousel_Mnqkxp",
     "index_product_carousel_LmqA6z",
     "snap_card_component_YLqD8W",
     "snap_card_component_bWMLi4",
     "details_nocturn",
-    "details_s27",
     "snap_card_component_MjieJ7",
     "snap_card_component_4TfcKt",
     "snap_card_component_WkxQM4",

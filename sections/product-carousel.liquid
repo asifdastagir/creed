@@ -121,6 +121,7 @@
                           {%- assign category_label = product.tags.first -%}
                         {%- endif -%}
 
+                        {%- for creed_group in product.selling_plan_groups -%}{%- if creed_group.name == "Pre-order" and default_variant.available -%}{%- assign category_label = "Pre-order" -%}{%- endif -%}{%- endfor -%}
                         {% if category_label != blank %}
                           <p class="product-carousel__category tracking-[0.14em] uppercase text-[9px] lg:text-[10px] text-[#9A9A9A] mb-1">
                             {{ category_label }}
