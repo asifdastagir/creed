@@ -62,3 +62,19 @@
 .prd-block-info label.label-option-color img {
   opacity: 1 !important;
 }
+
+/* Pre-order: ship date note drawn by the theme, so it does not blink when the size changes */
+.restock-rocket-preorder-description { display: none !important; }
+.creed-preorder-note {
+  margin-top: 14px;
+  padding: 11px 14px;
+  background: #f5f5f5;
+  color: #1a1a1a;
+  text-align: left;
+}
+.creed-preorder-note p { margin: 0; font-size: 12px; line-height: 1.5; color: #5c5c5c; }
+.creed-preorder-note p.creed-preorder-note__ship { font-size: 13px; font-weight: 600; color: #111; }
+
+/* Hold taps for a moment until the pre-order app has attached to the button */
+.creed-preorder-btn:not(.restock-rocket-preorder-button) { animation: creed-preorder-hold 2.5s step-end; }
+@keyframes creed-preorder-hold { 0% { pointer-events: none; } 100% { pointer-events: auto; } }

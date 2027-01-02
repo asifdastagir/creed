@@ -8,6 +8,15 @@
       assign show_dynamic_checkout = false
     endif
 
+    assign creed_preorder = false
+    if current_variant.available
+      for creed_group in product.selling_plan_groups
+        if creed_group.name == "Pre-order"
+          assign creed_preorder = true
+        endif
+      endfor
+    endif
+
     assign checkout_agreement = false
 
     if settings.checkout_agreement and block.settings.checkout_agreement
@@ -27,6 +36,7 @@
         <div class="hidden" data-render="product-buy-buttons-input-hidden-{{ product_form_id }}">
           <input type="hidden" name="id" value="{{ current_variant.id }}">
           <input type="hidden" name="properties[{{ 'theme.general.status' | t }}]" value="{{ 'theme.general.pre_order' | t }}" {% unless pre_order %}disabled{% endunless %} data-form-preorder>
+          {%- if creed_preorder -%}<input type="hidden" name="properties[Pre-order]" value="Ships early February">{%- endif -%}
         </div>
 
         <div class="line-properties">{{ product.metafields.custom.product_line_properties }}</div>
@@ -72,7 +82,7 @@
                       id="product-form-add-to-cart"
                       type="submit"
                       name="add"
-                      class="btn w-100 position-relative {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %} {% if hide_add_to_cart %}hidden{% endif %}"
+                      class="btn w-100 position-relative {% if creed_preorder %}creed-preorder-btn {% endif %}{% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %} {% if hide_add_to_cart %}hidden{% endif %}"
                       {% if current_variant.available == false %}disabled{% endif %}
                     >
                       <div class="loading-overlay__spinner hidden">
@@ -80,7 +90,9 @@
                       </div>
                       <span>
                           {%- if current_variant.available -%}
-                            {%- if current_variant.selected_selling_plan_allocation != nil or current_variant.requires_selling_plan -%}
+                            {%- if creed_preorder -%}
+                              Pre-order
+                            {%- elsif current_variant.selected_selling_plan_allocation != nil or current_variant.requires_selling_plan -%}
                               {{ 'theme.general.add_subscription_to_cart' | t }}
                             {%- else -%}
                               {%- if current_variant.inventory_management and inventory_quantity < 1 -%}
@@ -106,6 +118,8 @@
                   </div>
                 {%- endif -%}
               </div>
+
+              <div data-render="creed-preorder-note-{{ product_form_id }}">{%- if creed_preorder -%}<div class="creed-preorder-note"><p class="creed-preorder-note__ship">Ships early February</p><p>Orders with a pre-order item ship together.</p></div>{%- endif -%}</div>
 
           {%- if block.settings.wishlist -%}
               </div>
