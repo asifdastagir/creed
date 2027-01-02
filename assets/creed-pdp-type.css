@@ -48,3 +48,17 @@
   body:has(.sticky-add-to-cart--open) .newsletter-floating-btn { bottom: 212px !important; }
 }
 .sticky-add-to-cart .quantity-status { display: none !important; }
+
+/* Keep the colour swatch visible when the selected size is sold out */
+.prd-block-info .prd-option-list label.label-radio.label-option-color.swatch-active > span::after {
+  display: none !important;
+}
+
+/* True swatch colour: no sold out fade, no see through image */
+.prd-block-info .prd-option-list label.disabled.label-option-color > span::after {
+  background: transparent !important;
+  opacity: .15 !important;
+}
+.prd-block-info label.label-option-color img {
+  opacity: 1 !important;
+}

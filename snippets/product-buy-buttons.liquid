@@ -4,6 +4,9 @@
     assign image = product.selected_variant.featured_media | default: product.featured_media
     assign product_title = product.title | append: ' ' | append: current_variant.title
     assign inventory_quantity = current_variant.inventory_quantity
+    if product.selling_plan_groups.size > 0 and settings.selling_plans_enable != true
+      assign show_dynamic_checkout = false
+    endif
 
     assign checkout_agreement = false
 
@@ -69,7 +72,7 @@
                       id="product-form-add-to-cart"
                       type="submit"
                       name="add"
-                      class="btn w-100 position-relative {% if show_dynamic_checkout and product.selling_plan_groups == empty %}button--secondary{% else %}button--primary{% endif %} {% if hide_add_to_cart %}hidden{% endif %}"
+                      class="btn w-100 position-relative {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %} {% if hide_add_to_cart %}hidden{% endif %}"
                       {% if current_variant.available == false %}disabled{% endif %}
                     >
                       <div class="loading-overlay__spinner hidden">

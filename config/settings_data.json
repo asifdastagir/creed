@@ -206,7 +206,7 @@
     "product_media_main_fill_color": "bg",
     "qv_show_media": true,
     "quick_view_collection": true,
-    "selling_plans_enable": true,
+    "selling_plans_enable": false,
     "search_collection_show": false,
     "search_collection": "most-searched-for-today",
     "predictive_search_quick_tags": "Trousers, Jacket, Lumia, Gift card",

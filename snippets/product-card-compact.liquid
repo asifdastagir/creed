@@ -41,7 +41,7 @@
     endfor
   endif
 
-  if current_variant.selling_plan_allocations.size > 0 or current_variant.requires_selling_plan
+  if settings.selling_plans_enable and current_variant.selling_plan_allocations.size > 0 or current_variant.requires_selling_plan
     assign is_subscription = true
   endif
 
@@ -74,7 +74,7 @@
           </minicart-prd-img>
         </a>
       {%- endif -%}
-      <div data-render="badge-subscription-{{ product_form_id }}">{% if current_variant.selling_plan_allocations.size > 0 or current_variant.requires_selling_plan %}<div class="subscription-label">{{ 'theme.general.badge_cart_subscription' | t }}</div>{% endif %}</div>
+      <div data-render="badge-subscription-{{ product_form_id }}">{% if settings.selling_plans_enable and current_variant.selling_plan_allocations.size > 0 or current_variant.requires_selling_plan %}<div class="subscription-label">{{ 'theme.general.badge_cart_subscription' | t }}</div>{% endif %}</div>
       {%- liquid
         if request.page_type == 'search'
           assign product_url = current_variant.url | split: '?' | first

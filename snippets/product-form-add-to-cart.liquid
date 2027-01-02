@@ -145,7 +145,7 @@
             {%- endif -%}
           </button>
 
-          {%- if layout == 'product-card' and target.selling_plan_allocations.size > 0 and target.requires_selling_plan == false -%}
+          {%- if layout == 'product-card' and settings.selling_plans_enable and target.selling_plan_allocations.size > 0 and target.requires_selling_plan == false -%}
             <quickview-popup
               data-handle="{{ product_handle }}"
               data-gallery="off"
@@ -155,7 +155,7 @@
               <a
                 class="btn btn--sm btn--animated-pulse btn--grey position-relative btn--subscribe {% if w_100 != 0 %}w-100{% endif %} {{ class }} {% if layout == 'product-sticky' %}js-scroll-to{% endif %}"
                 {{ btn_attributes }}
-                {% if layout == 'product-sticky' and target.selling_plan_allocations.size > 0 %}
+                {% if layout == 'product-sticky' and settings.selling_plans_enable and target.selling_plan_allocations.size > 0 %}
                 href="#selling-selector"
                 {% else %}
                 href="{{ target.url | within: collection }}"
@@ -163,7 +163,7 @@
                 {% if layout == 'product-card' %}
                 {% if target.requires_selling_plan %}
                 data-tippy-content="{{ 'theme.general.subscription_only' | t | escape }}"
-                {% elsif target.selling_plan_allocations.size > 0 %}
+                {% elsif settings.selling_plans_enable and target.selling_plan_allocations.size > 0 %}
                 data-tippy-content="{{ 'theme.general.one_time_purchase_available' | t | escape }}"
                 {% endif %}
                 data-tippy-placement="bottom"
@@ -220,7 +220,7 @@
             <a
               class="btn position-relative btn--subscribe {% if w_100 != 0 %}w-100{% endif %} {{ class }} {% if layout == 'product-sticky' %}js-scroll-to{% endif %}"
               {{ btn_attributes }}
-              {% if layout == 'product-sticky' and target.selling_plan_allocations.size > 0 %}
+              {% if layout == 'product-sticky' and settings.selling_plans_enable and target.selling_plan_allocations.size > 0 %}
               href="#selling-selector"
               {% else %}
               href="{{ target.url | within: collection }}"
@@ -228,12 +228,12 @@
               {% if layout == 'product-card' %}
               {% if target.requires_selling_plan %}
               data-tippy-content="{{ 'theme.general.subscription_only' | t }}"
-              {% elsif target.selling_plan_allocations.size > 0 %}
+              {% elsif settings.selling_plans_enable and target.selling_plan_allocations.size > 0 %}
               data-tippy-content="{{ 'theme.general.one_time_purchase_available' | t | escape }}"
               {% endif %}
               data-tippy-placement="bottom"
               {% endif %}>
-              {%- if target.selling_plan_allocations.size > 0 -%}
+              {%- if settings.selling_plans_enable and target.selling_plan_allocations.size > 0 -%}
                 {%- liquid
                   assign min = target.selling_plan_allocations[0].per_delivery_price
                   for sa in target.selling_plan_allocations

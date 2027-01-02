@@ -5,14 +5,14 @@
     <div class="form-control-wrap form-control-wrap--select">
       <select class="form-select form-control form-control--rounded" name="id" {% if layout == 'product-card-horizontal' %}form="{{ product_form_id }}"{% endif %}>
         {%- for variant in product.variants -%}
-          <option value="{{ variant.id }}" {% if current_variant.id == variant.id %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>{{ variant.title }} {% if variant.compare_at_price > variant.price %}-{{ variant.compare_at_price | minus: variant.price | times: 100.0 | divided_by: variant.compare_at_price | times: 100 | divided_by: 100 | floor }}% ({{ 'theme.general.only_today' | t }}){% endif %} {% if variant.selling_plan_allocations.size > 0 %}& {% if variant.requires_selling_plan %}{{ 'theme.general.subscribe_only' | t | capitalize }}{% else %}{{ 'theme.general.has_subscription' | t }}{% endif %}{% endif %}</option>
+          <option value="{{ variant.id }}" {% if current_variant.id == variant.id %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>{{ variant.title }} {% if variant.compare_at_price > variant.price %}-{{ variant.compare_at_price | minus: variant.price | times: 100.0 | divided_by: variant.compare_at_price | times: 100 | divided_by: 100 | floor }}% ({{ 'theme.general.only_today' | t }}){% endif %} {% if settings.selling_plans_enable and variant.selling_plan_allocations.size > 0 %}& {% if variant.requires_selling_plan %}{{ 'theme.general.subscribe_only' | t | capitalize }}{% else %}{{ 'theme.general.has_subscription' | t }}{% endif %}{% endif %}</option>
         {%- endfor -%}
       </select>
     </div>
     <script type="application/json">{{ product.variants | json }}</script>
   </variant-select>
   <div class="form-control-wrap form-control-wrap--select" data-render="selling-plan-selector-{{ product_form_id }}">
-    {%- if current_variant.selling_plan_allocations.size > 0 -%}
+    {%- if settings.selling_plans_enable and current_variant.selling_plan_allocations.size > 0 -%}
       <select class="form-select form-control form-control--rounded" name="selling_plan" {% if layout == 'product-card-horizontal' %}form="{{ product_form_id }}"{% endif %}>
         {%- unless current_variant.requires_selling_plan -%}
           <option value="">{{ 'theme.general.one_time_purchase' | t }} {{ product.selected_or_first_available_variant.price | money }}</option>

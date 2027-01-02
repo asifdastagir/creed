@@ -184,7 +184,7 @@
                 , layout: layout %}
 
               {%- if variant.available and section.settings.availability_add_to_cart and settings.catalog_mode == false -%}
-                {%- if variant.selling_plan_allocations.size > 0 -%}
+                {%- if settings.selling_plans_enable and variant.selling_plan_allocations.size > 0 -%}
                   <product-form>
                     <quickview-popup
                       data-handle="{{ variant.product.handle }}"

@@ -432,7 +432,7 @@
             <div class="prd-block-price no-js-hidden  mt-product-global" {% render 'product-block-style', block: block %} {{ block.shopify_attributes }}>
               {%- render 'price', render: true, product: product, use_variant: true, price_class: 'price--large', product_form_id: product_form_id, layout: layout -%}
               <div data-render="subscription-{{ product_form_id }}">
-              {%- if current_variant.selling_plan_allocations.size > 0 -%}
+              {%- if settings.selling_plans_enable and current_variant.selling_plan_allocations.size > 0 -%}
                 {%- liquid
                   assign min = current_variant.selling_plan_allocations[0].per_delivery_price
                   for sa in current_variant.selling_plan_allocations

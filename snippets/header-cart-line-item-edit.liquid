@@ -31,7 +31,7 @@
   %}
   <div class="line-properties">{{ item.product.metafields.custom.product_line_properties }}</div>
   <div data-render="selling-plan-selector-{{ product_form_id_same_id }}">
-    {%- if target.selling_plan_allocations.size > 0 -%}
+    {%- if settings.selling_plans_enable and target.selling_plan_allocations.size > 0 -%}
       <div class="form-group">
         <label class="form-label">{{ 'theme.general.badge_cart_subscription' | t }}</label>
         <div class="form-control-wrap form-control-wrap--select">

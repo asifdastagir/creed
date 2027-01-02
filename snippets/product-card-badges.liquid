@@ -28,7 +28,7 @@
 
 <div class="prd-labels{{ class }}" {% if render %}data-render="badges-{{ product_form_id }}"{% endif %}>
   {%- if show_badge_subscription -%}
-    {%- if layout != 'product-card-compact' and current_variant.selling_plan_allocations.size > 0 and layout != 'product-card-lookbook' -%}
+    {%- if layout != 'product-card-compact' and settings.selling_plans_enable and current_variant.selling_plan_allocations.size > 0 and layout != 'product-card-lookbook' -%}
       {%- if product.requires_selling_plan -%}
         <div class="prd-label prd-label--subscription">{{ 'theme.general.subscribe_only' | t }}</div>
       {%- else -%}

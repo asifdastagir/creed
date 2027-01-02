@@ -41,7 +41,7 @@
 
   {% capture size %}{{ price }}{% endcapture %}
 
-  <div class="prd-price-regular " {% if target.selling_plan_allocations.size > 0 and target.requires_selling_plan == false %}data-tippy-content="{{ 'theme.general.price_for_one_time_purchase' | t | escape }}"{% elsif tippy_placement_right == false and product_card_price_currency_info %}data-tippy-content="{{ localization.country.currency.name }} ({{ localization.country.currency.iso_code }})"{% endif %}>
+  <div class="prd-price-regular " {% if settings.selling_plans_enable and target.selling_plan_allocations.size > 0 and target.requires_selling_plan == false %}data-tippy-content="{{ 'theme.general.price_for_one_time_purchase' | t | escape }}"{% elsif tippy_placement_right == false and product_card_price_currency_info %}data-tippy-content="{{ localization.country.currency.name }} ({{ localization.country.currency.iso_code }})"{% endif %}>
     {%- liquid
       if product_card_style_1 != true
         assign price = target.price | default: 1999
